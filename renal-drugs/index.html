@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จำยาระบบปัสสาวะ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="เกม active recall สำหรับจำยาทุกตัวใน Lecture 2: Diuretics และ Drugs used in urinary system">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday study game for a pharmacology lecture
+   IDEA a pharmacy blister pack: each drug class is a foil strip, each drug a capsule you earn by recalling its name
+   PICTURE the strips themselves; capsules fill with colour as recall improves, a big strip is the board in the list-all game
+   COLOUR white ground, kidney-maroon band, silver foil, class-coloured capsules, amber for score and progress
+   TYPE Bai Jamjuree display + Sarabun text
+   LAYOUT maroon header with progress meter and folder tabs; mode cards, then a two-column grid of strips; phone stacks to one */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131013);
+--ink:light-dark(#1f1416,#f3edef);
+--mute:light-dark(#6b5d60,#b3a7aa);
+--line:light-dark(#e3dcde,#332c30);
+--band:light-dark(#7a1b2c,#3d0e18);
+--bandInk:#fff5f6;
+--act:light-dark(#9c1f37,#ff8ba1);
+--actInk:light-dark(#ffffff,#2a0710);
+--amber:light-dark(#9a6500,#ffc23d);
+--ok:light-dark(#1b7442,#63d394);
+--bad:light-dark(#b42318,#ff8f85);
+--foilA:light-dark(#f4f5f7,#2a2d33);
+--foilB:light-dark(#dce0e5,#1d2025);
+--bub:light-dark(#fcfcfd,#353940);
+--card:light-dark(#ffffff,#1b171a);
+--soft:light-dark(#f8f3f4,#1f1a1d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Sarabun',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bai Jamjuree','Sarabun',sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--act) 55%,transparent);outline-offset:2px}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+.top{background:var(--band);color:var(--bandInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
+.toprow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-bottom:20px}
+.top h1{font-size:clamp(30px,5.2vw,46px);font-weight:700}
+.top p{margin:6px 0 0;font-size:15px;opacity:.86}
+.meter{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 10px;width:min(100%,300px)}
+.meter b{font:700 clamp(36px,5vw,46px)/1 'Bai Jamjuree',sans-serif;color:#ffc23d}
+.meter span{font-size:14px;padding-bottom:5px;opacity:.9}
+.mbar{grid-column:1/-1;height:8px;margin-top:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:#ffc23d;border-radius:99px;transition:width .5s}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:720px}
+.tab{border:0;background:rgba(255,255,255,.09);color:var(--bandInk);border-radius:12px 12px 0 0;padding:10px 8px 9px;min-height:50px;text-align:center}
+.tab b{display:block;font:600 16px/1.2 'Bai Jamjuree',sans-serif}
+.tab small{display:block;font-size:13px;opacity:.75}
+.tab:hover{background:rgba(255,255,255,.17)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 48px}
+.lead{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:30px}
+.mode{display:grid;grid-template-columns:48px 1fr;gap:2px 14px;align-items:start;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--soft)}
+.mode:hover{border-color:var(--act)}
+.mode svg{grid-row:span 2;width:48px;height:48px}
+.mode b{font:600 19px/1.2 'Bai Jamjuree',sans-serif}
+.mode span{font-size:15px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:7px 15px;min-height:42px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tog{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--act)}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:26px 0 12px}
+.ph h2{font-size:26px}
+.ph span{color:var(--mute);font-size:15px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
+.strip{background:linear-gradient(135deg,var(--foilA),var(--foilB));border:1px solid var(--line);border-radius:18px;padding:14px}
+.shead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.shead h3{font-size:18px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+.shead p{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--h)}
+.sact{display:flex;gap:8px;align-items:center;flex:none}
+.cnt{font:600 14px 'Bai Jamjuree',sans-serif;white-space:nowrap;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.go{border:0;background:var(--act);color:var(--actInk);border-radius:10px;padding:8px 13px;min-height:40px;font-weight:600;white-space:nowrap}
+.pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:9px}
+.bub{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:13px 6px 9px;border:0;border-radius:14px;background:var(--bub);box-shadow:inset 0 2px 5px rgba(0,0,0,.09),0 1px 0 rgba(255,255,255,.55);text-align:center}
+button.bub:hover{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--act) 45%,transparent)}
+.cap{--h:#999;flex:none;width:48px;height:20px;border-radius:99px;transform:rotate(-16deg);background:linear-gradient(90deg,var(--h) 0 50%,color-mix(in srgb,var(--h) 32%,#fff) 50% 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.17),inset 0 3px 0 rgba(255,255,255,.42),0 2px 3px rgba(0,0,0,.2)}
+.cap[data-l="0"]{background:none;box-shadow:none;border:2px dashed color-mix(in srgb,var(--h) 60%,transparent)}
+.cap[data-l="1"]{opacity:.38}
+.cap[data-l="2"]{opacity:.68}
+.nm{font-size:13px;line-height:1.25;font-weight:500;overflow-wrap:anywhere}
+.nm.hid{color:var(--mute);letter-spacing:.03em}
+.cp{font-size:13px;line-height:1.25;color:var(--mute);overflow-wrap:anywhere}
+.stage{max-width:880px;margin:0 auto}
+.tool{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tool label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);white-space:nowrap;max-width:100%}
+.tool select{flex:1 1 auto;min-width:0}
+select{font-size:16px;padding:9px 12px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:min(100%,420px)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--mute)}
+.stats b{font:700 20px 'Bai Jamjuree',sans-serif;color:var(--ink);white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 16px;min-height:46px;font-weight:600}
+.btn:hover{border-color:var(--act)}
+.btn.pri{background:var(--act);border-color:var(--act);color:var(--actInk)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ans{display:flex;gap:8px;margin-top:16px}
+.ans input{flex:1;font-size:18px;padding:12px 14px;min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.ans input:focus{outline:none;border-color:var(--act)}
+.fb{min-height:1.6em;margin:10px 0 0;font-weight:600}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--bad)}
+.fb.mid{color:var(--amber)}
+.shake{animation:shake .35s}
+.big{padding:18px}
+.big .shead h2{font-size:clamp(24px,4vw,32px)}
+.big .shead p{font-size:15px;margin-top:6px;color:var(--ink);opacity:.8}
+.big .pills{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.big .bub{min-height:108px;justify-content:center}
+.big .cap{width:58px;height:24px}
+.big .nm{font-size:14px}
+.bub.found .nm{font-weight:600}
+.bub.hinted .nm{color:var(--amber)}
+.bub.miss .nm{color:var(--bad)}
+.bub.new .cap{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+.result{margin-top:16px;padding:16px;border-radius:16px;background:var(--soft);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.result p{margin:0;font-size:17px}
+.rx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.rxh{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.rxm{font:700 50px/1 'Bai Jamjuree',serif;color:var(--act)}
+.rxh h2{font-size:clamp(24px,4vw,30px)}
+.rxh p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.clues{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.clues li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.clues .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--act);color:var(--actInk);font:700 15px 'Bai Jamjuree',sans-serif}
+.clues li.lock{background:none;border:1.5px dashed var(--line);color:var(--mute)}
+.clues li.lock .n{background:var(--line);color:var(--mute)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.tiles .w{display:inline-flex;gap:3px}
+.tiles i{font-style:normal;width:24px;height:32px;display:grid;place-items:center;border-radius:6px;background:var(--bg);border:1px solid var(--line);font:600 17px 'Bai Jamjuree',sans-serif}
+.tiles i.k{color:var(--act)}
+.reveal{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.reveal .row{margin-top:14px}
+.dcard{--h:#999;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.dtop{display:flex;gap:16px;align-items:center;padding:18px 20px;background:color-mix(in srgb,var(--h) 13%,var(--card));border-bottom:1px solid var(--line)}
+.dtop h3{font-size:clamp(24px,4vw,32px);font-weight:700}
+.dtop p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.dcard dl{margin:0;padding:4px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 26px}
+.dcard dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.dcard dt{font:600 14px 'Bai Jamjuree',sans-serif;color:var(--act);margin-bottom:2px}
+.dcard dd{margin:0}
+.pearl{margin:14px 20px 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#ffc23d 22%,var(--card))}
+.pearl b{font-family:'Bai Jamjuree',sans-serif}
+.more{margin:12px 20px 18px;padding-left:20px;color:var(--mute);font-size:15px}
+.more li+li{margin-top:4px}
+.lvl{display:flex;gap:4px;align-items:center;margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.front{padding:clamp(26px,5vw,44px) 22px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(135deg,var(--foilA),var(--foilB))}
+.front .cap{width:76px;height:30px;margin:0 auto 18px}
+.front h2{font-size:clamp(34px,7vw,56px);font-weight:700;overflow-wrap:anywhere}
+.asks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;padding:0;list-style:none}
+.asks li{padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.fback{padding:16px}
+.fback .dcard{border:0;border-radius:0}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 16px}
+.rate .btn small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.rate .r0{border-color:var(--bad)}
+.rate .r1{border-color:var(--amber)}
+.rate .r2{border-color:var(--ok)}
+.flip{display:flex;justify-content:center;padding:18px}
+.sumlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.sumlist li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;background:var(--soft)}
+.sumlist b{white-space:nowrap}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(18,6,10,.55);display:flex;align-items:flex-end;justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.panel{width:100%;max-width:700px;max-height:100%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.foot{border-top:1px solid var(--line);padding-block:22px;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.foot p{margin:0;max-width:72ch}
+.linkb{border:0;background:none;color:var(--act);text-decoration:underline;padding:6px 0;min-height:40px}
+@keyframes pop{0%{transform:rotate(-16deg) scale(.3)}100%{transform:rotate(-16deg) scale(1)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(min-width:700px){.sheet{align-items:center;padding:24px}.panel{border-radius:20px;max-height:92vh;padding:14px}}
+@media(max-width:520px){.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}.mode{grid-template-columns:1fr;justify-items:center;text-align:center;padding:12px 6px;gap:6px}.mode svg{grid-row:auto;width:40px;height:40px}.mode b{font-size:15px}.mode span{display:none}.lead{font-size:15px}.tab small{display:none}.tab{min-height:46px;padding:12px 4px}.rate .btn small{display:none}.rxm{font-size:40px}.big{padding:12px}.big .pills{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.shead{flex-direction:column}.sact{align-self:stretch;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.bub.new .cap,.shake{animation:none}.mbar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+  <div class="wrap toprow">
+    <div>
+      <h1>จำยาระบบปัสสาวะ</h1>
+      <p>Lecture 2 · Diuretics และ Drugs used in urinary system</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <b id="mCount">0</b><span>จาก <span id="mTotal">0</span> เม็ด ที่เต็มแผงแล้ว</span>
+      <div class="mbar"><i id="mBar"></i></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="โหมด">
+      <button class="tab" role="tab" data-v="home"><b>แผงยา</b><small>ดูความคืบหน้า</small></button>
+      <button class="tab" role="tab" data-v="roll"><b>ไล่ชื่อ</b><small>ให้ครบแผง</small></button>
+      <button class="tab" role="tab" data-v="clue"><b>ทายยา</b><small>จากคำใบ้</small></button>
+      <button class="tab" role="tab" data-v="flash"><b>การ์ด</b><small>นึกกลไก/ADR</small></button>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section id="v-home" class="view">
+      <p class="lead">ยาแต่ละกลุ่มคือแผงหนึ่งแผง นึกชื่อยาออกเองได้ถูกหนึ่งครั้ง เม็ดยาเติมสีหนึ่งขั้น ครบสามขั้นคือเต็มเม็ด ถ้าตอบพลาดหรือเปิดเฉลย เม็ดนั้นจะจางลงหนึ่งขั้น กดเม็ดยาเพื่อเปิดการ์ดสรุป</p>
+      <div class="modes">
+        <button class="mode" data-go="roll">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#7a1b2c"/><rect x="7" y="13" width="34" height="22" rx="5" fill="#dce0e5"/><g transform="rotate(-16 15 24)"><rect x="9" y="21" width="12" height="6" rx="3" fill="#ec8a23"/></g><g transform="rotate(-16 33 24)"><rect x="27" y="21" width="12" height="6" rx="3" fill="none" stroke="#7a1b2c" stroke-dasharray="2 2"/></g></svg>
+          <b>ไล่ชื่อให้ครบแผง</b><span>พิมพ์ชื่อยาทุกตัวในกลุ่มจากความจำ ตัวไหนนึกไม่ออกขอใบ้ได้</span>
+        </button>
+        <button class="mode" data-go="clue">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#7a1b2c"/><text x="24" y="33" text-anchor="middle" font-size="26" font-weight="700" fill="#ffc23d" font-family="serif">℞</text></svg>
+          <b>ทายชื่อยาจากคำใบ้</b><span>คำใบ้เปิดทีละข้อ จากกลไก สู่จุดเด่น สู่โครงชื่อ ยิ่งใช้ใบ้น้อยยิ่งได้คะแนน</span>
+        </button>
+        <button class="mode" data-go="flash">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#7a1b2c"/><rect x="10" y="10" width="28" height="28" rx="5" fill="#fff5f6"/><rect x="15" y="17" width="18" height="3" rx="1.5" fill="#7a1b2c"/><rect x="15" y="24" width="12" height="3" rx="1.5" fill="#d8463c"/><rect x="15" y="30" width="15" height="3" rx="1.5" fill="#9aa1ab"/></svg>
+          <b>การ์ดยา</b><span>เห็นชื่อยา นึกกลุ่ม ตำแหน่ง กลไก ข้อบ่งใช้ ADR ให้ได้ก่อน แล้วเปิดเช็ก</span>
+        </button>
+      </div>
+      <div class="bar">
+        <div class="chips" id="partChips"></div>
+        <label class="tog"><input type="checkbox" id="showNames"> แสดงชื่อทุกเม็ด</label>
+      </div>
+      <div id="boardWrap"></div>
+    </section>
+
+    <section id="v-roll" class="view" hidden></section>
+    <section id="v-clue" class="view" hidden></section>
+    <section id="v-flash" class="view" hidden></section>
+  </div>
+</main>
+
+<footer class="foot band">
+  <div class="wrap">
+    <p>สรุปจากสไลด์ Drugs used in urinary system และ Diuretics ของ Sakonwun Praputbut, Ph.D. (Faculty of Pharmaceutical Sciences) ใช้ทบทวนเท่านั้น ความคืบหน้าเก็บในเบราว์เซอร์นี้</p>
+    <div id="resetBox"><button class="linkb" id="resetBtn">ล้างความคืบหน้าทั้งหมด</button></div>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="การ์ดยา"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=['#2f6fd0','#d8463c','#14a09b','#ec8a23','#3c9f5f','#7b55c9','#d4539a','#9b6b3c','#5c7185','#c99a00'];
+const PART={1:'Diuretics',2:'Urinary system'};
+
+/* ---------- เนื้อหา: กลุ่มยา [id, ชื่อ, จุดจำเฉพาะตัว, ชื่ออื่น, ชื่อที่แสดง] ---------- */
+const CL=[
+{id:'cai',p:1,n:'Carbonic anhydrase inhibitors',al:['cai','carbonic anhydrase inhibitor','ca inhibitor'],
+site:'Proximal tubule (หลัก) · collecting duct (รอง)',
+cl:'ยับยั้งเอนไซม์ใน proximal tubule ทำให้ดูดกลับ HCO₃⁻ ไม่ได้ → ปัสสาวะด่าง แต่เลือดเป็น metabolic acidosis',
+moa:'ยับยั้ง carbonic anhydrase ที่ apical membrane และในเซลล์ → H⁺ และ HCO₃⁻ ลด → Na⁺/H⁺ exchange ลด → ขับ Na⁺ ~5% · ฤทธิ์อยู่ไม่นานเพราะ acidosis จำกัดตัวเอง',
+use:'Glaucoma (ลด aqueous humor) · urinary alkalinization · acute mountain sickness · ยาเสริมรักษาลมชัก · ไม่ใช้รักษา HTN หรือเพื่อขับน้ำ',
+adr:'Hyperchloremic metabolic acidosis · นิ่ว calcium phosphate · hypokalemia',
+more:['Na⁺ ไปถึง collecting duct มากขึ้น → ขับ K⁺ เพิ่ม → hypokalemia','PK: ดูดซึมดี หลั่งแบบ unchanged ที่ PCT (S2) → ปรับขนาดในผู้ป่วยโรคไต','สไลด์เขียนข้อบ่งใช้ว่า "metabolic acidosis" แต่ในตำรา CAI ใช้แก้ metabolic alkalosis'],
+d:[['acetazolamide','Acetazolamide','ต้นแบบของกลุ่ม · แก้ acute mountain sickness โดยต้าน respiratory alkalosis'],
+['methazolamide','Methazolamide','CAI ชนิดรับประทานอีกตัวในสไลด์ ใช้ลดความดันลูกตา'],
+['dorzolamide','Dorzolamide','CAI ชนิดหยอดตาสำหรับ glaucoma']]},
+
+{id:'sglt2',p:1,n:'SGLT2 inhibitors',al:['sglt2','sglt2 inhibitor','sglt2i','gliflozin','gliflozins'],
+site:'Proximal tubule (SGLT2 ที่ apical)',
+cl:'ยับยั้งตัวขนส่งที่ดูดกลับ glucose 80–90% ที่ proximal tubule',
+moa:'ยับยั้ง SGLT2 (low-affinity, high-capacity) → glucose และ Na⁺ ออกทางปัสสาวะ · ขับ Na⁺ เพิ่ม 30–50% · ใช้นานลด plasma volume ~7%',
+use:'Diabetes mellitus (3rd line) · acute decompensated HF และ chronic HF',
+adr:'ติดเชื้อทางเดินปัสสาวะ/อวัยวะสืบพันธุ์ · ketoacidosis · กระดูกหัก',
+more:['SGLT1 (high-affinity, low-capacity) ดูดกลับ glucose ที่เหลือ ~10%','PK: F 65%, protein binding >85%, t½ 11–17 ชม., metabolize ที่ตับ ขับทางไต'],
+d:[['canagliflozin','Canagliflozin'],['dapagliflozin','Dapagliflozin'],['empagliflozin','Empagliflozin'],['ertugliflozin','Ertugliflozin'],
+['ipragliflozin','Ipragliflozin'],['luseogliflozin','Luseogliflozin'],['remogliflozin','Remogliflozin'],['tofogliflozin','Tofogliflozin']]},
+
+{id:'osm',p:1,n:'Osmotic diuretics',al:['osmotic','osmotic diuretic'],
+site:'ส่วนที่น้ำผ่านได้: proximal tubule, thin descending limb',
+cl:'ถูกกรองที่ glomerulus แต่ไม่ถูกดูดกลับ ดึงน้ำไว้ในท่อไตด้วยแรงออสโมซิส',
+moa:'ไม่มีฤทธิ์ทางเภสัชวิทยาโดยตรง · ดึงน้ำทั้งในและนอกเซลล์เข้าพลาสมาและท่อไต → ปัสสาวะมากขึ้นโดยไม่มีผลตรงต่อ Na⁺ (ขับน้ำมาก ขับ Na⁺ น้อย)',
+use:'ลด intracranial pressure (สมองบวม) · ลด intraocular pressure (glaucoma) · เพิ่ม urine output',
+adr:'ECF ขยาย (ดึงน้ำออกจากเซลล์) · dehydration · hyperkalemia, hypernatremia',
+more:['ดูดซึมทาง GI ไม่ดี → ถ้ารับประทานอาจเกิด osmotic diarrhea'],
+d:[['mannitol','Mannitol','ให้ทาง IV · ไม่ถูก metabolize ไม่ถูกดูดกลับหรือหลั่งที่ท่อไต · ใช้เพิ่ม urine output ใน CKD'],
+['glycerin','Glycerin','ชนิดรับประทาน (คู่กับ isosorbide)',['glycerine','glycerol']],
+['isosorbide','Isosorbide','ชนิดรับประทาน (คู่กับ glycerin)'],
+['urea','Urea','ของเสียไนโตรเจนจาก metabolism ที่นำมาใช้เป็นยาขับปัสสาวะได้']]},
+
+{id:'loop',p:1,n:'Loop diuretics',al:['loop','loop diuretic','high ceiling','high ceiling diuretic','nkcc2 inhibitor'],
+site:'Thick ascending limb (TAL) ของ loop of Henle',
+cl:'ยับยั้ง Na⁺/K⁺/2Cl⁻ cotransporter ที่ thick ascending limb · ขับ Na⁺ ได้ 15–25% แรงที่สุด',
+moa:'จับ NKCC2 (BSC-1) ที่ apical ของ TAL → medulla เสียความเข้มข้น → collecting duct ดูดน้ำกลับไม่ได้แม้มี ADH · ยับยั้งการดูดกลับ Ca²⁺ และ Mg²⁺ ด้วย · Na⁺ ไปถึง CD มาก → ขับ K⁺ และ H⁺',
+use:'บวม: acute pulmonary edema, acute renal failure, cirrhosis · mild hyperkalemia · hypercalcemia (ร่วม saline) · พิษ anion: Br⁻, F⁻, I⁻ · ไม่ใช้รักษา HTN',
+adr:'HypoK⁺, hypoCa²⁺, hypoMg²⁺ · metabolic alkalosis · ototoxicity · แพ้ (มีหมู่ sulfonamide) · dehydration',
+more:['Interaction: aminoglycoside → หูเสื่อมมากขึ้น · digitalis → arrhythmia · NSAIDs, probenecid → ลดฤทธิ์ · thiazide → K⁺ ต่ำมากขึ้น · amphotericin B → พิษเพิ่ม','PK: protein binding สูง ขับแบบ unchanged ~65% ทาง GF + tubular secretion → ปรับขนาดในโรคตับ/ไต'],
+d:[['furosemide','Furosemide','ต้นแบบของกลุ่ม · ใช้เพิ่ม urine output ใน CKD',['frusemide']],
+['bumetanide','Bumetanide','ชื่อยาตัวนี้อยู่ในชื่อ transporter ที่ TAL (“…-sensitive cotransporter”, BSC-1) · metabolize ที่ตับ ~50%'],
+['torsemide','Torsemide','metabolize ที่ตับ ~80% มากที่สุดในกลุ่ม',['torasemide']],
+['ethacrynic','Ethacrynic acid','ไม่ใช่ sulfonamide แต่เป็นอนุพันธ์ phenoxyacetic acid',['ethacrynate','etacrynic acid','ethacrynic']]]},
+
+{id:'thz',p:1,n:'Thiazide & thiazide-like',al:['thiazide','thiazides','thiazide diuretic','thiazide like'],
+site:'Distal convoluted tubule (early DCT)',
+cl:'ยับยั้ง Na⁺/Cl⁻ cotransporter ที่ distal convoluted tubule · ลดการขับ Ca²⁺',
+moa:'ยับยั้ง NCC (thiazide-sensitive cotransporter, TSC) → ขับ Na⁺ ได้ไม่เกิน 5% เพราะ Na⁺ ถูกดูดกลับไปแล้ว 90% ก่อนถึง DCT · ลดการขับ Ca²⁺ (อาจผ่าน Na⁺/Ca²⁺ exchanger) · ฤทธิ์อาศัย renal prostaglandin',
+use:'Hypertension · heart failure · นิ่วจาก hypercalciuria · nephrogenic diabetes insipidus',
+adr:'Hypokalemia · hyperuricemia · hyponatremia · แพ้ / แพ้แสง (phototoxicity)',
+more:['ขับทาง organic acid secretory system ที่ PCT → แย่งกับ uric acid → hyperuricemia','NSAIDs (เช่น aspirin) ลดฤทธิ์ thiazide','Nephrogenic DI ใช้ long-acting thiazide + indomethacin'],
+d:[['chlorothiazide','Chlorothiazide','ต้นแบบ benzothiadiazine ที่ทำให้กลุ่มนี้ได้ชื่อ'],
+['hctz','Hydrochlorothiazide','ตัวหลักที่ใช้บ่อย มีสูตรผสมกับ amiloride หรือ triamterene',['hctz','hydrochlorthiazide']],
+['indapamide','Indapamide','thiazide-like ที่กระทบ uric acid และ glucose น้อยกว่า · ลดความดันได้ที่ขนาดต่ำกว่าขนาดขับปัสสาวะ'],
+['metolazone','Metolazone','thiazide-like มีหมู่ sulfonamide (สไลด์จัดคู่ indapamide และ chlorthalidone)'],
+['chlorthalidone','Chlorthalidone','thiazide-like ที่ออกฤทธิ์ยาว',['chlorothalidone','chlortalidone']]]},
+
+{id:'enac',p:1,n:'K⁺-sparing: ENaC blockers',al:['enac blocker','enac inhibitor','epithelial sodium channel blocker','epithelial na channel blocker','na channel blocker'],
+site:'Late distal tubule & collecting duct (principal cell)',
+cl:'บล็อก Na⁺ channel ที่ apical ของ principal cell · ขับ Na⁺ 2–3% แต่เก็บ K⁺',
+moa:'บล็อก epithelial Na⁺ channel (ENaC) → Na⁺ เข้าเซลล์น้อยลง → แรงขับการหลั่ง K⁺ และ H⁺ ลด → K⁺ ถูกเก็บไว้',
+use:'Hypertension ร่วมกับ loop หรือ thiazide (HCTZ/amiloride, HCTZ/triamterene)',
+adr:'Hyperkalemia (ระวังไตวาย ผู้สูงอายุ ใช้ร่วม ACE inhibitor) · metabolic acidosis · คลื่นไส้อาเจียน',
+d:[['amiloride','Amiloride','ขับออกทางไตในรูป unchanged ผ่าน organic base secretion'],
+['triamterene','Triamterene','ถูก metabolize เป็น active metabolite (4-OH) · เป็นยาที่เพิ่มความเสี่ยงนิ่ว',['triampterene']]]},
+
+{id:'mra',p:1,n:'K⁺-sparing: Aldosterone antagonists',al:['aldosterone antagonist','mra','mineralocorticoid receptor antagonist','aldosterone receptor antagonist'],
+site:'Late distal tubule & collecting duct (receptor ในไซโตพลาสซึม)',
+cl:'แย่งฮอร์โมนจับ mineralocorticoid receptor ในเซลล์ collecting duct · K⁺-sparing',
+moa:'แย่ง aldosterone จับ MR → ไม่สร้าง ENaC, K⁺ channel, Na⁺/K⁺-ATPase, H⁺-ATPase → ลดการดูดกลับ Na⁺ และการหลั่ง K⁺, H⁺',
+use:'Primary hyperaldosteronism (Conn’s syndrome) · secondary aldosteronism (บวม) · HTN และ HF ร่วมกับ loop/thiazide',
+adr:'Hyperkalemia · gynecomastia, impotence, ประจำเดือนผิดปกติ',
+more:['MR พบในหัวใจ หลอดเลือด สมองด้วย → aldosterone นาน ๆ ทำให้ fibrosis และ hypertrophy'],
+d:[['spironolactone','Spironolactone','โครงสร้าง steroid → gynecomastia (แทนที่ estrogen จาก SHBG, บล็อก androgen) · t½ 1.5 ชม. แต่ออกฤทธิ์ช้าหลายวัน',['spironolacton']],
+['canrenoate','Potassium canrenoate','aldosterone antagonist ในรูปเกลือโพแทสเซียม สไลด์จัดคู่กับ spironolactone',['canrenoate','k canrenoate','canrenone']],
+['eplerenone','Eplerenone','MRA ที่เลือกจับ receptor มากกว่า spironolactone'],
+['finerenone','Finerenone','MRA non-steroidal รุ่นที่ 3 (2019) สำหรับ diabetic kidney disease และ chronic HF']]},
+
+{id:'aden',p:1,n:'Adenosine A1 antagonists',al:['adenosine antagonist','adenosine receptor antagonist','a1 antagonist'],
+site:'Proximal tubule (A1 receptor)',
+cl:'บล็อก A1 receptor ที่ proximal tubule → ขับน้ำและ Na⁺ เล็กน้อย',
+moa:'A1 receptor ควบคุมการดูดกลับ Na⁺ ที่ PCT · บล็อกแล้วเกิด mild diuresis และ natriuresis',
+use:'ฤทธิ์ขับปัสสาวะอ่อน',
+d:[['pamabrom','Bromotheophylline','methylxanthine ที่มีอะตอม bromine',['pamabrom','bromotheophyline']],
+['caffeine','Caffeine','methylxanthine ที่อยู่ในกาแฟ'],
+['rolofylline','Rolofylline','selective adenosine A1 receptor antagonist']]},
+
+{id:'avpa',p:1,n:'Vasopressin (ADH) agonists',al:['vasopressin agonist','adh agonist','v2 agonist'],
+site:'Collecting duct (V2) · กล้ามเนื้อเรียบหลอดเลือด (V1)',
+cl:'ฮอร์โมนหรืออนาล็อกที่กระตุ้น V2 receptor → aquaporin-2 แทรกที่ collecting duct',
+moa:'V2 → Gs → cAMP → PKA → เพิ่ม aquaporin-2 ที่ apical ของ collecting duct → ดูดน้ำกลับ · V1 → หดกล้ามเนื้อเรียบหลอดเลือด · V2 affinity สูงกว่า V1 ผลต่อหลอดเลือดจึงเห็นเมื่อขนาดสูง',
+use:'Central diabetes insipidus',
+more:['Central DI = สร้าง vasopressin ไม่พอ · nephrogenic DI = collecting duct ไม่ตอบสนอง (ใช้ thiazide)'],
+d:[['vasopressin','Vasopressin','nonapeptide จาก posterior pituitary · t½ 10 นาที · ไม่ใช้รักษา DI ระยะยาวเพราะสั้นและกระตุ้น V1 · ใช้ transient polyuria (IV, SC, IM)',['avp','arginine vasopressin','adh','antidiuretic hormone']],
+['lypressin','Lypressin','อนาล็อกที่ใช้ lysine แทน arginine ตำแหน่งที่ 8 · ไม่เลือก receptor เหมือน AVP แต่ให้ทางจมูก',['lysine vasopressin']],
+['desmopressin','Desmopressin','ยา DOC ของ central DI · เลือก V2 สูง 3000 เท่า · t½ 75 นาที · พ่นจมูก 10–40 mcg อยู่ได้ 6–20 ชม. · ใช้ primary nocturnal enuresis',['ddavp','ddvap']]]},
+
+{id:'vapt',p:1,n:'Vasopressin antagonists',al:['vaptan','vaptans','vasopressin antagonist','adh antagonist','v2 antagonist','vasopressin receptor antagonist'],
+site:'Collecting duct (V2)',
+cl:'บล็อก V2 receptor → aquaporin-2 ลด → ขับน้ำโดยไม่ขับ Na⁺',
+moa:'ลดฤทธิ์ aquaporin-2 และการดูดน้ำกลับ → diuresis โดยไม่มีผลต่อ Na⁺',
+use:'SIADH · hyponatremia (euvolemic/hypervolemic) · บวมจาก CHF, ไตวาย, cirrhosis',
+adr:'Hypernatremia · ปากแห้ง (tolvaptan) · deep vein thrombosis',
+d:[['conivaptan','Conivaptan','บล็อกทั้ง V1 และ V2'],['tolvaptan','Tolvaptan','selective V2 · ADR ปากแห้ง'],['lixivaptan','Lixivaptan','selective V2 อีกตัว (คู่กับ tolvaptan)']]},
+
+{id:'np',p:1,n:'Natriuretic peptide analogs',al:['natriuretic peptide','natriuretic peptide analog','np analog'],
+site:'Inner medullary collecting duct',
+cl:'อนาล็อกของเปปไทด์จากหัวใจ บล็อก cation channel (CNGC) ที่ inner medullary collecting duct',
+moa:'บล็อก cyclic nucleotide-gated nonspecific cation channel (CNGC) + ยับยั้งการหลั่ง angiotensin และ aldosterone → natriuresis · ตัวจริงในร่างกาย: ANP, BNP, CNP, urodilatin',
+use:'Acute decompensated CHF ที่หอบขณะพัก · ให้ IV infusion (t½ สั้นมาก)',
+more:['สไลด์สะกด carperitide เป็น “carpersitide”'],
+d:[['nesiritide','Nesiritide','human recombinant BNP'],['carperitide','Carperitide','human recombinant ANP',['carpersitide']]]},
+
+{id:'vpi',p:1,n:'Vasopeptidase inhibitors',al:['vasopeptidase inhibitor','patrilat'],
+site:'เอนไซม์ในหลอดเลือดและไต',
+cl:'ยับยั้งสองเอนไซม์พร้อมกัน: neutral endopeptidase และ ACE',
+moa:'ยับยั้ง neutral endopeptidase (natriuretic peptide เพิ่ม) + ACE (angiotensin II ลด) → vasodilation, natriuresis, ความดันลด',
+use:'Hypertension',
+d:[['omapatrilat','Omapatrilat'],['sampatrilat','Sampatrilat'],['fasidotrilat','Fasidotrilat']]},
+
+{id:'stone',p:1,n:'ยาป้องกันนิ่ว (non-calcium)',al:['ยาป้องกันนิ่ว'],
+site:'ลดสารก่อนิ่วในปัสสาวะ',
+cl:'ยาป้องกันนิ่วชนิดที่ไม่ใช่แคลเซียม',
+moa:'นิ่วแคลเซียมป้องกันด้วย thiazide (ลด Ca²⁺ ในปัสสาวะ) · นิ่ว uric acid ป้องกันด้วย allopurinol · นิ่ว cystine ป้องกันด้วย D-penicillamine',
+use:'นิ่ว uric acid และ cystine · ผู้ป่วยนิ่วควรดื่มน้ำให้ปัสสาวะเกิน 2000 mL/วัน เลี่ยงอาหาร oxalate สูง (ผักโขม โกโก้ ใบชา ถั่ว rhubarb, wheat bran)',
+more:['Cystinuria: autosomal recessive ขนส่ง cystine, ornithine, arginine, lysine ที่ PCT ผิดปกติ'],
+d:[['allopurinol','Allopurinol','ยับยั้ง xanthine oxidase → uric acid ในปัสสาวะลด → ป้องกันนิ่ว uric acid'],
+['penicillamine','D-penicillamine','จับ cysteine เป็น disulfide ที่ละลายน้ำ → ป้องกันนิ่ว cystine',['penicillamine','d penicillamine']]]},
+
+{id:'alk',p:2,n:'ยาเปลี่ยน pH ปัสสาวะ',al:['urinary alkalinizer','alkalinizer'],
+site:'ปัสสาวะปกติ pH ~6 (ช่วง 5–8.5)',
+cl:'ยาที่ใช้ปรับ pH ของปัสสาวะ',
+moa:'ทำให้ด่าง: CAI (ยับยั้งการดูดกลับ HCO₃⁻), citrate (Krebs cycle ได้ HCO₃⁻), sodium bicarbonate · ทำให้กรด: ammonium chloride',
+use:'Urinary alkalinization: เพิ่มการละลายของยาที่เป็นกรด (sulfonamide: co-trimoxazole, sulfasalazine) · ลดการเกิดนิ่ว uric acid และ cystine',
+more:['ปัสสาวะด่าง: กินมังสวิรัติ ทางเดินปัสสาวะอุดตัน UTI ไตวาย · ปัสสาวะกรด: กินเนื้อ acidosis DM คุมไม่ได้ อดอาหาร ขาดน้ำ'],
+extra:['acetazolamide','dorzolamide','methazolamide'],
+d:[['citrate','Citrate','เกลือ sodium หรือ potassium ที่ถูก metabolize ใน Krebs cycle ได้ bicarbonate',['sodium citrate','potassium citrate','na citrate','k citrate'],'Sodium / potassium citrate'],
+['nahco3','Sodium bicarbonate','ด่างโดยตรง ใช้ทำให้ปัสสาวะเป็นด่าง',['nahco3','bicarbonate','sodium bicarb']],
+['nh4cl','Ammonium chloride','ทำให้ปัสสาวะเป็นกรด · ใช้น้อย · ใช้ทดสอบ renal tubular acidosis',['nh4cl']]]},
+
+{id:'xo',p:2,n:'Gout: ยาในแผนภาพ uric acid',al:['xanthine oxidase inhibitor','xoi'],
+site:'Purine → hypoxanthine → xanthine → uric acid',
+cl:'ยารักษา gout จากแผนภาพ uric acid pathway',
+moa:'ลดการสร้าง uric acid (xanthine oxidase inhibitor) · ย่อย uric acid (uricase) · ลดการอักเสบจากผลึก urate',
+use:'Hyperuricemia, gout',
+more:['แผนภาพสะกด pegloticase เป็น “pigloticase”'],
+extra:['allopurinol'],
+d:[['febuxostat','Febuxostat','ยับยั้ง xanthine oxidase เหมือน allopurinol'],
+['pegloticase','Pegloticase','เอนไซม์ uricase เปลี่ยน uric acid เป็น allantoin ที่ขับออกง่าย',['pigloticase']],
+['colchicine','Colchicine','ลดการอักเสบเฉียบพลันจากผลึก urate (ลด phagocytosis ของ neutrophil)']]},
+
+{id:'uric',p:2,n:'Uricosuric agents',al:['uricosuric','uricosurics','uricosuric agent','urat1 inhibitor'],
+site:'Proximal tubule: URAT1 (ดูดกลับ) · OAT1/OAT3 (หลั่ง)',
+cl:'เพิ่มการขับ uric acid โดยยับยั้ง URAT1 ที่ proximal tubule',
+moa:'ยับยั้ง urate anion transporter 1 (URAT1) → ดูดกลับ uric acid ลด (ปกติขับได้แค่ 8–12%) · ยับยั้ง OAT1/OAT3 → ลดการหลั่งกรดอ่อนตัวอื่น',
+use:'Hyperuricemia, gout',
+adr:'ระคายเคือง GI · allergic dermatitis · aplastic anemia (พบน้อย) · ต้องดื่มน้ำมากเพื่อกันนิ่ว',
+d:[['probenecid','Probenecid','ยับยั้ง URAT1 และ OAT1/OAT3 → ระดับ penicillin สูงขึ้น · ใช้คู่ cidofovir ลด nephrotoxicity · ลดฤทธิ์ loop diuretic'],
+['sulfinpyrazone','Sulfinpyrazone','ยับยั้งการดูดกลับ uric acid ที่ PCT อย่างแรง (คู่กับ benzbromarone)'],
+['benzbromarone','Benzbromarone','ยับยั้งการดูดกลับ uric acid ที่ PCT อย่างแรง (คู่กับ sulfinpyrazone)',['benzbomarone']],
+['salicylates','Salicylates','ขนาดต่ำยับยั้งการหลั่ง uric acid (OAT1/3) · ขนาดสูงยับยั้ง URAT1 → ขับ uric acid',['salicylate','salicylic acid','aspirin']]]},
+
+{id:'dopa',p:2,n:'D1 agonists: เพิ่ม renal blood flow',al:['dopaminergic','d1 agonist','dopamine agonist'],
+site:'D1 receptor ที่หลอดเลือดไต',
+cl:'กระตุ้น D1 receptor (Gs, cAMP เพิ่ม) ที่หลอดเลือดไต → renal blood flow เพิ่ม',
+moa:'D1 อยู่ที่หลอดเลือดไตเป็นหลัก (Gs → cAMP เพิ่ม) → กล้ามเนื้อเรียบคลาย → หลอดเลือดไตขยาย · D2 อยู่ใน CNS เป็นหลัก',
+use:'Shock · ความดันสูงวิกฤต',
+d:[['dopamine','Dopamine','ขนาดต่ำ 1–5 mcg/kg/min IV ขยายหลอดเลือดไต · กระตุ้น β1 ที่หัวใจ · ขนาดสูงกระตุ้น α1 · ใช้ cardiogenic shock'],
+['fenoldopam','Fenoldopam','D1 agonist แบบ IV infusion · ใช้ severe/emergency hypertension']]},
+
+{id:'raas',p:2,n:'ACE inhibitors & ARBs',al:['acei','ace inhibitor','arb','arbs','angiotensin receptor blocker'],
+site:'Afferent และ efferent arteriole',
+cl:'ลด angiotensin II → arteriole ที่ไตหดตัวน้อยลง ปกป้องไตจากเบาหวาน',
+moa:'ลด angiotensin II → vasodilation · efferent/afferent arteriole หดตัวน้อยลง → renal blood flow เพิ่ม · ความดันใน glomerulus ลด → protein รั่วน้อยลง',
+use:'ปกป้องไตจากเบาหวานและโรคหัวใจหลอดเลือด · เพิ่ม renal blood flow ใน CKD',
+adr:'Hyperkalemia เมื่อใช้ร่วมยา K⁺-sparing',
+more:['Sick day rule: หยุด ACEi/ARB, NSAIDs, diuretics, SGLT2i ชั่วคราวเมื่อป่วยหรือขาดน้ำ'],
+d:[['captopril','Captopril','ACE inhibitor ตัวแรกในสไลด์'],['lisinopril','Lisinopril','ACE inhibitor'],['ramipril','Ramipril','ACE inhibitor'],
+['losartan','Losartan','angiotensin receptor blocker (ARB) ตัวแรกในสไลด์'],['irbesartan','Irbesartan','angiotensin receptor blocker (ARB)']]},
+
+{id:'incont',p:2,n:'Incontinence & enuresis',al:[],
+site:'กระเพาะปัสสาวะ / ท่อปัสสาวะ',
+cl:'ใช้รักษา stress incontinence หรือปัสสาวะรดที่นอน',
+moa:'Stress incontinence พบในผู้ใหญ่และผู้สูงอายุ · enuresis (ปัสสาวะรดที่นอน) ปกติในเด็กเล็ก · primary nocturnal enuresis ใช้ desmopressin หรือ amitriptyline',
+use:'Stress incontinence · primary nocturnal enuresis',
+extra:['desmopressin'],
+d:[['duloxetine','Duloxetine','ใช้รักษา stress incontinence (สไลด์เขียนว่า SSRI ตามจริงเป็น SNRI)'],
+['amitriptyline','Amitriptyline','TCA ที่ใช้ primary nocturnal enuresis (คู่กับ desmopressin)',['amitryptylline','amitryptyline']]]},
+
+{id:'antim',p:2,n:'Antimuscarinics (M3 antagonists)',al:['antimuscarinic','anticholinergic','m3 antagonist','muscarinic antagonist'],
+site:'M3 receptor ที่ detrusor muscle',
+cl:'บล็อก M3 receptor ที่ detrusor muscle · ใช้ overactive bladder',
+moa:'กล้ามเนื้อเรียบคลาย → detrusor บีบตัวได้น้อยลง',
+use:'Overactive bladder (OAB) · nocturnal enuresis ในเด็กอายุมากกว่า 10 ปี',
+adr:'ปากแห้ง ท้องผูก ปัสสาวะลำบาก · ข้อห้าม: glaucoma',
+more:['สไลด์ยังระบุ diabetes insipidus เป็นข้อบ่งใช้','รูปแบบยา: เม็ด และแผ่นแปะผิวหนัง (oxybutynin)','Combination: antimuscarinic + α1 blocker · antimuscarinic + β3 agonist'],
+d:[['oxybutynin','Oxybutynin','มีรูปแบบแผ่นแปะผิวหนัง (transdermal patch)'],
+['tolterodine','Tolterodine','สไลด์จัดคู่กับ fesoterodine'],['fesoterodine','Fesoterodine','สไลด์จัดคู่กับ tolterodine'],
+['propiverine','Propiverine'],['trospium','Trospium'],
+['solifenacin','Solifenacin'],['darifenacin','Darifenacin'],['imidafenacin','Imidafenacin'],
+['flavoxate','Flavoxate','ยา spasmolytic ที่มีฤทธิ์ antimuscarinic เมื่อให้ขนาดสูง']]},
+
+{id:'b3',p:2,n:'β3 agonists',al:['beta3 agonist','b3 agonist','beta 3 agonist'],
+site:'β3 receptor ที่ detrusor',
+cl:'กระตุ้น β3 adrenoceptor ให้ detrusor คลายตัว · ใช้ overactive bladder',
+moa:'β3 receptor ใน bladder ทำให้ detrusor muscle คลายตัว',
+use:'Overactive bladder · ใช้ร่วม antimuscarinic ได้',
+adr:'ผลข้างเคียงรุนแรงน้อย',
+d:[['mirabegron','Mirabegron'],['vibegron','Vibegron']]},
+
+{id:'a1',p:2,n:'α1 blockers (BPH)',al:['alpha blocker','alpha1 blocker','a1 blocker','alpha1 antagonist'],
+site:'α1 receptor ที่ prostate และ bladder neck',
+cl:'บล็อก α1 adrenoceptor ที่ prostate · ใช้ BPH',
+moa:'ลดการหดตัวของกล้ามเนื้อเรียบ → แก้ dynamic bladder-outlet obstruction',
+use:'BPH / male LUTS',
+adr:'Hypotension (first-dose phenomenon)',
+more:['Combination: α1 blocker + 5α-reductase inhibitor · antimuscarinic + α1 blocker'],
+d:[['prazosin','Prazosin','α1 blocker ไม่เลือก subtype (คู่กับ doxazosin)'],['doxazosin','Doxazosin','α1 blocker ไม่เลือก subtype (คู่กับ prazosin)'],
+['tamsulosin','Tamsulosin','เลือก α1A ที่ prostate'],['silodosin','Silodosin','เลือก α1A ที่ prostate (คู่กับ tamsulosin)']]},
+
+{id:'5ari',p:2,n:'5α-reductase inhibitors',al:['5ari','5 alpha reductase inhibitor','5a reductase inhibitor'],
+site:'5α-reductase ใน prostate',
+cl:'ยับยั้งการเปลี่ยน testosterone เป็น dihydrotestosterone · ใช้ BPH',
+moa:'ยับยั้ง 5α-reductase → DHT ลด → ชะลอการโตของ prostate (static obstruction)',
+use:'BPH: ลดการดำเนินโรคและอาการปัสสาวะ',
+adr:'Libido ลด',
+d:[['finasteride','Finasteride','ยับยั้ง 5α-reductase type 2 (ในแผนภาพ)'],['dutasteride','Dutasteride','ยับยั้งทั้ง type 1 และ type 2']]},
+
+{id:'pde5',p:2,n:'PDE5 inhibitors',al:['pde5','pde5 inhibitor','pde5i','phosphodiesterase 5 inhibitor'],
+site:'กล้ามเนื้อเรียบของ prostate, bladder และหลอดเลือด',
+cl:'ยับยั้งเอนไซม์ที่ย่อย cGMP → กล้ามเนื้อเรียบคลาย · ใช้ BPH',
+moa:'ยับยั้ง PDE5 → cGMP เพิ่ม → กล้ามเนื้อเรียบคลาย',
+use:'บรรเทาอาการ BPH / male LUTS',
+adr:'การมองเห็นผิดปกติ · hypotension (ระวังใช้ร่วม nitrates)',
+d:[['sildenafil','Sildenafil'],['tadalafil','Tadalafil','',['tadanafil']],['vardenafil','Vardenafil']]},
+
+{id:'pbind',p:2,n:'CKD: Phosphate binders',al:['phosphate binder'],
+site:'ทางเดินอาหาร',
+cl:'ใช้ใน CKD เพื่อลดการดูดซึม phosphate จากทางเดินอาหาร',
+moa:'จับ phosphate ในลำไส้ → ดูดซึมน้อยลง · CKD: hyperphosphatemia ทำให้ hypocalcemia',
+use:'Hyperphosphatemia ใน CKD',
+more:['สไลด์เขียน “calcium bicarbonate” ตัวที่ใช้จริงคือ calcium carbonate'],
+d:[['caco3','Calcium carbonate','binder ที่มีแคลเซียม → hypercalcemia, hypercalciuria, calcium phosphate เกาะอวัยวะ',['calcium bicarbonate','caco3']],
+['aloh3','Aluminium hydroxide','ยาลดกรด (alum gel) ที่ใช้จับ phosphate',['aluminum hydroxide','alum gel','aloh3']],
+['sevelamer','Sevelamer','anion exchange resin ที่จับ phosphate'],
+['lanthanum','Lanthanum','โลหะ (La) ลดการดูดซึม phosphate',['lanthanum carbonate']]]},
+
+{id:'hyperk',p:2,n:'CKD: Hyperkalemia',al:[],
+site:'ลำไส้ (resin) · เซลล์กล้ามเนื้อ (shift) · หัวใจ',
+cl:'ใช้จัดการ hyperkalemia ใน CKD',
+moa:'ไล่ K⁺ ออกทางลำไส้ (cation exchange resin) · ดัน K⁺ เข้าเซลล์ (insulin, β2 agonist ผ่าน Na⁺/K⁺-ATPase) · ปกป้องหัวใจ (calcium) · loop diuretic เพิ่มการขับ K⁺',
+use:'Hyperkalemia',
+d:[['sps','Sodium polystyrene sulfonate','cation exchange resin ที่แลก K⁺ กับ Na⁺',['kayexalate','sps'],'Sodium polystyrene sulfonate (Kayexalate)'],
+['cps','Calcium polystyrene sulfonate','cation exchange resin ที่แลก K⁺ กับ Ca²⁺',['kalimate','cps'],'Calcium polystyrene sulfonate (Kalimate)'],
+['insulin','Insulin + glucose','ดัน K⁺ เข้าเซลล์ผ่าน Na⁺/K⁺-ATPase',['insulin','insulin glucose','regular insulin']],
+['salbutamol','Salbutamol','β2 agonist แบบพ่น nebulizer ดัน K⁺ เข้าเซลล์',['albuterol']],
+['cagluc','Calcium gluconate','ให้เมื่อ K⁺ > 6.5 mEq/L เพื่อเพิ่ม threshold ของหัวใจ ไม่ได้ลด K⁺',['ca gluconate']]]},
+
+{id:'anemia',p:2,n:'CKD: Anemia & vitamin D',al:[],
+site:'ไขกระดูก · ลำไส้และกระดูก',
+cl:'ใช้แก้ anemia หรือขาด active vitamin D ใน CKD',
+moa:'ไตเสื่อม → สร้าง erythropoietin และ active vitamin D ได้น้อย',
+use:'Anemia และ vitamin D ต่ำใน CKD',
+d:[['ferrous','Ferrous fumarate','ธาตุเหล็กเสริมในรูปเกลือ fumarate',['fbc','iron','ferrous'],'Ferrous fumarate (FBC)'],
+['folic','Folic acid','วิตามินที่เสริมคู่ธาตุเหล็ก',['folate']],
+['epo','Erythropoietin','ฮอร์โมนจาก interstitial fibroblast ของไต · hypoxia กระตุ้นผ่าน HIF',['epo','epoetin','epoetin alfa']],
+['calcitriol','Calcitriol','active vitamin D (1,25-dihydroxyvitamin D₃)'],
+['alfacalcidol','Alfacalcidol','vitamin D ที่ตับเปลี่ยนเป็นรูป active (1α-hydroxy)',['alphacalcidol']]]},
+
+{id:'dial',p:2,n:'Dialysis & supportive care',al:[],
+site:'วงจรฟอกเลือด · อาการปวด · การติดเชื้อ',
+cl:'ใช้ระหว่างฟอกเลือด หรือดูแลอาการใน CKD',
+moa:'กันเลือดแข็งในวงจรฟอกเลือด · ระงับปวด · ยาปฏิชีวนะต้องปรับขนาดตามไต (cephalosporins, fluoroquinolones)',
+use:'Dialysis · pain',
+d:[['heparin','Heparin','ยากันเลือดแข็งหลักระหว่างฟอกเลือด',['unfractionated heparin','ufh']],
+['enoxaparin','Enoxaparin','low molecular weight heparin ที่ใช้ในการฟอกเลือด',['lmwh']],
+['fondaparinux','Fondaparinux','pentasaccharide ยับยั้ง factor Xa ใช้ในการฟอกเลือด'],
+['epoprostenol','Epoprostenol','prostacyclin analog ที่ใช้ในการฟอกเลือด'],
+['paracetamol','Paracetamol','ยาแก้ปวดพื้นฐานในผู้ป่วยไต',['acetaminophen']],
+['tramadol','Tramadol','ยาแก้ปวดกลุ่ม narcotic ที่สไลด์ยกตัวอย่าง']]},
+
+{id:'other',p:2,n:'สารอื่นที่มีผลต่อไต',al:[],
+site:'ไตและการหลั่ง ADH',
+cl:'สารที่มีผลต่อการทำงานของไต',
+moa:'Ethanol ยับยั้งการหลั่ง ADH → ปัสสาวะมาก · NSAIDs ยับยั้ง prostaglandin ที่ขยายหลอดเลือด (PGE₂, PGI₂) → renal blood flow และ GFR ลด',
+d:[['ethanol','Ethanol','ยับยั้งการหลั่ง ADH → ปัสสาวะมาก',['alcohol','etoh']],
+['nsaids','NSAIDs','ลด renal blood flow ในไตวาย · ลดฤทธิ์ thiazide และ loop',['nsaid','ibuprofen','naproxen','diclofenac']]]}
+];
+
+/* ---------- แผงโจทย์รวม (ข้ามกลุ่ม) ---------- */
+const ACEI=['ACE inhibitors','acei','ace inhibitor','captopril','lisinopril','ramipril'];
+const ARB=['ARBs','arb','angiotensin receptor blocker','losartan','irbesartan'];
+const SETS=[
+{id:'sites',p:1,n:'ยาขับปัสสาวะตามตำแหน่งบน nephron',q:'พิมพ์ชื่อกลุ่ม หรือชื่อยาตัวใดก็ได้ในกลุ่ม ให้ตรงกับตำแหน่งออกฤทธิ์',it:[
+{cap:'PCT · เอนไซม์',cls:'cai'},{cap:'PCT · ตัวขนส่ง glucose',cls:'sglt2'},{cap:'PCT · A1 receptor',cls:'aden'},{cap:'PCT + descending limb',cls:'osm'},
+{cap:'Thick ascending limb',cls:'loop'},{cap:'DCT',cls:'thz'},{cap:'CD · Na⁺ channel',cls:'enac'},{cap:'CD · receptor ในเซลล์',cls:'mra'},
+{cap:'CD · V2 receptor',cls:'vapt'},{cap:'Inner medullary CD',cls:'np'}]},
+{id:'kplus',p:1,n:'ยาขับปัสสาวะกับระดับ K⁺',q:'กลุ่มไหนทำให้ K⁺ ในเลือดต่ำ กลุ่มไหนทำให้สูง',it:[
+{cap:'K⁺ ต่ำ',cls:'loop'},{cap:'K⁺ ต่ำ',cls:'thz'},{cap:'K⁺ ต่ำ',cls:'cai'},{cap:'K⁺ สูง',cls:'enac'},{cap:'K⁺ สูง',cls:'mra'},{cap:'K⁺ สูง',cls:'osm'}]},
+{id:'loopddi',p:1,n:'Drug interaction ของ loop diuretics',q:'ยาหรือกลุ่มยาที่ต้องระวังเมื่อใช้ร่วมกับ loop',it:[
+{cap:'หูเสื่อมมากขึ้น',free:['Aminoglycosides','aminoglycoside','gentamicin','amikacin']},{cap:'arrhythmia',free:['Digitalis glycoside','digitalis','digoxin']},
+{cap:'ลดฤทธิ์ขับปัสสาวะ',id:'nsaids'},{cap:'ลดฤทธิ์ขับปัสสาวะ',id:'probenecid'},{cap:'K⁺ ต่ำมากขึ้น',cls:'thz'},{cap:'พิษเพิ่มขึ้น',free:['Amphotericin B','amphotericin']}]},
+{id:'di',p:1,n:'Diabetes insipidus',q:'ยารักษา DI แต่ละชนิด',it:[
+{cap:'Central DI (DOC)',id:'desmopressin'},{cap:'Nephrogenic DI',cls:'thz'},{cap:'Nephrogenic DI (NSAID ที่ให้ร่วม)',free:['Indomethacin','indometacin']}]},
+{id:'stones',p:1,n:'ยาป้องกันนิ่วแต่ละชนิด',q:'นิ่วแต่ละชนิดป้องกันด้วยยาอะไร',it:[
+{cap:'นิ่วแคลเซียม',cls:'thz'},{cap:'นิ่ว uric acid',id:'allopurinol'},{cap:'นิ่ว cystine',id:'penicillamine'},{cap:'ทำปัสสาวะด่าง',ids:['citrate','nahco3']}]},
+{id:'stonerisk',p:1,n:'ยาที่เพิ่มความเสี่ยงนิ่ว',q:'สไลด์ Risk factors ระบุยา 7 รายการ',it:[
+{free:['Calcium supplements','calcium supplement','calcium']},{free:['Vitamin D supplements','vitamin d','vit d']},{id:'acetazolamide'},
+{free:['Ascorbic acid >4 g/วัน','ascorbic acid','vitamin c','vit c']},{free:['Sulfonamides','sulfonamide','sulfa']},{id:'triamterene'},{free:['Indinavir']}]},
+{id:'ckd',p:2,n:'CKD: เพิ่ม urine output และ renal blood flow',q:'ยาสองข้อแรกในหัวข้อ Drugs used in renal failure',it:[
+{cap:'↑ urine output',id:'furosemide'},{cap:'↑ urine output',id:'mannitol'},{cap:'↑ RBF (ขนาดต่ำ)',id:'dopamine'},{cap:'↑ RBF',free:ACEI},{cap:'↑ RBF',free:ARB}]},
+{id:'sick',p:2,n:'Sick day rules ใน CKD',q:'ยาที่ควรหยุดชั่วคราวเมื่อป่วยหรือขาดน้ำ',it:[
+{cap:'ไตเสื่อมเร็วขึ้น',free:ACEI},{cap:'ไตเสื่อมเร็วขึ้น',free:ARB},{cap:'ไตเสื่อมเร็วขึ้น',id:'nsaids'},
+{cap:'ไตเสื่อมเร็วขึ้น',free:['Diuretics','diuretic','furosemide','hydrochlorothiazide','spironolactone']},{cap:'ไตเสื่อมเร็วขึ้น',cls:'sglt2'},
+{cap:'ยาสะสม เกิด ADR',free:['Metformin']},{cap:'ยาสะสม เกิด ADR',free:['Sulfonylureas','sulfonylurea','glipizide','glibenclamide','gliclazide']}]},
+{id:'luts',p:2,n:'Male LUTS และ OAB: กลุ่มยา',q:'กลุ่มยาตามเป้าหมายบน bladder และ prostate',it:[
+{cap:'Dynamic obstruction',cls:'a1'},{cap:'Static obstruction',cls:'5ari'},{cap:'cGMP เพิ่ม',cls:'pde5'},{cap:'Detrusor · M3',cls:'antim'},{cap:'Detrusor · β3',cls:'b3'}]}
+];
+
+/* ---------- โจทย์ทายชื่อแบบแนวคิด ---------- */
+const QS=[
+{p:1,c:['ยาขับปัสสาวะที่ทำให้ Ca²⁺ ในปัสสาวะลดลง','จึงใช้ป้องกันนิ่วแคลเซียมระยะยาว และใช้ใน nephrogenic DI'],a:{cls:'thz'}},
+{p:1,c:['ให้ร่วมกับ normal saline เพื่อรักษา hypercalcemia','ทำให้ hypoMg²⁺ และ ototoxicity'],a:{cls:'loop'}},
+{p:1,c:['ยา DOC ของ central diabetes insipidus'],a:{id:'desmopressin'}},
+{p:1,c:['Nephrogenic DI ใช้ thiazide ออกฤทธิ์ยาวร่วมกับ NSAID ตัวนี้'],a:{free:['Indomethacin','indometacin']}},
+{p:1,c:['ยาต้านเชื้อที่ใช้ร่วมกับ loop diuretic แล้วหูเสื่อมมากขึ้น'],a:{free:['Aminoglycosides','aminoglycoside','gentamicin','amikacin']}},
+{p:1,c:['ยาหัวใจที่ใช้ร่วมกับ loop diuretic แล้วเสี่ยง arrhythmia'],a:{free:['Digoxin','digitalis','digitalis glycoside']}},
+{p:1,c:['ปัสสาวะ: NaHCO₃ +++ (มากที่สุด), NaCl +, K⁺ + · เลือด: pH ลด'],a:{cls:'cai'}},
+{p:1,c:['ปัสสาวะ: NaCl ++++, NaHCO₃ 0, K⁺ + · เลือด: pH สูงขึ้น','แรงที่สุดในบรรดายาขับปัสสาวะ'],a:{cls:'loop'}},
+{p:1,c:['ปัสสาวะ: NaCl +, K⁺ ลดลง · เลือด: pH ลด','ขับ Na⁺ ได้แค่ 2–3% ของที่กรอง'],a:{clss:['enac','mra']}},
+{p:1,c:['ยารักษา Conn’s syndrome (primary aldosteronism)'],a:{cls:'mra'}},
+{p:1,c:['Gynecomastia เพราะแทนที่ estrogen บน SHBG และบล็อก androgen'],a:{id:'spironolactone'}},
+{p:1,c:['ใช้ใน SIADH และ hyponatremia แบบ euvolemic','ADR: hypernatremia, DVT'],a:{cls:'vapt'}},
+{p:1,c:['ลด intracranial pressure ในภาวะสมองบวม','ให้ทาง IV ไม่ถูก metabolize'],a:{id:'mannitol'}},
+{p:1,c:['แก้ acute mountain sickness','ทำให้ปัสสาวะด่างแต่เลือดเป็นกรด'],a:{id:'acetazolamide'}},
+{p:1,c:['ใช้ acute decompensated CHF ที่หอบขณะพัก ให้ IV infusion','เป็น recombinant BNP'],a:{id:'nesiritide'}},
+{p:1,c:['ADR: ติดเชื้อทางเดินปัสสาวะและอวัยวะสืบพันธุ์ ketoacidosis','ใช้ใน DM และ heart failure'],a:{cls:'sglt2'}},
+{p:1,c:['ยาต้านเชื้อตัวแรกที่เป็นต้นกำเนิดของยาขับปัสสาวะกลุ่ม sulfonamide','ทำให้ขับปัสสาวะอ่อน ๆ และ metabolic acidosis'],a:{free:['Sulfanilamide']}},
+{p:1,c:['Loop diuretic ที่ไม่มีหมู่ sulfonamide'],a:{id:'ethacrynic'}},
+{p:1,c:['Thiazide-like ที่ออกฤทธิ์ยาว'],a:{id:'chlorthalidone'}},
+{p:1,c:['Cystinuria: จับ cysteine เป็น disulfide ที่ละลายน้ำ'],a:{id:'penicillamine'}},
+{p:1,c:['ยาหยอดตาในกลุ่ม carbonic anhydrase inhibitor'],a:{id:'dorzolamide'}},
+{p:1,c:['ยาลดความดันที่ทำให้ hyperkalemia เมื่อใช้ร่วมกับ amiloride'],a:{free:ACEI}},
+{p:2,c:['ทำให้ระดับ penicillin ในเลือดสูงขึ้น','ยับยั้ง OAT1/OAT3'],a:{id:'probenecid'}},
+{p:2,c:['ให้คู่กับ cidofovir เพื่อลด nephrotoxicity'],a:{id:'probenecid'}},
+{p:2,c:['ขนาดต่ำทำให้ uric acid สูงขึ้น ขนาดสูงกลับเพิ่มการขับ uric acid'],a:{id:'salicylates'}},
+{p:2,c:['ใช้ทดสอบ renal tubular acidosis','ทำให้ปัสสาวะเป็นกรด'],a:{id:'nh4cl'}},
+{p:2,c:['Hyperkalemia ที่ K⁺ > 6.5 mEq/L ให้ยานี้ก่อน','ไม่ได้ลด K⁺ แต่ปกป้องหัวใจ'],a:{id:'cagluc'}},
+{p:2,c:['Hyperkalemia: β2 agonist ชนิดพ่น'],a:{id:'salbutamol'}},
+{p:2,c:['สารที่ยับยั้งการหลั่ง ADH ทำให้ปัสสาวะมาก'],a:{id:'ethanol'}},
+{p:2,c:['ลด renal blood flow และ GFR ในผู้ป่วยไตวาย','ยับยั้ง PGE₂/PGI₂ ที่ขยาย afferent arteriole'],a:{id:'nsaids'}},
+{p:2,c:['ADR: first-dose hypotension','ใช้ใน BPH'],a:{cls:'a1'}},
+{p:2,c:['ข้อห้ามใช้: glaucoma','ADR: ปากแห้ง ท้องผูก ปัสสาวะลำบาก'],a:{cls:'antim'}},
+{p:2,c:['ทำให้ testosterone เปลี่ยนเป็น DHT ไม่ได้','ADR: libido ลด'],a:{cls:'5ari'}},
+{p:2,c:['เพิ่ม cGMP · ADR การมองเห็นผิดปกติ','ใช้บรรเทาอาการ BPH'],a:{cls:'pde5'}},
+{p:2,c:['ใช้รักษา stress incontinence'],a:{id:'duloxetine'}},
+{p:2,c:['Primary nocturnal enuresis (ตอบตัวใดก็ได้ในสองตัว)'],a:{ids:['desmopressin','amitriptyline']}},
+{p:2,c:['Phosphate binder ที่อาจทำให้ hypercalcemia และ calcification'],a:{id:'caco3'}},
+{p:2,c:['Anion exchange resin ที่จับ phosphate'],a:{id:'sevelamer'}},
+{p:2,c:['D1 agonist แบบ IV สำหรับ hypertensive emergency'],a:{id:'fenoldopam'}},
+{p:2,c:['Antimuscarinic ที่มีแผ่นแปะผิวหนัง'],a:{id:'oxybutynin'}},
+{p:2,c:['α1 blocker ที่เลือก α1A ที่ prostate (ตอบตัวใดก็ได้ในสองตัว)'],a:{ids:['tamsulosin','silodosin']}},
+{p:2,c:['ฮอร์โมนจากไตที่ hypoxia กระตุ้นผ่าน HIF','ใช้แก้ anemia ใน CKD'],a:{id:'epo'}},
+{p:2,c:['Cation exchange resin ที่ใช้ใน hyperkalemia (ตอบตัวใดก็ได้ในสองตัว)'],a:{ids:['sps','cps']}},
+{p:2,c:['ทำให้ปัสสาวะด่างโดยถูก metabolize ใน Krebs cycle'],a:{id:'citrate'}}
+];
+
+/* ---------- เตรียมข้อมูล ---------- */
+const CI={},D={},DL=[];
+CL.forEach((c,i)=>{c.col=PAL[i%PAL.length];CI[c.id]=c;c.ids=[];c.d.forEach(([id,n,h,a,lab])=>{const d={id,n,h:h||'',a:a||[],lab:lab||n,c};D[id]=d;DL.push(d);c.ids.push(id)})});
+const RSETS=[...CL.map(c=>({id:'c:'+c.id,p:c.p,n:c.n,q:c.cl,cls:c.id,it:[...c.ids,...(c.extra||[])].map(id=>({id}))})),...SETS];
+
+const S={m:{},view:'home',hp:'all',names:false,cs:'all',fs:'all',rset:''};
+const KEY='renalRecall.v1';
+try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');if(j.m)S.m=j.m;if(typeof j.names==='boolean')S.names=j.names}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({m:S.m,names:S.names}))}catch(e){}}
+const lv=id=>S.m[id]||0;
+function bump(id,dl){if(!D[id]||!dl)return;S.m[id]=Math.max(0,Math.min(3,lv(id)+dl));save();meter()}
+function meter(){const n=DL.filter(d=>lv(d.id)>=3).length;$('#mCount').textContent=n;$('#mTotal').textContent=DL.length;$('#mBar').style.width=(100*n/DL.length)+'%'}
+
+/* ---------- ตรวจคำตอบ ---------- */
+const norm=s=>String(s).toLowerCase().replace(/α/g,'a').replace(/β/g,'b').normalize('NFKD').replace(/[^a-z0-9฀-๿]/g,'');
+function lev(a,b){let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const thr=n=>n<5?0:n<8?1:2;
+const kd=(list,drug)=>list.map(k=>({k:norm(k),drug}));
+function tDrug(id){const d=D[id];return{label:d.lab,col:d.c.col,drug:id,keys:kd([d.n,d.lab,...d.a],id)}}
+function tCls(cid){const c=CI[cid];return{label:c.n,col:c.col,cls:cid,keys:kd([c.n,...c.al],null).concat(...c.ids.map(i=>tDrug(i).keys))}}
+function target(o){
+  if(o.id)return tDrug(o.id);
+  if(o.ids){const t=o.ids.map(tDrug);return{label:t.map(x=>x.label).join(' / '),col:t[0].col,multi:1,keys:t.flatMap(x=>x.keys)}}
+  if(o.cls)return tCls(o.cls);
+  if(o.clss){const t=o.clss.map(tCls);return{label:t.map(x=>x.label).join(' หรือ '),col:t[0].col,cls:o.clss[0],keys:t.flatMap(x=>x.keys)}}
+  return{label:o.free[0],col:'#8a8f98',free:1,keys:kd(o.free,null)}}
+function best(input,targets){const q=norm(input);if(!q)return null;let b=null;
+  for(const t of targets)for(const k of t.keys){if(!k.k)continue;const d=q===k.k?0:Math.abs(q.length-k.k.length)>2?9:lev(q,k.k);
+    if(d<=thr(k.k.length)&&(!b||d<b.d)){b={t,drug:k.drug,d};if(!d)return b}}
+  return b}
+const ALLD=DL.map(d=>tDrug(d.id));
+const CLT=CL.map(c=>tCls(c.id));
+const spell=b=>b.d?` · สะกดว่า ${b.drug?D[b.drug].n:b.t.label}`:'';
+
+/* ---------- โครงชื่อ ---------- */
+const STEMS=['gliflozin','vaptan','patrilat','fenacin','terodine','begron','osin','steride','afil','sartan','pril','zolamide','thiazide'];
+function shape(name){const low=name.toLowerCase();const st=STEMS.find(s=>low.endsWith(s)&&low.length>s.length+2);const keep=st?name.length-st.length:name.length-1;
+  return name.split('').map((ch,i)=>{const L=/[a-z0-9]/i.test(ch);const first=L&&(i===0||!/[a-z0-9]/i.test(name[i-1]));return{ch,show:!L||first||i>=keep}})}
+function tiles(name){const words=[];let w='';shape(name).forEach(({ch,show})=>{if(ch===' '){words.push(w);w='';return}w+=`<i class="${show?'k':''}">${show?esc(ch.toLowerCase()):''}</i>`});words.push(w);
+  return `<div class="tiles" aria-label="ขึ้นต้นด้วย ${esc(name[0])} ยาว ${name.replace(/\s/g,'').length} ตัวอักษร">${words.map(x=>`<span class="w">${x}</span>`).join('')}</div>`}
+const hidTxt=name=>shape(name).map(({ch,show})=>ch===' '?' ':show?ch:'·').join('');
+
+/* ---------- การ์ดยา ---------- */
+function cardHTML(d){const c=d.c;const row=(t,v)=>v?`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`:'';
+  return `<article class="dcard" style="--h:${c.col}"><div class="dtop"><span class="cap" data-l="${lv(d.id)}" style="--h:${c.col}"></span><div><h3>${esc(d.lab)}</h3><p>${esc(c.n)} · ส่วน ${c.p} ${PART[c.p]}</p></div><span class="lvl">${'●'.repeat(lv(d.id))}${'○'.repeat(3-lv(d.id))}</span></div>
+  <dl>${row('ตำแหน่งออกฤทธิ์',c.site)}${row('กลไกของกลุ่ม',c.moa)}${row('ใช้รักษา',c.use)}${row('ADR / ข้อควรระวัง',c.adr)}</dl>
+  ${d.h?`<div class="pearl"><b>จุดจำของตัวนี้</b> ${esc(d.h)}</div>`:''}
+  ${(c.more||[]).length?`<ul class="more">${c.more.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div style="height:16px"></div>'}</article>`}
+function classHTML(c){return `<article class="dcard" style="--h:${c.col}"><div class="dtop"><span class="cap" data-l="3" style="--h:${c.col}"></span><div><h3>${esc(c.n)}</h3><p>${c.ids.map(i=>esc(D[i].lab)).join(' · ')}</p></div></div>
+  <dl><div><dt>ตำแหน่งออกฤทธิ์</dt><dd>${esc(c.site)}</dd></div><div><dt>กลไก</dt><dd>${esc(c.moa)}</dd></div></dl><div style="height:12px"></div></article>`}
+
+/* ---------- แผงยา ---------- */
+function pill(id){const d=D[id],l=lv(id),show=S.names||l>0;
+  return `<button class="bub" data-d="${id}" aria-label="${show?esc(d.lab):'ยังไม่ได้เก็บ'} ระดับ ${l} จาก 3"><span class="cap" data-l="${l}" style="--h:${d.c.col}"></span><span class="nm${show?'':' hid'}">${esc(show?d.lab:hidTxt(d.n))}</span></button>`}
+function strip(c){const n=c.ids.filter(i=>lv(i)>=3).length;
+  return `<article class="strip"><div class="shead"><div><h3><span class="dot" style="--h:${c.col}"></span>${esc(c.n)}</h3><p>${esc(c.site)}</p></div><div class="sact"><span class="cnt">${n}/${c.ids.length}</span><button class="go" data-roll="c:${c.id}">ไล่ชื่อ</button></div></div><div class="pills">${c.ids.map(pill).join('')}</div></article>`}
+function renderHome(){
+  const cnt=p=>DL.filter(d=>p==='all'||d.c.p===p);
+  $('#partChips').innerHTML=[['all','ทั้งหมด'],[1,'ส่วน 1 · Diuretics'],[2,'ส่วน 2 · Urinary system']].map(([k,t])=>`<button class="chip" data-hp="${k}" aria-pressed="${String(S.hp)===String(k)}">${t} <span style="opacity:.7">${cnt(k).length}</span></button>`).join('');
+  $('#showNames').checked=S.names;
+  $('#boardWrap').innerHTML=[1,2].filter(p=>S.hp==='all'||+S.hp===p).map(p=>{const cs=CL.filter(c=>c.p===p);const ds=cnt(p);const full=ds.filter(d=>lv(d.id)>=3).length;
+    return `<div class="ph"><h2>ส่วน ${p} · ${PART[p]}</h2><span>${cs.length} แผง · ${ds.length} เม็ด · เต็มแล้ว ${full}</span></div><div class="board">${cs.map(strip).join('')}</div>`}).join('')}
+
+/* ---------- ไล่ชื่อให้ครบแผง ---------- */
+let R=null;
+function rStart(id){const s=RSETS.find(x=>x.id===id)||RSETS.find(x=>x.id==='c:loop');S.rset=s.id;
+  R={s,items:s.it.map(o=>({...target(o),cap:o.cap||'',st:0,hint:0,by:null})),t0:Date.now(),t1:0,hints:0,last:-1,fb:null};renderRoll(true)}
+function rRandom(){const open=RSETS.filter(s=>s.cls&&CI[s.cls].ids.some(i=>lv(i)<3)&&s.id!==S.rset);const pool=open.length?open:RSETS;rStart(pool[Math.floor(Math.random()*pool.length)].id)}
+const mmss=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function hintName(it){return it.drug?D[it.drug].n:it.cls?D[CI[it.cls].ids[0]].n:it.multi?it.label.split(' / ')[0]:it.label}
+function rBub(it,i){const st=it.st;const shown=st>0;
+  const nm=shown?esc(it.label):it.hint?esc(hidTxt(hintName(it))):'?';
+  return `<div class="bub ${['','found','hinted','miss'][st]}${i===R.last?' new':''}"><span class="cap" data-l="${st===1?3:st===2?2:0}" style="--h:${it.col}"></span>${it.cap?`<span class="cp">${esc(it.cap)}</span>`:''}<span class="nm">${nm}</span>${shown&&it.by&&!it.drug?`<span class="cp">${esc(D[it.by].n)}</span>`:''}</div>`}
+function renderRoll(focus){const el=$('#v-roll');if(!R)return;const s=R.s,its=R.items;
+  const found=its.filter(x=>x.st===1||x.st===2).length,done=its.every(x=>x.st);
+  const grp=p=>RSETS.filter(x=>x.cls&&x.p===p).map(x=>`<option value="${x.id}"${x.id===s.id?' selected':''}>${esc(x.n)} (${x.it.length})</option>`).join('');
+  el.innerHTML=`<div class="stage"><div class="tool"><label>แผง <select id="rSel"><optgroup label="ส่วน 1 · Diuretics">${grp(1)}</optgroup><optgroup label="ส่วน 2 · Urinary system">${grp(2)}</optgroup><optgroup label="โจทย์รวม ข้ามกลุ่ม">${SETS.map(x=>`<option value="${x.id}"${x.id===s.id?' selected':''}>${esc(x.n)} (${x.it.length})</option>`).join('')}</optgroup></select></label><button class="btn" id="rRand">สุ่มแผงที่ยังไม่เต็ม</button></div>
+  <section class="strip big"><div class="shead"><div><h2>${esc(s.n)}</h2><p>${esc(s.q||'')}</p></div><div class="stats"><span><b>${found}/${its.length}</b> เจอ</span><span><b id="rTime">${mmss((R.t1||Date.now())-R.t0)}</b> เวลา</span></div></div>
+  <div class="pills">${its.map(rBub).join('')}</div></section>
+  ${done?`<div class="result"><p>เจอเอง <b>${its.filter(x=>x.st===1).length}</b> · ใช้ใบ้ <b>${its.filter(x=>x.st===2).length}</b> · พลาด <b>${its.filter(x=>x.st===3).length}</b> · ${mmss(R.t1-R.t0)}</p><div class="row" style="margin:0"><button class="btn" id="rAgain">เล่นแผงนี้อีก</button><button class="btn pri" id="rNext">แผงถัดไป</button></div></div>`
+  :`<form class="ans" id="rForm" autocomplete="off"><input id="rIn" aria-label="ชื่อยา" placeholder="พิมพ์ชื่อยา แล้วกด Enter" autocapitalize="off" spellcheck="false"><button class="btn pri">ส่ง</button></form>
+  <div class="row"><button class="btn" id="rHint">ใบ้หนึ่งช่อง</button><button class="btn" id="rGive">เฉลยที่เหลือ</button></div>`}
+  <p class="fb ${R.fb?R.fb.k:''}" aria-live="polite">${R.fb?esc(R.fb.t):''}</p></div>`;
+  if(focus&&!done)$('#rIn').focus({preventScroll:true})}
+function rCheck(){if(R.items.every(x=>x.st)){R.t1=Date.now()}}
+function rSubmit(v){if(!v.trim())return;const open=R.items.filter(x=>!x.st),got=R.items.filter(x=>x.st);const b=best(v,[...open,...got,...ALLD]);
+  if(b&&open.includes(b.t)){const it=b.t;it.st=it.hint?2:1;it.by=b.drug;R.last=R.items.indexOf(it);if(!it.hint&&b.drug)bump(b.drug,1);
+    R.fb={k:'ok',t:`ถูก! ${it.drug?D[it.drug].lab:it.label}${spell(b)}`};rCheck();renderRoll(true);return}
+  R.last=-1;
+  if(b&&got.includes(b.t))R.fb={k:'mid',t:'ตัวนี้เจอไปแล้ว ลองนึกตัวอื่น'};
+  else R.fb=b?{k:'no',t:`${D[b.drug].lab} อยู่แผง “${D[b.drug].c.n}” ไม่ใช่คำตอบของแผงนี้`}:{k:'no',t:'ไม่รู้จักชื่อนี้ ลองตรวจตัวสะกด'};
+  renderRoll(true);const f=$('#rForm');if(f){f.classList.add('shake');setTimeout(()=>f.classList.remove('shake'),400)}}
+function rHint(){const it=R.items.find(x=>!x.st&&!x.hint);if(!it){R.fb={k:'mid',t:'ทุกช่องที่เหลือมีใบ้แล้ว'};renderRoll(true);return}
+  it.hint=1;R.hints++;R.last=-1;R.fb={k:'mid',t:'เปิดใบ้หนึ่งช่องแล้ว ช่องนั้นจะไม่นับเป็นการนึกเอง'};renderRoll(true)}
+function rGive(){R.items.forEach(x=>{if(!x.st){x.st=3;if(x.drug)bump(x.drug,-1)}});R.last=-1;R.fb={k:'mid',t:'เฉลยแล้ว ช่องสีแดงคือตัวที่ต้องทวน'};rCheck();renderRoll()}
+setInterval(()=>{if(S.view==='roll'&&R&&!R.t1){const t=$('#rTime');if(t)t.textContent=mmss(Date.now()-R.t0)}},1000);
+
+/* ---------- ทายชื่อยาจากคำใบ้ ---------- */
+const W=[8,4,2,1];
+function inScope(d,sc){return sc==='all'||sc==='p'+d.c.p||sc==='c:'+d.c.id}
+function scopeSel(id,val){const o=(v,t)=>`<option value="${v}"${v===val?' selected':''}>${esc(t)}</option>`;
+  return `<select id="${id}">${o('all','ทั้งหมด ('+DL.length+' ตัว)')}${o('p1','ส่วน 1 · Diuretics')}${o('p2','ส่วน 2 · Urinary system')}<optgroup label="เฉพาะกลุ่ม">${CL.map(c=>o('c:'+c.id,c.n+' ('+c.ids.length+')')).join('')}</optgroup></select>`}
+function wpick(arr,wf,avoid){const pool=arr.filter(x=>!avoid.includes(x));const src=pool.length?pool:arr;let tot=0;const ws=src.map(x=>{const w=wf(x);tot+=w;return w});let r=Math.random()*tot;for(let i=0;i<src.length;i++){r-=ws[i];if(r<=0)return src[i]}return src[src.length-1]}
+function drugQ(d){const c=d.c;return{drug:d.id,t:tDrug(d.id),cl:[{t:c.cl},{t:d.h||('อยู่ในกลุ่ม '+c.n+' ลองไล่ชื่อในกลุ่มดู')},{t:'โครงชื่อยา',pat:d.n}]}}
+function conQ(q){const t=target(q.a);const cl=q.c.map(x=>({t:x}));
+  if(q.a.cls||q.a.clss){const c=CI[q.a.cls||q.a.clss[0]];cl.push({t:'ตอบชื่อกลุ่ม หรือชื่อยาตัวใดก็ได้ในกลุ่ม เช่น',pat:D[c.ids[0]].n})}
+  else cl.push({t:q.a.ids?'โครงชื่อของคำตอบหนึ่งตัว':'โครงชื่อ',pat:q.a.id?D[q.a.id].n:q.a.ids?D[q.a.ids[0]].n:q.a.free[0]});
+  return{drug:q.a.id||null,t,cl,a:q.a}}
+let Q=null;
+function cStart(){const sc=S.cs;const ds=DL.filter(d=>inScope(d,sc));const qs=sc.startsWith('c:')?[]:QS.filter(q=>sc==='all'||sc==='p'+q.p);
+  const N=Math.min(10,ds.length+qs.length),list=[],uD=[],uQ=[];
+  while(list.length<N){const con=uD.length>=ds.length||(uQ.length<qs.length&&Math.random()<.3);
+    if(con){const q=wpick(qs,()=>1,uQ);uQ.push(q);list.push(conQ(q))}else{const d=wpick(ds,x=>W[lv(x.id)],uD);uD.push(d);list.push(drugQ(d))}}
+  Q={list,i:0,step:0,score:0,streak:0,best:0,phase:'ask',log:[],fb:null};renderClue(true)}
+function renderClue(focus){const el=$('#v-clue');if(!Q)return;
+  const head=`<div class="tool"><label>ชุดยา ${scopeSel('cSel',S.cs)}</label><div class="stats"><span><b>${Math.min(Q.i+1,Q.list.length)}/${Q.list.length}</b> ข้อ</span><span><b>${Q.score}</b> คะแนน</span><span><b>${Q.streak}</b> ติดกัน</span></div></div>`;
+  if(Q.phase==='end'){const max=Q.list.length*3;
+    el.innerHTML=`<div class="stage">${head}<div class="rx"><div class="rxh"><span class="rxm">℞</span><div><h2>ได้ ${Q.score} จาก ${max} คะแนน</h2><p>ตอบติดกันสูงสุด ${Q.best} ข้อ · ข้อที่ได้ 0–1 คะแนนคือข้อที่ควรทวน</p></div></div>
+    <ul class="sumlist">${Q.log.map(l=>`<li><span>${esc(l.label)}</span><b style="color:var(${l.pts>=2?'--ok':l.pts?'--amber':'--bad'})">${l.pts?'+'+l.pts:'เฉลย'}</b></li>`).join('')}</ul>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="cAgain">เล่นอีกรอบ</button></div></div></div>`;
+    const b=$('#cAgain');if(focus&&b)b.focus({preventScroll:true});return}
+  const q=Q.list[Q.i],show=Q.phase==='show';
+  const lis=q.cl.map((c,i)=>i<=Q.step||show?`<li><span class="n">${i+1}</span><div>${esc(c.t)}${c.pat?tiles(c.pat):''}</div></li>`:`<li class="lock"><span class="n">${i+1}</span><div>ใบ้ข้อ ${i+1} เปิดเมื่อขอใบ้เพิ่มหรือตอบผิด</div></li>`).join('');
+  let ans='';
+  if(show){const t=q.t;ans=`<div class="reveal"><p class="fb ${Q.fb?Q.fb.k:''}" style="margin:0 0 12px">${Q.fb?esc(Q.fb.t):''}</p>${q.drug?cardHTML(D[q.drug]):t.cls?classHTML(CI[t.cls]):`<h2 style="font-size:28px">${esc(t.label)}</h2>`}
+    <div class="row"><button class="btn pri" id="cNext">${Q.i+1<Q.list.length?'ข้อต่อไป':'ดูสรุปรอบนี้'}</button></div></div>`}
+  else ans=`<form class="ans" id="cForm" autocomplete="off"><input id="cIn" aria-label="คำตอบ" placeholder="พิมพ์คำตอบ แล้วกด Enter" autocapitalize="off" spellcheck="false"><button class="btn pri">ตอบ</button></form>
+    <div class="row"><button class="btn" id="cMore"${Q.step>=q.cl.length-1?' disabled':''}>ใบ้เพิ่ม</button><button class="btn" id="cGive">ดูเฉลย</button></div><p class="fb ${Q.fb?Q.fb.k:''}" aria-live="polite">${Q.fb?esc(Q.fb.t):''}</p>`;
+  el.innerHTML=`<div class="stage">${head}<div class="rx"><div class="rxh"><span class="rxm">℞</span><div><h2>${q.t.cls?'ยากลุ่มไหน?':'ยาตัวนี้คืออะไร?'}</h2><p>ตอบได้ในใบ้ข้อ 1 ได้ 3 คะแนน ข้อ 2 ได้ 2 ข้อ 3 ขึ้นไปได้ 1</p></div></div><ol class="clues">${lis}</ol>${ans}</div></div>`;
+  if(focus){const f=show?$('#cNext'):$('#cIn');if(f)f.focus({preventScroll:true})}}
+function cSubmit(v){if(!v.trim()||Q.phase!=='ask')return;const q=Q.list[Q.i];const b=best(v,[q.t,...ALLD,...CLT]);
+  if(b&&b.t===q.t){const pts=[3,2,1][Math.min(Q.step,2)];Q.score+=pts;Q.streak++;Q.best=Math.max(Q.best,Q.streak);
+    const did=q.drug||b.drug;if(did)bump(did,Q.step<2?1:0);
+    Q.log.push({label:q.t.label,pts});Q.phase='show';Q.fb={k:'ok',t:`ถูก! +${pts}${spell(b)}`};renderClue(true);return}
+  const o=b;
+  if(!o){Q.fb={k:'no',t:'ไม่รู้จักชื่อนี้ ลองตรวจตัวสะกด'};renderClue(true);shake('#cForm');return}
+  Q.streak=0;const qc=q.drug?D[q.drug].c:q.t.cls?CI[q.t.cls]:null;
+  if(o.drug&&qc&&D[o.drug].c===qc&&q.drug)Q.fb={k:'mid',t:`ถูกกลุ่ม! แต่ไม่ใช่ ${D[o.drug].lab}`};
+  else Q.fb={k:'no',t:o.drug?`ยังไม่ใช่ · ${D[o.drug].lab} อยู่กลุ่ม ${D[o.drug].c.n}`:`ยังไม่ใช่ ${o.t.label}`};
+  if(Q.step<q.cl.length-1)Q.step++;renderClue(true);shake('#cForm')}
+function cGive(){const q=Q.list[Q.i];Q.streak=0;if(q.drug)bump(q.drug,-1);Q.log.push({label:q.t.label,pts:0});Q.phase='show';Q.fb={k:'no',t:'เฉลย'};renderClue(true)}
+function cNext(){Q.i++;Q.step=0;Q.fb=null;Q.phase=Q.i>=Q.list.length?'end':'ask';renderClue(true)}
+function shake(s){const f=$(s);if(f){f.classList.add('shake');setTimeout(()=>f.classList.remove('shake'),400)}}
+
+/* ---------- การ์ดยา ---------- */
+let F=null;
+function fNext(force){const ds=DL.filter(d=>inScope(d,S.fs));F=F||{n:0,ok:0,recent:[]};const d=force?D[force]:wpick(ds,x=>W[lv(x.id)],F.recent);
+  F.d=d.id;F.flip=false;F.recent=[d,...F.recent].slice(0,Math.max(0,Math.min(6,ds.length-1)));renderFlash(true)}
+function renderFlash(focus){const el=$('#v-flash');if(!F)return;const d=D[F.d];
+  el.innerHTML=`<div class="stage"><div class="tool"><label>ชุดยา ${scopeSel('fSel',S.fs)}</label><div class="stats"><span><b>${F.n}</b> ใบที่ทวน</span><span><b>${F.ok}</b> จำได้</span></div></div>
+  <div class="fcard"><div class="front"><span class="cap" data-l="${lv(d.id)}" style="--h:${F.flip?d.c.col:'#8a8f98'}"></span><h2>${esc(d.lab)}</h2>
+  ${F.flip?'':`<ul class="asks"><li>กลุ่มอะไร</li><li>ออกฤทธิ์ที่ไหน</li><li>กลไก</li><li>ใช้รักษาอะไร</li><li>ADR เด่น</li><li>จุดจำเฉพาะตัว</li></ul>`}</div>
+  ${F.flip?`<div class="fback">${cardHTML(d)}</div><div class="rate"><button class="btn r0" data-rate="0">ลืม<small>กด 1</small></button><button class="btn r1" data-rate="1">เกือบ<small>กด 2</small></button><button class="btn r2" data-rate="2">จำได้<small>กด 3</small></button></div>`
+  :`<div class="flip"><button class="btn pri" id="fFlip">นึกครบแล้ว เปิดการ์ด</button></div>`}</div></div>`;
+  if(focus){const f=F.flip?el.querySelector('[data-rate="2"]'):$('#fFlip');if(f)f.focus({preventScroll:true})}}
+function fRate(r){bump(F.d,[-1,0,1][r]);F.n++;if(r===2)F.ok++;fNext()}
+
+/* ---------- การ์ดในหน้าต่าง ---------- */
+function openSheet(id){const d=D[id];$('#panel').innerHTML=`<div class="phead"><button class="btn" data-flash="${id}">ฝึกการ์ดตัวนี้</button><button class="btn" id="sClose" aria-label="ปิด">ปิด</button></div>${cardHTML(d)}`;$('#sheet').hidden=false;$('#sClose').focus()}
+function closeSheet(){$('#sheet').hidden=true}
+
+/* ---------- สลับหน้า ---------- */
+const VIEWS=['home','roll','clue','flash'];
+function show(v,push){if(!VIEWS.includes(v))v='home';S.view=v;
+  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.v===v)));
+  if(v==='home')renderHome();
+  if(v==='roll'){if(!R)rStart(S.rset||'c:loop');else renderRoll()}
+  if(v==='clue'){if(!Q)cStart();else renderClue()}
+  if(v==='flash'){if(!F)fNext();else renderFlash()}
+  if(push&&location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){}}}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.classList.contains('tab'))return show(t.dataset.v,true);
+  if(t.dataset.go){show(t.dataset.go,true);window.scrollTo(0,0);return}
+  if(t.dataset.hp){S.hp=t.dataset.hp==='all'?'all':+t.dataset.hp;return renderHome()}
+  if(t.dataset.roll){R=null;S.rset=t.dataset.roll;show('roll',true);window.scrollTo(0,0);return}
+  if(t.dataset.d)return openSheet(t.dataset.d);
+  if(t.dataset.flash){closeSheet();F=F||{n:0,ok:0,recent:[]};show('flash',true);fNext(t.dataset.flash);window.scrollTo(0,0);return}
+  if(t.dataset.rate)return fRate(+t.dataset.rate);
+  switch(t.id){
+    case 'sClose':return closeSheet();
+    case 'rRand':return rRandom();
+    case 'rHint':return rHint();
+    case 'rGive':return rGive();
+    case 'rAgain':return rStart(R.s.id);
+    case 'rNext':{const i=RSETS.findIndex(x=>x.id===R.s.id);return rStart(RSETS[(i+1)%RSETS.length].id)}
+    case 'cMore':{const q=Q.list[Q.i];if(Q.step<q.cl.length-1){Q.step++;Q.fb=null}return renderClue(true)}
+    case 'cGive':return cGive();
+    case 'cNext':return cNext();
+    case 'cAgain':return cStart();
+    case 'fFlip':F.flip=true;return renderFlash(true);
+    case 'resetBtn':$('#resetBox').innerHTML='<span>ล้างเม็ดยาที่เก็บไว้ทั้งหมด?</span> <button class="linkb" id="resetYes">ล้างเลย</button> <button class="linkb" id="resetNo">ยกเลิก</button>';return;
+    case 'resetYes':S.m={};save();meter();renderHome();R=null;Q=null;F=null;
+    case 'resetNo':$('#resetBox').innerHTML='<button class="linkb" id="resetBtn">ล้างความคืบหน้าทั้งหมด</button>';return}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='rForm'){const i=$('#rIn');rSubmit(i.value)}
+  if(f.id==='cForm'){const i=$('#cIn');cSubmit(i.value)}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='showNames'){S.names=t.checked;save();renderHome()}
+  if(t.id==='rSel')rStart(t.value);
+  if(t.id==='cSel'){S.cs=t.value;cStart()}
+  if(t.id==='fSel'){S.fs=t.value;F=null;fNext()}});
+document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();
+  if(e.key==='Escape'&&!$('#sheet').hidden)return closeSheet();
+  if(tag==='input'||tag==='select'||!$('#sheet').hidden)return;
+  if(S.view==='flash'&&F){if(!F.flip&&(e.key===' '||e.key==='Enter')){e.preventDefault();F.flip=true;renderFlash(true)}
+    else if(F.flip&&['1','2','3'].includes(e.key)){e.preventDefault();fRate(+e.key-1)}}});
+
+window.claude?.hot?.snapshot?.(()=>({m:S.m,names:S.names}));
+const boot=data=>{if(data&&data.m)S.m=data.m;if(data&&typeof data.names==='boolean')S.names=data.names;meter();show(location.hash.slice(1)||'home')};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
