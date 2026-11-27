@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ทายอนิเมะระดับตำนาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Mitr:wght@400;500;600;700&family=Anuphan:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: quiz night for anime fans
+   IDEA a manga page: inked panel borders, screentone dots, speech bubbles, speed lines on a right answer
+   PICTURE the question panel itself, drawn large like a manga frame
+   COLOUR paper white, ink black, one manga red #e4002b, screentone grey; night = inverted paper
+   TYPE Bangers + Mitr for shouts and titles, Anuphan for reading
+   LAYOUT one column: status strip, big panel, 2x2 answers; start screen = sample panel + three mode cards */
+:root{color-scheme:light dark;--paper:light-dark(#fbfaf5,#121212);--ink:light-dark(#111,#f3f0e8);--muted:light-dark(#555,#b8b3a8);--tone:light-dark(rgba(0,0,0,.13),rgba(255,255,255,.12));--red:light-dark(#e4002b,#ff4d6a);--ok:light-dark(#0a8a3a,#45d27a);--panel:light-dark(#fff,#1b1b1b);--soft:light-dark(#f0ede3,#262420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 Anuphan,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--tone) 1px,transparent 1.3px);background-size:9px 9px}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar a,.bar button{color:var(--ink);background:var(--panel);border:2.5px solid var(--ink);border-radius:10px;padding:5px 12px;font:500 14px Mitr,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bar .sp{flex:1}
+h1{font:700 clamp(34px,7vw,56px)/1.02 Bangers,Mitr,sans-serif;letter-spacing:.01em;margin:0}
+h1 em{font-style:normal;color:var(--red)}
+.lede{margin:8px 0 18px;max-width:58ch;color:var(--muted)}
+.panel{background:var(--panel);border:4px solid var(--ink);border-radius:6px;position:relative;box-shadow:6px 6px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:18px}
+.sample{padding:28px 20px 20px;display:grid;gap:10px;align-content:center;min-height:230px}
+.sample .emo{font-size:clamp(44px,9vw,72px);line-height:1.1;letter-spacing:.08em;text-align:center;position:relative}
+.sample .ask{font:600 20px Mitr,sans-serif;text-align:center}
+.lines{position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--tone) 0deg 2deg,transparent 2deg 9deg);opacity:.9;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 32%,#000 70%);mask:radial-gradient(circle at 50% 50%,transparent 32%,#000 70%)}
+.bubble{position:relative;background:var(--panel);border:3px solid var(--ink);border-radius:50%/42%;padding:18px 22px;font:600 20px Mitr,sans-serif;text-align:center}
+.bubble::after{content:"";position:absolute;left:24%;bottom:-18px;border:12px solid transparent;border-top:16px solid var(--ink);transform:skewX(-20deg)}
+.side{display:grid;gap:12px;align-content:center}
+.side p{margin:0;color:var(--muted);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.mode{all:unset;cursor:pointer;background:var(--panel);border:3px solid var(--ink);border-radius:6px;padding:14px;display:grid;gap:4px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.mode:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
+.mode:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.mode b{font:700 22px Mitr,sans-serif}
+.mode span{font-size:14px;color:var(--muted)}
+.mode small{font:600 13px Mitr,sans-serif;color:var(--red)}
+.eras{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.eras b{font:500 15px Mitr,sans-serif;margin-right:4px}
+.chip{border:2.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 14px;font:500 14px Mitr,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.count{font-size:14px;color:var(--muted)}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;font:500 15px Mitr,sans-serif}
+.status div{background:var(--panel);border:2.5px solid var(--ink);border-radius:6px;padding:4px 10px;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.status b{font-weight:700}
+.timer{height:12px;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:14px;background:var(--panel)}
+.timer i{display:block;height:100%;background:var(--ink);width:100%;transition:width .1s linear}
+.timer.low i{background:var(--red)}
+.q{padding:30px 18px 22px;margin:14px 0 18px;min-height:250px;display:grid;gap:12px;align-content:center}
+.tag{position:absolute;top:-16px;left:14px;background:var(--red);color:#fff;font:600 15px Mitr,sans-serif;padding:2px 12px;border:3px solid var(--ink);border-radius:4px;transform:rotate(-2deg)}
+.q .emo{overflow-wrap:anywhere;font-size:clamp(48px,12vw,92px);text-align:center;letter-spacing:.08em;line-height:1.15;position:relative}
+.q .big{font:600 clamp(24px,5vw,34px)/1.3 Mitr,sans-serif;text-align:center;position:relative}
+.q .rom{display:block;font:400 16px Anuphan,sans-serif;color:var(--muted);margin-top:2px}
+.q .ask{font:500 18px Mitr,sans-serif;text-align:center;color:var(--muted);position:relative}
+.clues{display:grid;gap:8px;margin:0;padding:0;list-style:none;position:relative}
+.clues li{border:2.5px solid var(--ink);border-radius:6px;padding:8px 12px;background:var(--soft);font-size:17px;display:flex;gap:10px}
+.clues li::before{content:attr(data-n);font:700 15px Mitr,sans-serif;color:var(--red);flex:none}
+.hintrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.hint{border:2.5px dashed var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:6px 14px;font:500 15px Mitr,sans-serif;cursor:pointer}
+.hint:disabled{opacity:.4;cursor:default}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{all:unset;cursor:pointer;background:var(--panel);border:3px solid var(--ink);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;box-shadow:4px 4px 0 var(--ink);min-height:64px}
+.opt:hover{transform:translate(-1px,-1px)}
+.opt:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.opt .k{grid-row:span 2;font:700 22px Bangers,sans-serif;width:32px;height:32px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.opt b{font:600 18px/1.25 Mitr,sans-serif}
+.opt small{color:var(--muted);font-size:14px;line-height:1.2}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ink)}
+.opt.ok small{color:#e9ffe9}
+.opt.bad{background:var(--red);color:#fff}
+.opt.bad small{color:#ffe3e8}
+.opt.dim{opacity:.45}
+.typed{display:flex;gap:10px;flex-wrap:wrap}
+.typed input{flex:1 1 220px;font:500 18px Anuphan,sans-serif;padding:10px 14px;border:3px solid var(--ink);border-radius:6px;background:var(--panel);color:var(--ink)}
+.btn{background:var(--ink);color:var(--paper);border:3px solid var(--ink);border-radius:6px;padding:10px 18px;font:600 18px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.fb{margin-top:16px;padding:14px 16px;display:grid;gap:8px}
+.fb .verdict{font:700 34px/1 Bangers,Mitr,sans-serif;letter-spacing:.02em}
+.fb .verdict.ok{color:var(--ok)}
+.fb .verdict.bad{color:var(--red)}
+.fb p{margin:0}
+.fb .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.end{padding:22px;display:grid;gap:10px;text-align:center;margin-bottom:18px}
+.end .score{font:700 clamp(64px,14vw,110px)/1 Bangers,sans-serif;color:var(--red)}
+.end .rank{font:700 26px Mitr,sans-serif}
+.review{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.review li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--panel);border:2.5px solid var(--ink);border-radius:6px;padding:8px 12px}
+.review i{font-style:normal;font:700 18px Mitr,sans-serif;width:28px;text-align:center}
+.review .y{color:var(--ok)}.review .n{color:var(--red)}
+.review small{color:var(--muted)}
+.burst{position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 45%,var(--tone) 0deg 1.5deg,transparent 1.5deg 7deg);opacity:0}
+.burst.go{animation:burst .55s ease-out}
+@keyframes burst{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.burst.go{animation:none}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.modes{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.opt{min-height:56px}.status{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="burst" id="burst"></div>
+<div class="wrap">
+  <div class="bar"><a href="index.html">← ลานเกม</a><span class="sp"></span><button id="snd" type="button">เสียง: เปิด</button></div>
+
+  <section id="home">
+    <h1>ทายอนิเมะ<br><em>ระดับตำนาน</em></h1>
+    <p class="lede">ตั้งแต่ดราก้อนบอล เซนต์เซย่า กินทามะ โจโจ้ นารูโตะ ไปจนถึงยุคดาบพิฆาตอสูรและฟรีเรน ทายจากอีโมจิ คำใบ้ ชื่อตัวละคร และประโยคเด็ด</p>
+    <div class="hero">
+      <div class="panel sample"><span class="tag">อีโมจิปริศนา</span><div class="lines"></div><div class="emo" id="sampleEmo">🍓🥛🗡️👽</div><div class="ask">นี่คืออนิเมะเรื่องอะไร?</div></div>
+      <div class="side">
+        <div class="bubble" id="sampleQ">“ไม่ใช่ซูระ คัตสึระต่างหาก!”</div>
+        <p id="sampleA">ทั้งสองช่องคือเรื่องเดียวกัน แตะเพื่อเฉลย</p>
+      </div>
+    </div>
+    <div class="eras" id="eras"><b>ยุค</b><button class="chip" data-era="all" aria-pressed="true">ทั้งหมด</button><button class="chip" data-era="old" aria-pressed="false">ตำนาน ก่อนปี 2000</button><button class="chip" data-era="mid" aria-pressed="false">ยุค 2000–2012</button><button class="chip" data-era="new" aria-pressed="false">ยุคใหม่ 2013+</button></div>
+    <p class="count" id="poolCount"></p>
+    <div class="modes">
+      <button class="mode" data-mode="classic"><b>คลาสสิก</b><span>10 ข้อ ตัวเลือก 4 ข้อ ข้อละ 20 วินาที ขอคำใบ้ได้แต่เสียแต้ม</span><small id="best-classic"></small></button>
+      <button class="mode" data-mode="blitz"><b>สายฟ้าแลบ</b><span>60 วินาที ตอบให้ได้มากที่สุด ตอบถูกติดกันแต้มคูณ ผิดโดนหัก 5 วินาที</span><small id="best-blitz"></small></button>
+      <button class="mode" data-mode="master"><b>ปรมาจารย์</b><span>พิมพ์ชื่อเอง ไทยหรืออังกฤษก็ได้ ตอบผิดจะเปิดคำใบ้เพิ่ม ยิ่งใช้คำใบ้น้อยยิ่งได้มาก</span><small id="best-master"></small></button>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="status"><div>ข้อ <b id="qn">1/10</b></div><div>แต้ม <b id="sc">0</b></div><div>ติดกัน <b id="st">0</b></div></div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <div class="panel q" id="qpanel"></div>
+    <div class="hintrow"><button class="hint" id="hintBtn" type="button">ขอคำใบ้ (−50)</button><button class="hint" id="quitBtn" type="button">ยอมแพ้ กลับหน้าแรก</button></div>
+    <div class="opts" id="opts"></div>
+    <form class="typed" id="typed" hidden autocomplete="off"><input id="ans" type="text" placeholder="พิมพ์ชื่ออนิเมะ เช่น นารูโตะ หรือ Naruto" aria-label="คำตอบ"><button class="btn" type="submit">ตอบ</button><button class="btn alt" type="button" id="skip">ข้าม</button></form>
+    <div class="panel fb" id="fb" hidden></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="panel end"><span class="tag" id="endMode">คลาสสิก</span><div class="score" id="endScore">0</div><div class="rank" id="endRank"></div><p id="endInfo"></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again" type="button">เล่นอีกครั้ง</button><button class="btn alt" id="home2" type="button">เลือกโหมด</button></div></div>
+    <ul class="review" id="review"></ul>
+  </section>
+</div>
+<script>
+{
+/* th: Thai title, en: English/romaji title, y: first year aired, st: studio, g: genre group, al: extra accepted answers,
+   e: emoji puzzle, c: clues hard → easy, ch: characters "ไทย|Romaji", q: catchphrases "ไทย|Romaji" */
+const A=[
+{th:'นารูโตะ นินจาจอมคาถา',en:'Naruto',y:2002,st:'Studio Pierrot',g:'battle',al:['นารูโตะ','นารุโตะ','naruto shippuden','นารูโตะ ชิปปุเดน','naruto'],e:'🍥🦊🍜🥷',c:['หมู่บ้านนินจาที่ซ่อนอยู่ใต้ใบไม้','ปีศาจจิ้งจอกเก้าหางถูกผนึกไว้ในร่างเด็กชายตั้งแต่เกิด','เด็กหัวทองจอมซ่าฝันอยากเป็นโฮคาเงะ ชอบราเมงร้านอิจิราคุ'],ch:['อุซึมากิ นารูโตะ|Uzumaki Naruto','อุจิวะ ซาสึเกะ|Uchiha Sasuke','ฮาตาเกะ คาคาชิ|Hatake Kakashi','จิไรยะ|Jiraiya','อุจิวะ อิทาจิ|Uchiha Itachi','กาอาระ|Gaara'],q:['ดัตเตบาโยะ!|Dattebayo!','คาถาแยกเงาพันร่าง!|Kage Bunshin no Jutsu!','ราเซนกัน!|Rasengan!']},
+{th:'กินทามะ',en:'Gintama',y:2006,st:'Sunrise',g:'comedy',al:['gintama','กินทามะ','กินทามา'],e:'🍓🥛🗡️👽',c:['เอโดะที่ถูกมนุษย์ต่างดาว "อามันโตะ" บุกยึด ซามูไรถูกห้ามพกดาบ','ร้านรับจ้างสารพัด "โยโรซึยะ" กับหมายักษ์สีขาว','ซามูไรผมหยักศกขี้เกียจ ถือดาบไม้ ติดนมสตรอว์เบอร์รีกับการ์ตูนจัมป์'],ch:['ซากาตะ กินโทกิ|Sakata Gintoki','ชิมูระ ชินปาจิ|Shimura Shinpachi','คางุระ|Kagura','ฮิจิคาตะ โทชิโร่|Hijikata Toshiro','โอคิตะ โซโก|Okita Sougo','คัตสึระ โคทาโร่|Katsura Kotaro'],q:['ไม่ใช่ซูระ คัตสึระต่างหาก!|Zura janai, Katsura da!']},
+{th:'โจโจ้ ล่าข้ามศตวรรษ',en:"JoJo's Bizarre Adventure",y:2012,st:'David Production',g:'battle',al:['jojo','โจโจ้','โจโจ','jojos bizarre adventure','jojo no kimyou na bouken'],e:'⭐👊🧛⏱️',c:['พลังวิญญาณที่ปรากฏเป็นร่างเรียกว่า "สแตนด์"','ตระกูลโจสตาร์สู้กับดิโอข้ามหลายรุ่นหลายยุค','ท่าโพสสุดเท่ กับเสียงรัวหมัด โอระ โอระ ปะทะ มุดะ มุดะ'],ch:['คูโจ โจทาโร่|Kujo Jotaro','ดิโอ แบรนโด|Dio Brando','โจเซฟ โจสตาร์|Joseph Joestar','โจนาธาน โจสตาร์|Jonathan Joestar','จอร์โน่ จิโอวานน่า|Giorno Giovanna','ฮิงาชิคาตะ โจสุเกะ|Higashikata Josuke'],q:['โอระ โอระ โอระ!|ORA ORA ORA!','มุดะ มุดะ มุดะ!|MUDA MUDA MUDA!','ยาเระ ยาเระ ดาเซ|Yare yare daze','ซะ วาร์โด! หยุดเวลา!|ZA WARUDO!','แต่เป็นข้าเอง ดิโอ!|Kono Dio da!']},
+{th:'วันพีซ',en:'One Piece',y:1999,st:'Toei Animation',g:'battle',al:['onepiece','one piece','วันพีช','วันพีซ'],e:'👒🏴‍☠️🍖🌊',c:['ผลไม้ปีศาจที่ให้พลังแต่แลกกับการว่ายน้ำไม่ได้','สมบัติที่ราชาโจรสลัดโกล ดี. โรเจอร์ทิ้งไว้ที่ปลายแกรนด์ไลน์','เด็กหนุ่มยางยืดสวมหมวกฟาง ฝันจะเป็นราชาโจรสลัด'],ch:['มังกี้ ดี. ลูฟี่|Monkey D. Luffy','โรโรโนอา โซโล|Roronoa Zoro','นามิ|Nami','ซันจิ|Sanji','โทนี่ โทนี่ ช็อปเปอร์|Tony Tony Chopper','แชงคูส|Shanks'],q:['ข้าจะเป็นราชาโจรสลัด!|Kaizoku-ou ni ore wa naru!','กัม กัม... พิสทอล!|Gomu Gomu no Pistol!']},
+{th:'ดราก้อนบอล',en:'Dragon Ball',y:1986,st:'Toei Animation',g:'battle',al:['dragon ball','dragonball','ดราก้อนบอล','dragon ball z','ดราก้อนบอลแซด','ดราก้อนบอล z'],e:'🐉🟠⭐☁️',c:['ลูกแก้ว 7 ลูก รวบรวมครบเรียกมังกรเทพมาขอพรได้','เผ่าไซย่าจากต่างดาว ผมเปลี่ยนเป็นสีทองเมื่อพลังระเบิด','เด็กหางลิงขี่เมฆสีทอง ปล่อยพลังคลื่นเต่า'],ch:['ซน โกคู|Son Goku','เบจีต้า|Vegeta','พิคโกโร่|Piccolo','คุริริน|Krillin','บลูม่า|Bulma','ฟรีเซอร์|Frieza'],q:['คา... เม... ฮา... เม... ฮา!|Kamehameha!','ไคโอเคน!|Kaio-ken!']},
+{th:'บลีช เทพมรณะ',en:'Bleach',y:2004,st:'Studio Pierrot',g:'battle',al:['bleach','บลีช','บรีช'],e:'🍊⚔️💀👻',c:['ดาบวิญญาณที่ปลดปล่อยร่างสุดท้ายด้วยคำว่า บังไค','ฮอลโลว์ วิญญาณร้ายที่ยมทูตต้องชำระ','เด็ก ม.ปลายผมส้มที่มองเห็นผี ได้พลังยมทูตจากรุเคีย'],ch:['คุโรซากิ อิจิโกะ|Kurosaki Ichigo','คุจิกิ รุเคีย|Kuchiki Rukia','อาบาราอิ เร็นจิ|Abarai Renji','ไอเซ็น โซสุเกะ|Aizen Sosuke','ซารากิ เคนปาจิ|Zaraki Kenpachi','อุราฮาระ คิสุเกะ|Urahara Kisuke'],q:['บังไค!|Bankai!','เก็ตสึกะ เท็นโช!|Getsuga Tensho!']},
+{th:'ผ่าพิภพไททัน',en:'Attack on Titan',y:2013,st:'Wit Studio / MAPPA',g:'dark',al:['attack on titan','aot','shingeki no kyojin','ไททัน','ผ่าพิภพไททัน'],e:'🧱👹⚔️🪽',c:['มนุษยชาติอาศัยหลังกำแพงสามชั้นมานับร้อยปี','อุปกรณ์เคลื่อนที่สามมิติ และหน่วยสำรวจตราปีกแห่งอิสรภาพ','ยักษ์กินคนบุกเมือง เด็กหนุ่มสาบานจะกำจัดให้หมดสิ้น'],ch:['เอเรน เยเกอร์|Eren Yeager','มิคาสะ แอคเคอร์แมน|Mikasa Ackerman','อาร์มิน อาร์เลิร์ต|Armin Arlert','รีไวล์|Levi','เอลวิน สมิธ|Erwin Smith'],q:['จงอุทิศหัวใจ!|Shinzou wo Sasageyo!','สู้ต่อไป... สู้!|Tatakae!']},
+{th:'เดธโน้ต',en:'Death Note',y:2006,st:'Madhouse',g:'mystery',al:['death note','deathnote','เดธโน้ต','เดธโน๊ต','เดทโน้ต'],e:'📓✍️🍎💀',c:['นักสืบอัจฉริยะนั่งยองๆ บนเก้าอี้และกินแต่ของหวาน','ยมทูตที่ชอบกินแอปเปิลตามติดเด็กหนุ่มไปทุกที่','สมุดที่เขียนชื่อใครลงไป คนนั้นจะตาย'],ch:['ยางามิ ไลท์|Yagami Light','แอล|L','ริวค์|Ryuk','อามาเนะ มิสะ|Amane Misa','เนียร์|Near'],q:['ข้าจะเป็นพระเจ้าของโลกใหม่!|Shin sekai no kami ni naru!','หยิบมันฝรั่งทอดขึ้นมา... แล้วกินมันซะ!|Potato chip wo... taberu!']},
+{th:'แขนกลคนแปรธาตุ',en:'Fullmetal Alchemist',y:2003,st:'Bones',g:'battle',al:['fullmetal alchemist','fma','brotherhood','fullmetal alchemist brotherhood','แขนกล','hagane no renkinjutsushi'],e:'🦾⚗️🛡️🔺',c:['กฎแห่งการแลกเปลี่ยนที่เท่าเทียม','สองพี่น้องเสียร่างกายจากการแปรธาตุมนุษย์เพื่อคืนชีพแม่','นักแปรธาตุแห่งรัฐแขนกลตัวเล็ก กับน้องชายที่วิญญาณอยู่ในชุดเกราะ'],ch:['เอ็ดเวิร์ด เอลริค|Edward Elric','อัลฟอนส์ เอลริค|Alphonse Elric','รอย มัสแตง|Roy Mustang','วินรี่ ล็อคเบล|Winry Rockbell','สการ์|Scar'],q:['หากต้องการสิ่งใด ต้องเสียสิ่งที่มีค่าเท่ากันเป็นการแลกเปลี่ยน|Tōka kōkan']},
+{th:'ฮันเตอร์ x ฮันเตอร์',en:'Hunter x Hunter',y:2011,st:'Madhouse',g:'battle',al:['hunter x hunter','hunterxhunter','hxh','ฮันเตอร์','ฮันเตอร์xฮันเตอร์'],e:'🎣⚡🃏🐜',c:['พลังเน็นที่แบ่งเป็น 6 ประเภทตามนิสัยผู้ใช้','ตระกูลนักฆ่าโซลดิก และกองโจรเงามายา','เด็กชายถือคันเบ็ดสอบเป็นฮันเตอร์เพื่อตามหาพ่อ'],ch:['กอน ฟรีคส์|Gon Freecss','คิรัวร์ โซลดิก|Killua Zoldyck','คุราปิก้า|Kurapika','เลโอลีโอ|Leorio','ฮิโซกะ|Hisoka','โครโล ลูซิเฟอร์|Chrollo Lucilfer'],q:['จังเคน... ร็อก!|Jajanken!']},
+{th:'ดาบพิฆาตอสูร',en:'Demon Slayer',y:2019,st:'ufotable',g:'battle',al:['demon slayer','kimetsu no yaiba','kimetsu','ดาบพิฆาตอสูร','ดาบพิฆาต'],e:'🗡️👹🎋🌊',c:['เสาหลักทั้งเก้า นักดาบระดับสูงสุดของหน่วยพิฆาตอสูร','ปราณวารี ปราณอัสนี ปราณอัคคี สารพัดท่าหายใจ','พี่ชายใส่ฮาโอริลายตาราง แบกน้องสาวที่กลายเป็นอสูรไว้ในกล่องไม้'],ch:['คามาโดะ ทันจิโร่|Kamado Tanjiro','คามาโดะ เนซึโกะ|Kamado Nezuko','อากาซึมะ เซ็นอิตสึ|Agatsuma Zenitsu','ฮาชิบิระ อิโนะสุเกะ|Hashibira Inosuke','เร็นโงคุ เคียวจูโร่|Rengoku Kyojuro','คิบุตสึจิ มุซัน|Kibutsuji Muzan'],q:['จงเผาผลาญหัวใจให้ลุกโชน!|Kokoro wo moyase!','ปราณวารี กระบวนท่าที่หนึ่ง!|Mizu no kokyuu, ichi no kata!']},
+{th:'มหาเวทย์ผนึกมาร',en:'Jujutsu Kaisen',y:2020,st:'MAPPA',g:'battle',al:['jujutsu kaisen','jjk','มหาเวทย์ผนึกมาร','มหาเวทผนึกมาร','จูจุสึไคเซ็น'],e:'🕶️☝️👹🏫',c:['พลังคำสาป และการขยายอาณาเขต','โรงเรียนไสยศาสตร์ประจำโตเกียว','เด็กหนุ่มกลืนนิ้วของราชาคำสาปสุคุนะ'],ch:['อิทาโดริ ยูจิ|Itadori Yuji','ฟูชิงุโระ เมงุมิ|Fushiguro Megumi','คุงิซากิ โนบาระ|Kugisaki Nobara','โกโจ ซาโตรุ|Gojo Satoru','เรียวเมน สุคุนะ|Ryomen Sukuna','เกโท สุงุรุ|Geto Suguru'],q:['ขยายอาณาเขต!|Ryouiki tenkai!','ทั่วฟ้าใต้หล้า ข้าเท่านั้นที่สูงส่ง|Tenjou tenge yuiga dokuson']},
+{th:'มายฮีโร่ อคาเดเมีย',en:'My Hero Academia',y:2016,st:'Bones',g:'battle',al:['my hero academia','mha','boku no hero academia','มายฮีโร่','มายฮีโร่อคาเดเมีย'],e:'🦸💥🥦🏫',c:['ประชากรราว 80% มีพลังพิเศษที่เรียกว่า "อัตลักษณ์"','โรงเรียนยูเอย์ สถาบันผลิตฮีโร่อันดับหนึ่ง','เด็กไร้พลังได้สืบทอด "วันฟอร์ออล" จากฮีโร่อันดับหนึ่ง'],ch:['มิโดริยะ อิซึคุ (เดกุ)|Midoriya Izuku','บาคุโก คัตสึกิ|Bakugo Katsuki','โทโดโรกิ โชโตะ|Todoroki Shoto','ออลไมท์|All Might','อุรารากะ โอชาโกะ|Uraraka Ochaco'],q:['พลัส อัลตร้า!|Plus Ultra!','ข้ามาแล้ว!|Watashi ga kita!','ดีทรอยต์ สแมช!|Detroit Smash!']},
+{th:'วันพันช์แมน',en:'One Punch Man',y:2015,st:'Madhouse',g:'comedy',al:['one punch man','onepunchman','opm','วันพันช์แมน','วันพันแมน'],e:'👊🥚🦸🛒',c:['สมาคมฮีโร่ที่จัดอันดับฮีโร่เป็นคลาส S A B C','ไซบอร์กหนุ่มขอเป็นศิษย์ของฮีโร่หัวล้าน','ฮีโร่หัวล้านที่ชนะทุกศัตรูด้วยหมัดเดียวจนเบื่อ'],ch:['ไซตามะ|Saitama','เจนอส|Genos','โซนิคความเร็วเสียง|Speed-o\'-Sound Sonic','ทัตสึมากิ|Tatsumaki','คิง|King','ไรเดอร์ไร้ใบอนุญาต|Mumen Rider'],q:['วิดพื้น 100 ซิตอัพ 100 สควอท 100 วิ่ง 10 กิโล ทุกวัน!|Udetatefuse hyakkai...']},
+{th:'อีวานเกเลียน',en:'Neon Genesis Evangelion',y:1995,st:'Gainax / Tatsunoko',g:'mecha',al:['evangelion','eva','neon genesis evangelion','อีวานเกเลียน','อีวา'],e:'🤖👼🔴🌆',c:['องค์กรลับเนิร์ฟ ในเมืองโตเกียว-3','สิ่งมีชีวิตปริศนา "เทวทูต" ที่บุกโจมตีมนุษยชาติ','เด็กหนุ่มวัย 14 ถูกพ่อบังคับให้ขับหุ่นชีวะยักษ์'],ch:['อิคาริ ชินจิ|Ikari Shinji','อายานามิ เรย์|Ayanami Rei','โซริว อาสึกะ แลงเลย์|Asuka Langley Soryu','คัตสึรางิ มิซาโตะ|Katsuragi Misato','อิคาริ เก็นโด|Ikari Gendo'],q:['ห้ามหนี ห้ามหนี ห้ามหนี|Nigecha dame da','นายมันบ้าหรือไง?|Anta baka?']},
+{th:'คาวบอย บีบ็อป',en:'Cowboy Bebop',y:1998,st:'Sunrise',g:'scifi',al:['cowboy bebop','คาวบอยบีบ๊อป','คาวบอยบีบ็อป','bebop'],e:'🚀🎷🐕💰',c:['ดนตรีแจ๊สประกอบสุดคลาสสิกโดย โยโกะ คันโนะ','ลูกเรือนักล่าค่าหัวกับสุนัขคอร์กี้อัจฉริยะ','ปี 2071 ยานอวกาศชื่อเดียวกับเรื่อง กับนักล่าค่าหัวสไปก์'],ch:['สไปก์ สปีเกล|Spike Spiegel','เจ็ท แบล็ก|Jet Black','เฟย์ วาเลนไทน์|Faye Valentine','เอ็ด|Ed','ไอน์|Ein'],q:['แล้วพบกันใหม่ คาวบอยอวกาศ...|See you space cowboy...']},
+{th:'เซเลอร์มูน',en:'Sailor Moon',y:1992,st:'Toei Animation',g:'magic',al:['sailor moon','sailormoon','เซเลอร์มูน','bishoujo senshi sailor moon'],e:'🌙🐈‍⬛🎀💫',c:['แมวดำพูดได้มีรูปพระจันทร์เสี้ยวบนหน้าผาก','หน้ากากทักซิโด้ที่โผล่มาช่วยพร้อมดอกกุหลาบ','นักเรียนหญิงผมทรงจุกแปลงร่างเป็นนักรบสาว'],ch:['สึกิโนะ อุซางิ|Tsukino Usagi','ชิบะ มาโมรุ|Chiba Mamoru','มิซึโนะ อามิ|Mizuno Ami','ฮิโนะ เรย์|Hino Rei','ลูน่า|Luna'],q:['ในนามของดวงจันทร์ จะลงทัณฑ์เธอเอง!|Tsuki ni kawatte oshioki yo!','มูนพริซึมพาวเวอร์ เมคอัพ!|Moon Prism Power, Make Up!']},
+{th:'ยอดนักสืบจิ๋วโคนัน',en:'Detective Conan',y:1996,st:'TMS Entertainment',g:'mystery',al:['detective conan','case closed','conan','โคนัน','ยอดนักสืบจิ๋วโคนัน','meitantei conan'],e:'🔍🎀👓💊',c:['องค์กรชุดดำ และยา APTX4869','หูกระต่ายเปลี่ยนเสียง นาฬิกายิงยาสลบ รองเท้าเพิ่มพลังเตะ','นักสืบ ม.ปลายถูกยาพิษจนตัวเล็กลงเป็นเด็กประถม'],ch:['เอโดงาวะ โคนัน|Edogawa Conan','คุโด้ ชินอิจิ|Kudo Shinichi','โมริ รัน|Mouri Ran','โมริ โคโกโร่|Mouri Kogoro','ไฮบาระ ไอ|Haibara Ai','จอมโจรคิด|Kaito Kid'],q:['ความจริงมีเพียงหนึ่งเดียว!|Shinjitsu wa itsumo hitotsu!']},
+{th:'โดราเอมอน',en:'Doraemon',y:1979,st:'Shin-Ei Animation',g:'kids',al:['doraemon','โดเรมอน','โดราเอมอน','โดราเอม่อน'],e:'🤖🐱🥞🚪',c:['กลัวหนูที่สุดในโลกเพราะเคยโดนหนูแทะหูจนหาย','ประตูไปที่ไหนก็ได้ และคอปเตอร์ไม้ไผ่','หุ่นยนต์แมวสีฟ้าจากศตวรรษที่ 22 มีกระเป๋าวิเศษสี่มิติ'],ch:['โนบิ โนบิตะ|Nobi Nobita','มินาโมโตะ ชิซุกะ|Minamoto Shizuka','ไจแอนท์|Gian','ซูเนโอะ|Suneo','โดเรมี|Dorami'],q:['ประตูไปที่ไหนก็ได้~!|Dokodemo Door!']},
+{th:'สแลมดังก์',en:'Slam Dunk',y:1993,st:'Toei Animation',g:'sport',al:['slam dunk','slamdunk','สแลมดังก์','สแลมดั้งค์','สแลมดังค์'],e:'🏀🔴🦍🏫',c:['โค้ชใจดีรูปร่างท้วม ยิ้มเหมือนพระพุทธรูป','ทีมบาสโรงเรียนโชโฮคุ กับกัปตันฉายากอริลลา','นักเลงหัวแดงสมัครเข้าชมรมบาสเพื่อจีบสาว'],ch:['ซากุรางิ ฮานามิจิ|Sakuragi Hanamichi','รุคาว่า คาเอเดะ|Rukawa Kaede','อาคางิ ทาเคโนริ|Akagi Takenori','มิตซุย ฮิซาชิ|Mitsui Hisashi','มิยางิ เรียวตะ|Miyagi Ryota'],q:['ถ้ายอมแพ้ตอนนี้ การแข่งขันก็จบลงตรงนั้น|Akirametara soko de shiai shuuryou desu yo','ก็ข้าเป็นอัจฉริยะนี่!|Tensai desu kara!']},
+{th:'กัปตันซึบาสะ',en:'Captain Tsubasa',y:1983,st:'Tsuchida Production',g:'sport',al:['captain tsubasa','tsubasa','ซึบาสะ','กัปตันซึบาสะ','กัปตันสึบาสะ'],e:'⚽🌀🏃‍♂️🥅',c:['สนามฟุตบอลที่ดูยาวหลายกิโล วิ่งข้ามสนามกันข้ามตอน','ลูกยิงไดรฟ์ชู้ต และคู่หูโกลเด้นคอมบี้','เด็กชายผู้รักฟุตบอล ฝันพาญี่ปุ่นคว้าแชมป์โลก'],ch:['โอโซระ ซึบาสะ|Ozora Tsubasa','วาคาบายาชิ เก็นโซ|Wakabayashi Genzo','ฮิวงะ โคจิโร่|Hyuga Kojiro','มิซากิ ทาโร่|Misaki Taro','โรแบร์โต้ ฮองโก้|Roberto Hongo'],q:['บอลคือเพื่อน!|Booru wa tomodachi!','ไดรฟ์ชู้ต!|Drive Shoot!']},
+{th:'โค้ดกีอัส',en:'Code Geass',y:2006,st:'Sunrise',g:'mecha',al:['code geass','โค้ดกีอัส','โค้ดกิอัส','โค้ดกีอาส'],e:'♟️👁️🍕🎭',c:['หุ่นยนต์ไนท์แมร์เฟรม และญี่ปุ่นที่ถูกเรียกว่าเขต 11','แม่มดผมเขียวที่ชอบพิซซ่า','เจ้าชายผู้ถูกเนรเทศสวมหน้ากาก "ซีโร่" ใช้ดวงตาสั่งให้ใครก็ต้องเชื่อฟัง'],ch:['ลูลูช วี บริทาเนีย|Lelouch vi Britannia','คุรุรุงิ สุซาคุ|Kururugi Suzaku','ซีทู|C.C.','โคซึกิ คาเรน|Kozuki Kallen'],q:['ลูลูช วี บริทาเนีย ขอบัญชา!|Lelouch vi Britannia ga meijiru!','ออลเฮล ลูลูช!|All hail Lelouch!']},
+{th:'สไตนส์ เกท',en:'Steins;Gate',y:2011,st:'White Fox',g:'scifi',al:['steins gate','steinsgate','steins;gate','สไตนส์เกท','ชไตน์สเกท'],e:'🔬📱⏳🍌',c:['ไมโครเวฟที่ส่งข้อความกลับไปในอดีตได้','เส้นโลก และองค์กรลับ SERN','นักวิทยาศาสตร์บ้าที่เรียกตัวเองว่า โฮโออิน เคียวมะ'],ch:['โอคาเบะ รินทาโร่|Okabe Rintaro','มากิเสะ คุริสุ|Makise Kurisu','ชีนะ มายูริ|Shiina Mayuri','ฮาชิดะ อิทารุ (ดารุ)|Hashida Itaru'],q:['เอล ไซ คองรู|El Psy Kongroo','ตุตุรู~|Tuturu~']},
+{th:'ม็อบ ไซโค 100',en:'Mob Psycho 100',y:2016,st:'Bones',g:'comedy',al:['mob psycho','mob psycho 100','ม็อบไซโค','ม็อบไซโค100'],e:'🧠💯👻🧂',c:['มาตรวัดอารมณ์ที่นับขึ้นจนถึง 100%','อาจารย์จอมต้มตุ๋นเปิดสำนักงานปราบผีทั้งที่ไม่มีพลัง','เด็กมัธยมพลังจิตสุดแกร่งที่พยายามเก็บกดอารมณ์'],ch:['คาเงยามะ ชิเงโอะ (ม็อบ)|Kageyama Shigeo','เรย์เง็น อาราทากะ|Reigen Arataka','ดิมเพิล|Dimple','คาเงยามะ ริตสึ|Kageyama Ritsu'],q:['ท่าพิเศษ! สาดเกลือ!|Salt Splash!']},
+{th:'ไฮคิว!! คู่ตบฟ้าประทาน',en:'Haikyu!!',y:2014,st:'Production I.G',g:'sport',al:['haikyu','haikyuu','ไฮคิว','ไฮคิว คู่ตบฟ้าประทาน'],e:'🏐🐦🦘⚡',c:['ทีมฉายา "อีกา" ที่เคยรุ่งเรืองแล้วตกต่ำ','คู่หูตัวเตี้ยกระโดดสูงกับเซ็ตเตอร์อัจฉริยะ ตีควิกประหลาด','เด็กตัวเล็กฝันเป็นตัวตบแบบ "ยักษ์จิ๋ว" ในทีมวอลเลย์บอล'],ch:['ฮินาตะ โชโย|Hinata Shoyo','คาเงยามะ โทบิโอะ|Kageyama Tobio','สึกิชิมะ เค|Tsukishima Kei','นิชิโนยะ ยู|Nishinoya Yu','โออิคาวะ โทรุ|Oikawa Toru'],q:['ถ้ามีฉันอยู่ นายคือผู้แข็งแกร่งที่สุด!|Ore ga ireba omae wa saikyou da!']},
+{th:'สปาย x แฟมิลี',en:'Spy x Family',y:2022,st:'Wit Studio / CloverWorks',g:'comedy',al:['spy x family','spy family','spyxfamily','สปายแฟมิลี','สปาย x แฟมิลี่','สปายแฟมิลี่'],e:'🕵️🔪🧠🥜',c:['สายลับปลอมตัวเป็นพ่อ เพื่อเข้าใกล้เป้าหมายผ่านโรงเรียนอีเดน','แม่บ้านที่แท้จริงเป็นมือสังหาร "เจ้าหญิงหนาม"','เด็กหญิงอ่านใจได้ ชอบถั่วลิสง ตื่นเต้นทีไรพูดว่า วาคุ วาคุ'],ch:['ลอยด์ ฟอเจอร์|Loid Forger','ยอร์ ฟอเจอร์|Yor Forger','อาเนีย ฟอเจอร์|Anya Forger','บอนด์|Bond','ดาเมียน เดสมอนด์|Damian Desmond'],q:['วาคุ วาคุ!|Waku waku!','อาเนียชอบถั่วลิสง|Anya peanuts ga suki']},
+{th:'เชนซอว์แมน',en:'Chainsaw Man',y:2022,st:'MAPPA',g:'dark',al:['chainsaw man','chainsawman','เชนซอว์แมน','เชนซอแมน'],e:'🪚🐶🩸🍞',c:['หน่วยล่าปีศาจสังกัดความมั่นคงสาธารณะ','หัวหน้าสาวผมแดงดวงตาเป็นวงแหวน','เด็กหนุ่มหนี้ท่วมรวมร่างกับปีศาจหมาเลื่อยยนต์ ฝันอยากกินขนมปังทาแยม'],ch:['เดนจิ|Denji','โปจิตะ|Pochita','พาวเวอร์|Power','มากิมะ|Makima','ฮายาคาวะ อากิ|Hayakawa Aki'],q:[]},
+{th:'โตเกียวกูล',en:'Tokyo Ghoul',y:2014,st:'Studio Pierrot',g:'dark',al:['tokyo ghoul','tokyoghoul','โตเกียวกูล','โตเกียวกูร์'],e:'☕🎭👁️🩸',c:['ร้านกาแฟ "อันเทคุ" ที่พักพิงของกูล','อาวุธจากร่างกายที่เรียกว่า "คากุเนะ"','นักศึกษาหนุ่มกลายเป็นครึ่งกูลหลังได้รับอวัยวะปลูกถ่าย ผมเปลี่ยนเป็นสีขาว'],ch:['คาเนกิ เคน|Kaneki Ken','คิริชิมะ โทกะ|Kirishima Touka','คามิชิโระ ริเสะ|Kamishiro Rize','ยาโมริ (เจสัน)|Yamori'],q:['1000 ลบ 7 เท่ากับเท่าไหร่?|Sen hiku nana wa?']},
+{th:'แฟรี่เทล ศึกจอมเวทอภินิหาร',en:'Fairy Tail',y:2009,st:'A-1 Pictures / Satelight',g:'battle',al:['fairy tail','fairytail','แฟรี่เทล','แฟรี่เทล์'],e:'🧚🔥🐉🐱',c:['กิลด์จอมเวทชื่อดังแห่งเมืองแม็กโนเลีย','กุญแจวิญญาณดวงดาวที่ใช้อัญเชิญภูต','นักฆ่ามังกรไฟกับแมวสีฟ้าบินได้ที่ชอบตอบว่า "ไอย์!"'],ch:['นัตสึ ดรากูนีล|Natsu Dragneel','ลูซี่ ฮาร์ทฟิเลีย|Lucy Heartfilia','แฮปปี้|Happy','เกรย์ ฟูลบัสเตอร์|Gray Fullbuster','เอลซ่า สการ์เล็ต|Erza Scarlet'],q:['ไอย์ เซอร์!|Aye sir!']},
+{th:'คนเก่งฟ้าประทาน',en:'Yu Yu Hakusho',y:1992,st:'Studio Pierrot',g:'battle',al:['yu yu hakusho','yuyu hakusho','yyh','คนเก่งฟ้าประทาน','ยูยู ฮาคุโช'],e:'👻👉💥🏆',c:['ศึกประลอง "ดาร์คทัวร์นาเมนต์" บนเกาะมืด','จิ้งจอกเงินคุรามะ กับนักดาบตาที่สามฮิเอ','นักเลงที่ตายเพราะช่วยเด็ก กลับมาเป็นนักสืบวิญญาณ'],ch:['อุราเมชิ ยูสุเกะ|Urameshi Yusuke','คุวาบาระ คาซึมะ|Kuwabara Kazuma','คุรามะ|Kurama','ฮิเอ|Hiei','เก็นไค|Genkai','โทงุโระ|Toguro'],q:['เรกัน!|Reigan!']},
+{th:'ยูกิโอ เกมกลคนอัจฉริยะ',en:'Yu-Gi-Oh!',y:2000,st:'Studio Gallop',g:'kids',al:['yugioh','yu-gi-oh','yu gi oh','ยูกิโอ','ยูกิโอ้','ยูกิโอ เกมกลคนอัจฉริยะ'],e:'🃏🔺🐉👁️',c:['ปริศนาพันปีที่ปลุกวิญญาณฟาโรห์โบราณ','มังกรขาวตาสีฟ้า และการ์ดเอ็กโซเดีย','เด็กชายผมทรงแฉกเล่นเกมการ์ดดวลกับไคบะ'],ch:['มุโต ยูกิ|Muto Yugi','ไคบะ เซโตะ|Kaiba Seto','โจโนอุจิ คัตสึยะ|Jonouchi Katsuya','จอมเวทย์ทมิฬ|Dark Magician'],q:['ดวล!|Duel!']},
+{th:'โปเกมอน',en:'Pokémon',y:1997,st:'OLM',g:'kids',al:['pokemon','pokémon','pocket monsters','โปเกมอน','โปเกม่อน'],e:'⚡🐭🔴⚪',c:['แก๊งร็อกเก็ตที่โดนเตะกระเด็นไปแทบทุกตอน','โปเกเด็กซ์ และลูกบอลเก็บสัตว์ประหลาด','เด็กชายจากเมืองมาซาระกับหนูไฟฟ้าสีเหลือง'],ch:['ซาโตชิ|Satoshi','ปิกาจู|Pikachu','ทาเคชิ|Takeshi','คาสึมิ|Kasumi','เนียส|Meowth'],q:['ปิกาจู ฉันเลือกนาย!|Pikachu, kimi ni kimeta!','ปิก้า ปิก้า!|Pika pika!']},
+{th:'อินุยาฉะ เทพอสูรจิ้งจอกเงิน',en:'InuYasha',y:2000,st:'Sunrise',g:'battle',al:['inuyasha','inu yasha','อินุยาฉะ','อินุยาชะ'],e:'🐶👂🏹💎',c:['เศษลูกแก้วสี่วิญญาณกระจัดกระจายทั่วยุคเซ็นโกคุ','บ่อน้ำโบราณที่พาข้ามเวลาไปยังยุคสงคราม','ครึ่งปีศาจหูหมากับสาว ม.ต้นที่สั่งให้ "นั่งลง!"'],ch:['อินุยาฉะ|InuYasha','ฮิงุราชิ คาโงเมะ|Higurashi Kagome','เซสโชมารุ|Sesshomaru','มิโรคุ|Miroku','ซังโกะ|Sango','นาราคุ|Naraku'],q:['นั่งลง!|Osuwari!','คาเซะ โนะ คิซุ!|Kaze no Kizu!']},
+{th:'ซามูไรพเนจร',en:'Rurouni Kenshin',y:1996,st:'Studio Gallop / Studio Deen',g:'battle',al:['rurouni kenshin','samurai x','kenshin','ซามูไรพเนจร','เคนชิน'],e:'⚔️✖️🌸🍶',c:['ดาบคมกลับที่ไม่อาจสังหารใครได้','อดีตมือสังหาร "ฮิโตคิริ บัตโตไซ" แห่งยุคเมจิ','ซามูไรพเนจรผมแดง มีแผลรูปกากบาทที่แก้ม'],ch:['ฮิมูระ เคนชิน|Himura Kenshin','คามิยะ คาโอรุ|Kamiya Kaoru','ซางาระ ซาโนะสุเกะ|Sagara Sanosuke','ชิชิโอะ มาโคโตะ|Shishio Makoto','ไซโต ฮาจิเมะ|Saito Hajime'],q:['โอโระ?|Oro?','...เดโกะซารุ|...de gozaru']},
+{th:'ซอร์ดอาร์ตออนไลน์',en:'Sword Art Online',y:2012,st:'A-1 Pictures',g:'isekai',al:['sword art online','sao','ซอร์ดอาร์ตออนไลน์','ซอร์ดอาร์ต'],e:'🎮⚔️🏰💀',c:['ปราสาทลอยฟ้า "ไอน์แครด" 100 ชั้น','เครื่องเนิร์ฟเกียร์ ตายในเกมคือตายจริง','นักดาบชุดดำถือสองดาบในเกม VRMMO ที่ออกจากระบบไม่ได้'],ch:['คิริโตะ|Kirito','อาสึนะ|Asuna','ไคลน์|Klein','ชิน่อน|Sinon','ยุย|Yui'],q:['ลิงก์ สตาร์ท!|Link Start!','สตาร์เบิร์สต์ สตรีม!|Starburst Stream!']},
+{th:'แบล็คโคลเวอร์',en:'Black Clover',y:2017,st:'Studio Pierrot',g:'battle',al:['black clover','blackclover','แบล็คโคลเวอร์','แบล็กโคลเวอร์'],e:'🍀📖🗡️🐂',c:['คัมภีร์เวท "กริมัวร์" ที่ได้รับตอนอายุ 15','กองอัศวินเวท "กระทิงดำ" สุดป่วน','เด็กกำพร้าไร้เวทมนตร์ ได้คัมภีร์โคลเวอร์ห้าแฉก ฝันเป็นจักรพรรดิเวท'],ch:['อัสตา|Asta','ยูโน|Yuno','โนเอล ซิลวา|Noelle Silva','ยามิ สุเคฮิโระ|Yami Sukehiro'],q:['การไม่ยอมแพ้ คือเวทมนตร์ของข้า!|Akiramenai no ga ore no mahou da!']},
+{th:'ฤทธิ์หมัดเทพเจ้าดาวเหนือ',en:'Fist of the North Star',y:1984,st:'Toei Animation',g:'battle',al:['fist of the north star','hokuto no ken','ฤทธิ์หมัดเทพเจ้าดาวเหนือ','หมัดเทพเจ้าดาวเหนือ','เคนชิโร่'],e:'👊⭐💀💥',c:['โลกหลังสงครามนิวเคลียร์ที่ไร้กฎหมาย','แผลเป็นเจ็ดจุดรูปกลุ่มดาวบนหน้าอก','จุดชีพจรที่ทำให้ศัตรูระเบิดหลังโดนกระหน่ำหมัด'],ch:['เคนชิโร่|Kenshiro','ราโอ|Raoh','โทกิ|Toki','ชิน|Shin','เรย์|Rei'],q:['แกน่ะ... ตายไปแล้ว|Omae wa mou shindeiru','นานิ!?|Nani!?']},
+{th:'เซนต์เซย่า',en:'Saint Seiya',y:1986,st:'Toei Animation',g:'battle',al:['saint seiya','เซนต์เซย่า','เซนต์เซย์ย่า','knights of the zodiac'],e:'🐎⭐🛡️🏛️',c:['12 วิหารแห่งเซงค์ทัวรี กับโกลด์เซนต์ 12 ราศี','ชุดเกราะ "คลอธ" ตามกลุ่มดาว','อัศวินเพกาซัสปกป้องเทพีอาธีน่า'],ch:['เพกาซัส เซย่า|Pegasus Seiya','ดราก้อน ชิริว|Dragon Shiryu','ซิกนัส เฮียวกะ|Cygnus Hyoga','แอนโดรเมดา ชุน|Andromeda Shun','ฟีนิกซ์ อิคคิ|Phoenix Ikki'],q:['เพกาซัส ริวเซย์เคน!|Pegasus Ryuusei Ken!','ลุกโชนเถิด คอสโมของข้า!|Moeagare, ore no Cosmo yo!']},
+{th:'ชินจัง จอมแก่น',en:'Crayon Shin-chan',y:1992,st:'Shin-Ei Animation',g:'kids',al:['shin chan','shinchan','crayon shin-chan','crayon shinchan','ชินจัง','เครยอนชินจัง'],e:'👦🍫🦸🐶',c:['เมืองคาสุคาเบะ จังหวัดไซตามะ','ฮีโร่ในทีวี "แอคชั่นคาเมน" กับขนมช็อกโกบี้','เด็กอนุบาล 5 ขวบจอมแก่นกับหมาขาวชื่อชิโร่'],ch:['โนฮาร่า ชินโนสุเกะ|Nohara Shinnosuke','โนฮาร่า มิซาเอะ|Nohara Misae','โนฮาร่า ฮิโรชิ|Nohara Hiroshi','ฮิมาวาริ|Himawari','คาซามะ โทรุ|Kazama Toru'],q:['พี่สาวคร้าบ ชอบใส่ต้นหอมในนัตโตะมั้ยครับ?|Oneesan, nattou ni negi ireru taipu?','แอคชั่นบีม!|Action Beam!']},
+{th:'คุโรโกะ โนะ บาสเก็ต',en:"Kuroko's Basketball",y:2012,st:'Production I.G',g:'sport',al:['kuroko no basket','kurokos basketball','kuroko','คุโรโกะ','คุโรโกะโนะบาสเก็ต'],e:'🏀👻🥤🌈',c:['ห้าอัจฉริยะ "รุ่นปาฏิหาริย์" แยกย้ายไปคนละโรงเรียน','ทีมบาสโรงเรียนเซย์ริน','ผู้เล่นตัวที่หกล่องหน เก่งแต่การส่งบอล ชอบวานิลลาเชค'],ch:['คุโรโกะ เท็ตสึยะ|Kuroko Tetsuya','คางามิ ไทกะ|Kagami Taiga','คิเสะ เรียวตะ|Kise Ryota','มิโดริมะ ชินทาโร่|Midorima Shintaro','อาคาชิ เซย์จูโร่|Akashi Seijuro','อาโอมิเนะ ไดกิ|Aomine Daiki'],q:['ผมคือเงา|Boku wa kage da']},
+{th:'คำอธิษฐานในวันที่จากลา Frieren',en:"Frieren: Beyond Journey's End",y:2023,st:'Madhouse',g:'fantasy',al:['frieren','sousou no frieren','ฟรีเรน','ฟรีเร็น','คำอธิษฐานในวันที่จากลา'],e:'🧝‍♀️📜🪄💐',c:['คาถาโซลทรัค สังหารปีศาจที่กลายเป็นเวทพื้นฐานไปแล้ว','ชอบสะสมเวทแปลกๆ ไร้ประโยชน์ และชอบติดกับดักหีบมิมิค','เอลฟ์จอมเวทออกเดินทางใหม่ หลังปาร์ตี้ผู้กล้าปราบจอมมารสำเร็จ'],ch:['ฟรีเรน|Frieren','เฟิร์น|Fern','ชตาร์ค|Stark','ฮิมเมล|Himmel','ไฮเตอร์|Heiter','ไอเซน|Eisen'],q:['ถ้าเป็นฮิมเมล ก็คงทำแบบนั้นเหมือนกัน|Himmel nara sou shita']},
+{th:'บลูล็อก ขังดวลแข้ง',en:'Blue Lock',y:2022,st:'Eight Bit',g:'sport',al:['blue lock','bluelock','บลูล็อก','บลูล็อค'],e:'⚽🔒🧬👑',c:['โปรเจกต์ที่เริ่มหลังญี่ปุ่นตกรอบฟุตบอลโลก 2018','สถานกักกันกองหน้า 300 คน เพื่อสร้าง "เอโกอิสต์" ที่ดีที่สุดในโลก','กองหน้าหนุ่มอิซางิ ไล่ล่าการเป็นศูนย์หน้าอันดับหนึ่ง'],ch:['อิซางิ โยอิจิ|Isagi Yoichi','บาจิระ เมงุรุ|Bachira Meguru','นางิ เซย์ชิโร่|Nagi Seishiro','อิโตชิ ริน|Itoshi Rin','เอโก จินปาจิ|Ego Jinpachi','จิกิริ เฮียวมะ|Chigiri Hyoma'],q:[]},
+{th:'ดร.สโตน',en:'Dr. Stone',y:2019,st:'TMS Entertainment',g:'scifi',al:['dr stone','dr. stone','drstone','ดอกเตอร์สโตน','ดร.สโตน','ดรสโตน'],e:'🗿🧪🔬🥤',c:['สร้างโคล่าในยุคหินเพื่อแลกความร่วมมือ','น้ำยาคืนชีพจากกรดไนตริกกับแอลกอฮอล์','มนุษย์ทั้งโลกกลายเป็นหิน อัจฉริยะวิทยาศาสตร์ฟื้นอารยธรรมจากศูนย์'],ch:['อิชิงามิ เซ็นคู|Ishigami Senku','โอกิ ไทจู|Oki Taiju','โครม|Chrome','ชิชิโอ สึคาสะ|Shishio Tsukasa','อาซากิริ เก็น|Asagiri Gen'],q:['หมื่นล้านเปอร์เซ็นต์!|Hyakuoku paasento!','น่าตื่นเต้นสุดๆ ไปเลย!|Sosoru ze kore wa!']},
+{th:'ห้องเรียนลอบสังหาร',en:'Assassination Classroom',y:2015,st:'Lerche',g:'comedy',al:['assassination classroom','ansatsu kyoushitsu','ห้องเรียนลอบสังหาร','โคโระเซ็นเซ'],e:'🐙🎓🌙🔫',c:['นักเรียนห้อง 3-E ได้รับภารกิจสังหารครู','สิ่งมีชีวิตความเร็วมัค 20 ที่ทำลายดวงจันทร์ไป 70%','ครูหน้าตาเหมือนปลาหมึกยิ้มสีเหลือง'],ch:['โคโระเซ็นเซ|Koro-sensei','ชิโอตะ นางิสะ|Shiota Nagisa','อากาบาเนะ คารุมะ|Akabane Karma','คาราสึมะ|Karasuma','อิริน่า เยลาวิช|Irina Jelavich'],q:['นุรุฟุฟุฟุ|Nurufufufu']},
+{th:'อภินิหารหุ่นทะลวงสวรรค์ กุเรนลางัน',en:'Gurren Lagann',y:2007,st:'Gainax',g:'mecha',al:['gurren lagann','tengen toppa gurren lagann','ttgl','กุเรนลางัน','กุเร็นลากันน์','กุเรนลากัน'],e:'🌀🕶️🤖⛏️',c:['พลังเกลียวที่ทำให้วิวัฒนาการไม่สิ้นสุด','ชายใส่แว่นกันแดดรูปดาว ผู้นำแก๊ง "ไดกุเร็น"','เด็กขุดดินถือสว่านเล็กๆ ปลุกหุ่นยนต์เจาะทะลุสวรรค์'],ch:['ซีมอน|Simon','คามินะ|Kamina','โยโกะ|Yoko','นีอา|Nia','วิรัล|Viral'],q:['คิดว่าข้าเป็นใครกันห๊ะ!|Ore wo dare da to omotte yagaru!','สว่านของข้า คือสว่านที่จะเจาะทะลุสวรรค์!|Ore no doriru wa ten wo tsuku doriru da!']},
+{th:'หลับตาฝันถึงชื่อเธอ',en:'Your Name',y:2016,st:'CoMix Wave Films',g:'film',al:['your name','kimi no na wa','หลับตาฝันถึงชื่อเธอ','คิมิโนะนาวะ'],e:'☄️🔄🧶⛩️',c:['ดาวหางเทียมัตที่ผ่านโลกในรอบพันปี','สายถักมุสุบิ และเหล้าคุจิคามิซาเกะ','เด็กหนุ่มโตเกียวกับเด็กสาวชนบทสลับร่างกันตอนหลับ'],ch:['ทาจิบานะ ทากิ|Tachibana Taki','มิยามิสึ มิตสึฮะ|Miyamizu Mitsuha','มิยามิสึ โยตสึฮะ|Miyamizu Yotsuha','เทชิงาวาระ คัตสึฮิโกะ|Teshigawara Katsuhiko'],q:['ชื่อของเธอ คืออะไร?|Kimi no namae wa?']},
+{th:'มิติวิญญาณมหัศจรรย์',en:'Spirited Away',y:2001,st:'Studio Ghibli',g:'film',al:['spirited away','sen to chihiro','sen to chihiro no kamikakushi','มิติวิญญาณมหัศจรรย์','มิติวิญญาณ'],e:'🐷🛁🐉👻',c:['คว้ารางวัลออสการ์ภาพยนตร์แอนิเมชันยอดเยี่ยม','โรงอาบน้ำสำหรับภูตผีและเทพเจ้า ของแม่มดยูบาบะ','พ่อแม่กลายเป็นหมูเพราะกินอาหารของภูต เด็กหญิงต้องทำงานในโรงอาบน้ำ'],ch:['ชิฮิโระ (เซ็น)|Chihiro','ฮาคุ|Haku','ยูบาบะ|Yubaba','คาโอนาชิ ผีไร้หน้า|Kaonashi','คามาจิ|Kamaji'],q:[]},
+{th:'โทโทโร่ เพื่อนรัก',en:'My Neighbor Totoro',y:1988,st:'Studio Ghibli',g:'film',al:['my neighbor totoro','tonari no totoro','totoro','โทโทโร่','โตโตโร่','โทโทโร่เพื่อนรัก'],e:'🌳🐱🚌☂️',c:['โลโก้ของสตูดิโอที่สร้างเรื่องนี้เป็นรูปตัวละครเอกของเรื่อง','สองพี่น้องย้ายบ้านมาชนบทเพื่ออยู่ใกล้แม่ที่ป่วย','วิญญาณป่าตัวใหญ่ขนฟูยืนรอรถเมล์แมวพร้อมร่ม'],ch:['โทโทโร่|Totoro','ซัตสึกิ|Satsuki','เมย์|Mei','รถเมล์แมว|Nekobus'],q:[]},
+{th:'วินแลนด์ ซาก้า',en:'Vinland Saga',y:2019,st:'Wit Studio / MAPPA',g:'dark',al:['vinland saga','vinland','วินแลนด์ซาก้า','วินแลนด์ซากะ','วินแลนด์'],e:'🪓⚓🛶🌾',c:['ตามหาแผ่นดินในตำนานที่อุดมสมบูรณ์ทางตะวันตก','นักรบไวกิ้งค่อยๆ ค้นพบเส้นทางของคนที่ "ไม่มีศัตรู"','เด็กหนุ่มติดตามกองโจรไวกิ้งเพื่อแก้แค้นคนที่ฆ่าพ่อ'],ch:['ทอร์ฟินน์|Thorfinn','อัสเคลัด|Askeladd','ทอร์เคล|Thorkell','คนุต|Canute'],q:['เจ้าไม่มีศัตรูหรอก ไม่มีใครมีศัตรูทั้งนั้น|Omae ni teki nado inai']},
+{th:'ก้าวแรกสู่สังเวียน',en:'Hajime no Ippo',y:2000,st:'Madhouse',g:'sport',al:['hajime no ippo','ippo','fighting spirit','ก้าวแรกสู่สังเวียน','อิปโป'],e:'🥊🎣🌀🏆',c:['ท่าเดมป์ซีย์โรล ส่ายตัวเป็นเลขแปด','ยิมคาโมงาวะ กับรุ่นพี่ทาคามุระสุดเกรียน','เด็กหนุ่มโดนรังแก ช่วยงานร้านเรือตกปลา กลายเป็นนักมวย'],ch:['มาคุโนอุจิ อิปโป|Makunouchi Ippo','ทาคามุระ มาโมรุ|Takamura Mamoru','คาโมงาวะ เก็นจิ|Kamogawa Genji','มิยาตะ อิจิโร่|Miyata Ichiro'],q:['ความแข็งแกร่งคืออะไรกันแน่?|Tsuyoi tte nan da?']},
+{th:'ขอให้โชคดีมีชัยในโลกแฟนตาซี!',en:'KonoSuba',y:2016,st:'Studio Deen',g:'isekai',al:['konosuba','kono subarashii sekai ni shukufuku wo','โคโนะซูบะ','ขอให้โชคดีมีชัยในโลกแฟนตาซี'],e:'💥🧙‍♀️💧🐸',c:['กบยักษ์ที่กลืนเพื่อนร่วมทีมเป็นประจำ','เทพธิดาแห่งน้ำที่ไร้ประโยชน์ ถูกลากมาต่างโลกด้วย','สาวจอมเวทร่ายเวทระเบิดได้วันละครั้งแล้วล้มพับ'],ch:['ซาโต้ คาซึมะ|Satou Kazuma','อควา|Aqua','เมกุมิน|Megumin','ดาร์กเนส|Darkness'],q:['เอ็กซ์โพลชั่น!|Explosion!']},
+{th:'รีเซทชีวิต ฝ่าวิกฤตต่างโลก',en:'Re:Zero',y:2016,st:'White Fox',g:'isekai',al:['re zero','rezero','re:zero','รีซีโร่','รีเซทชีวิต','รีเซ็ตชีวิต'],e:'🔁💀💙🩷',c:['พลัง "ย้อนกลับด้วยความตาย"','เมดฝาแฝดผมสีฟ้ากับผมสีชมพู','หนุ่มนีทถูกพาไปต่างโลก ตายเมื่อไหร่ย้อนกลับไปจุดเซฟ'],ch:['นัตสึกิ สุบารุ|Natsuki Subaru','เอมิเลีย|Emilia','เรม|Rem','แรม|Ram','เบียทริซ|Beatrice'],q:['มาเริ่มต้นใหม่ จากศูนย์กันเถอะ|Zero kara hajimeyou']},
+{th:'โมบิลสูทกันดั้ม',en:'Mobile Suit Gundam',y:1979,st:'Sunrise',g:'mecha',al:['gundam','mobile suit gundam','กันดั้ม','โมบิลสูทกันดั้ม','กันดัม'],e:'🤖🚀🔴⭐',c:['สงครามหนึ่งปีระหว่างสหพันธ์โลกกับซีออน','"ดาวหางแดง" ผู้ขับหุ่นได้เร็วกว่าปกติสามเท่า','หุ่นยนต์ RX-78-2 ต้นตำนานแนวเรียลโรบอท'],ch:['อามุโร่ เรย์|Amuro Ray','ชาร์ อัซนาเบิล|Char Aznable','ไบรท์ โนอา|Bright Noa','เซล่า มาส|Sayla Mass'],q:['อามุโร่ ออกตัว!|Amuro, ikimaasu!','ขนาดพ่อยังไม่เคยตบผมเลย!|Oyaji ni mo butareta koto nai noni!']},
+{th:'อากิระ คนไม่ใช่คน',en:'Akira',y:1988,st:'TMS Entertainment',g:'film',al:['akira','อากิระ','อากิระ คนไม่ใช่คน'],e:'🏍️🔴💊🌆',c:['นีโอโตเกียว ปี 2019 หลังสงครามโลกครั้งที่สาม','ฉากสไลด์มอเตอร์ไซค์สีแดงที่ถูกคารวะทั่วโลก','หัวหน้าแก๊งไบเกอร์คาเนดะ กับเพื่อนเท็ตสึโอะที่ได้พลังจิตมหาศาล'],ch:['คาเนดะ|Kaneda','เท็ตสึโอะ|Tetsuo','เคย์|Kei'],q:['คาเนดะ!!|Kanedaaa!!','เท็ตสึโอะ!!|Tetsuooo!!']},
+{th:'นักเตะแข้งสายฟ้า',en:'Inazuma Eleven',y:2008,st:'OLM',g:'sport',al:['inazuma eleven','inazuma','อินาซึมะอีเลฟเว่น','นักเตะแข้งสายฟ้า','อินาสึมะ'],e:'⚽⚡🧤🔥',c:['ท่าป้องกัน "หัตถ์เทพ" ของผู้รักษาประตู','ทีมฟุตบอลโรงเรียนไรมอนที่เกือบถูกยุบ','กัปตันผู้รักษาประตูผู้หลงใหลฟุตบอล พาทีมไปสู่ระดับโลก'],ch:['เอ็นโด มาโมรุ|Endou Mamoru','โกเอ็นจิ ชูยะ|Gouenji Shuuya','คิโด ยูโตะ|Kidou Yuuto','ฟุบุกิ ชิโร่|Fubuki Shirou'],q:['มาเล่นฟุตบอลกันเถอะ!|Sakkaa yarou ze!','หัตถ์เทพ!|God Hand!']},
+{th:'เกิดใหม่เป็นลูกโอชิ',en:'Oshi no Ko',y:2023,st:'Doga Kobo',g:'drama',al:['oshi no ko','oshinoko','โอชิโนะโกะ','เกิดใหม่เป็นลูกโอชิ'],e:'⭐👁️🎤👶',c:['เพลงเปิด "Idol" ของ YOASOBI ฮิตไปทั่วโลก','ดวงตามีดาวประกาย และด้านมืดของวงการบันเทิง','หมอเกิดใหม่เป็นลูกแฝดของไอดอลที่ตัวเองเป็นแฟนคลับ'],ch:['โฮชิโนะ ไอ|Hoshino Ai','อควา|Aqua','รูบี้|Ruby','อาริมะ คานะ|Arima Kana'],q:['คำโกหก คือความรักที่ล้ำค่าที่สุด|Uso wa tobikiri no ai nan da yo']},
+{th:'โตเกียว รีเวนเจอร์ส',en:'Tokyo Revengers',y:2021,st:'Liden Films',g:'drama',al:['tokyo revengers','โตเกียวรีเวนเจอร์ส','โตเกียวรีเวนเจอร์'],e:'🏍️⏪👊🐉',c:['แก๊งมอเตอร์ไซค์ "โตมัน" แห่งโตเกียว','หัวหน้าแก๊งตัวเล็กไมกี้ กับรองหัวหน้าที่มีรอยสักมังกรบนขมับ','ชายขี้แพ้ย้อนเวลากลับไป 12 ปีเพื่อช่วยแฟนเก่า'],ch:['ฮานางากิ ทาเคมิจิ|Hanagaki Takemichi','ซาโนะ มันจิโร่ (ไมกี้)|Sano Manjiro','เรียวงูจิ เคน (เดรเค็น)|Ryuguji Ken','ทาจิบานะ ฮินาตะ|Tachibana Hinata'],q:[]},
+{th:'โซโลเลเวลลิ่ง',en:'Solo Leveling',y:2024,st:'A-1 Pictures',g:'battle',al:['solo leveling','โซโลเลเวลลิ่ง','โซโล่เลเวลลิ่ง','ore dake level up na ken'],e:'⚔️👤⬆️🌑',c:['ประตูมิติดันเจี้ยนเปิดทั่วโลก นักล่าถูกจัดระดับ E ถึง S','ระบบลึกลับที่ให้เควสต์รายวันแบบเกม','นักล่าแรงก์ E ที่อ่อนที่สุด เลเวลอัปได้คนเดียว ปลุกกองทัพเงา'],ch:['ซองจินอู|Sung Jinwoo','ชาแฮอิน|Cha Hae-In','อีกริส|Igris','ยูจินโฮ|Yoo Jinho'],q:['อาไรส์|Arise']},
+{th:'ดันดาดัน',en:'Dandadan',y:2024,st:'Science SARU',g:'comedy',al:['dandadan','ดันดาดัน'],e:'👽👻👵🏃',c:['วิญญาณคุณยายวิ่งเร็วสุดขีด','สาวที่เชื่อเรื่องผี กับหนุ่มที่เชื่อเรื่องเอเลี่ยน มาท้าพิสูจน์กัน','โมโมะกับ "โอคารุน" ผจญทั้งผีทั้งมนุษย์ต่างดาว'],ch:['อายาเสะ โมโมะ|Ayase Momo','ทาคาคุระ เคน (โอคารุน)|Takakura Ken','ยายเทอร์โบ|Turbo Granny'],q:[]},
+{th:'โกสต์ อิน เดอะ เชลล์',en:'Ghost in the Shell',y:1995,st:'Production I.G',g:'scifi',al:['ghost in the shell','koukaku kidoutai','โกสต์อินเดอะเชลล์','โกสอินเดอะเชลล์'],e:'🤖🧠🌐🔫',c:['หน่วยปฏิบัติการพิเศษ "แผนก 9"','แฮกเกอร์ลึกลับ "หุ่นเชิด" ที่เจาะเข้าสมองคน','หัวหน้าหน่วยสาวไซบอร์กเกือบทั้งร่าง โมโตโกะ คุซานางิ'],ch:['คุซานางิ โมโตโกะ|Kusanagi Motoko','บาโต|Batou','โทงุสะ|Togusa','อารามากิ|Aramaki'],q:[]}
+];
+A.forEach((a,i)=>{a.i=i;a.al=[...new Set([a.th,a.en,...a.al])];});
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const split=s=>{const[t,r]=s.split('|');return{t,r:r||''};};
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[็-์]/g,'').replace(/ō|ou/g,'o').replace(/ū|uu/g,'u').replace(/[^a-z0-9฀-๿]/g,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function matches(input,a){const x=norm(input);if(x.length<2)return false;return a.al.some(s=>{const y=norm(s);if(!y)return false;if(x===y)return true;const tol=y.length<=4?0:y.length<=7?1:y.length<=12?2:3;return lev(x,y)<=tol;});}
+
+/* ---------- sound ---------- */
+let AC=null,muted=false;function audio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+function tone(f,dur,type,vol,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);}
+const sfx={ok(){tone(784,.12,'square',.07);tone(1175,.2,'square',.07,.1)},bad(){tone(160,.35,'sawtooth',.09)},tick(){tone(1000,.04,'square',.04)},end(){[523,659,784,1046].forEach((f,i)=>tone(f,.2,'triangle',.12,i*.1))}};
+$('#snd').onclick=()=>{muted=!muted;$('#snd').textContent='เสียง: '+(muted?'ปิด':'เปิด');};
+
+/* ---------- state ---------- */
+let era='all',mode='classic',G=null,timer=null,best={};
+try{best=JSON.parse(localStorage.getItem('anime-quiz-best')||'{}')||{};}catch(e){best={};}
+const MODES={classic:{name:'คลาสสิก',n:10,time:20},blitz:{name:'สายฟ้าแลบ',time:60},master:{name:'ปรมาจารย์',n:8}};
+const inEra=a=>era==='all'||(era==='old'&&a.y<2000)||(era==='mid'&&a.y>=2000&&a.y<=2012)||(era==='new'&&a.y>=2013);
+const pool=()=>A.filter(inEra);
+function showBest(){for(const m in MODES){const b=best[m+'-'+era];$('#best-'+m).textContent=b?'สถิติยุคนี้ '+b+' แต้ม':'ยังไม่มีสถิติ';}$('#poolCount').textContent=`มีอนิเมะในคลัง ${pool().length} เรื่อง`;}
+for(const b of $$('[data-era]'))b.onclick=()=>{era=b.dataset.era;$$('[data-era]').forEach(x=>x.setAttribute('aria-pressed',x===b));showBest();};
+$('#sampleA').onclick=$('#sampleQ').onclick=()=>{$('#sampleA').textContent='เฉลย: กินทามะ (Gintama) ปี 2006 สตูดิโอ Sunrise';};
+for(const b of $$('[data-mode]'))b.onclick=()=>{audio();start(b.dataset.mode);};
+
+function makeQ(a,types){const ok=types.filter(t=>t!=='quote'||a.q.length);const type=pick(ok);const q={a,type,hints:0};
+ if(type==='char')q.item=split(pick(a.ch));if(type==='quote')q.item=split(pick(a.q));
+ const p=pool(),same=shuffle(p.filter(x=>x!==a&&x.g===a.g)),rest=shuffle((p.length>=8?p:A).filter(x=>x!==a&&!same.includes(x)));
+ const ds=[...same.slice(0,Math.random()<.6?2:1),...rest].slice(0,3);q.opts=shuffle([a,...ds]);return q;}
+function start(m){mode=m;const p=shuffle(pool());if(p.length<4){era='all';}G={mode:m,deck:shuffle(pool()),idx:0,score:0,streak:0,bestStreak:0,log:[],time:MODES[m].time||0,left:MODES[m].time||0,q:null,locked:false};
+ $('#home').hidden=true;$('#end').hidden=true;$('#play').hidden=false;$('#opts').hidden=m==='master';$('#typed').hidden=m!=='master';$('#timer').hidden=m==='master';
+ if(m==='blitz'){G.left=60;clearInterval(timer);timer=setInterval(()=>{G.left-=.1;bar();if(G.left<=0)finish();},100);}next();}
+function next(){clearInterval(G.qt);$('#fb').hidden=true;G.locked=false;
+ if(G.mode!=='blitz'&&G.idx>=MODES[G.mode].n)return finish();
+ if(!G.deck.length)G.deck=shuffle(pool());const a=G.deck.pop();
+ const types=G.mode==='master'?['clue']:G.mode==='blitz'?['emoji','char','quote']:['clue','emoji','char','quote'];G.q=makeQ(a,types);G.idx++;
+ if(G.mode==='master'){G.q.stage=0;G.q.tries=0;$('#ans').value='';setTimeout(()=>{try{$('#ans').focus({preventScroll:true});}catch(e){}},50);}
+ if(G.mode==='classic'){G.left=MODES.classic.time;G.qt=setInterval(()=>{G.left-=.1;bar();if(G.left<=5&&Math.abs(G.left-Math.round(G.left))<.05)sfx.tick();if(G.left<=0){clearInterval(G.qt);answer(null);}},100);}
+ render();status();bar();}
+function bar(){const t=G.mode==='blitz'?60:MODES.classic.time,f=Math.max(0,G.left/t);$('#tbar').style.width=(f*100)+'%';$('#timer').classList.toggle('low',G.left<=5);if(G.mode==='blitz')$('#qn').textContent=Math.max(0,G.left).toFixed(0)+' วิ';}
+function status(){$('#qn').textContent=G.mode==='blitz'?Math.max(0,G.left).toFixed(0)+' วิ':`${G.idx}/${MODES[G.mode].n}`;$('#sc').textContent=G.score;$('#st').textContent=G.streak;}
+const TAGS={emoji:'อีโมจิปริศนา',clue:'คำใบ้ 3 ขั้น',char:'ตัวละครนี้มาจากเรื่องไหน',quote:'ประโยคเด็ดนี้มาจากเรื่องไหน'};
+function render(){const q=G.q,a=q.a,P=$('#qpanel');let h=`<span class="tag">${TAGS[q.type]}</span>`;
+ if(q.type==='emoji')h+=`<div class="lines"></div><div class="emo">${esc(a.e)}</div><div class="ask">อีโมจิชุดนี้คืออนิเมะเรื่องอะไร?</div>`;
+ else if(q.type==='char')h+=`<div class="lines"></div><div class="big">${esc(q.item.t)}<span class="rom">${esc(q.item.r)}</span></div><div class="ask">ตัวละครนี้มาจากอนิเมะเรื่องไหน?</div>`;
+ else if(q.type==='quote')h+=`<div class="bubble">“${esc(q.item.t)}”<span class="rom">${esc(q.item.r)}</span></div><div class="ask">ประโยคนี้มาจากอนิเมะเรื่องไหน?</div>`;
+ else{const n=G.mode==='master'?Math.min(3,q.stage+1):Math.min(3,1+q.hints);h+=`<ol class="clues">${a.c.slice(0,n).map((c,i)=>`<li data-n="${i+1}">${esc(c)}</li>`).join('')}</ol>`;if(G.mode==='master'&&q.stage>=3)h+=`<div class="emo">${esc(a.e)}</div>`;h+=`<div class="ask">${G.mode==='master'?'พิมพ์ชื่ออนิเมะเรื่องนี้':'อนิเมะเรื่องไหนเอ่ย?'}</div>`;}
+ if(q.type!=='clue'&&q.hints>0)h+=`<ol class="clues"><li data-n="ใบ้">${esc(a.c[2])}</li></ol>`;
+ P.innerHTML=h;
+ const hb=$('#hintBtn');if(G.mode==='master'){hb.textContent=q.stage<3?'เปิดคำใบ้ถัดไป':'คำใบ้หมดแล้ว';hb.disabled=q.stage>=3||G.locked;}else if(G.mode==='blitz'){hb.hidden=true;}else{hb.hidden=false;const max=q.type==='clue'?2:1;hb.textContent=q.hints<max?'ขอคำใบ้ (−50)':'คำใบ้หมดแล้ว';hb.disabled=q.hints>=max||G.locked;}
+ if(G.mode!=='master'){$('#opts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${o.i}"><span class="k">${i+1}</span><b>${esc(o.th)}</b><small>${esc(o.en)}</small></button>`).join('');for(const b of $$('.opt'))b.onclick=()=>answer(A[+b.dataset.i]);}}
+$('#hintBtn').onclick=()=>{if(!G||G.locked)return;const q=G.q;if(G.mode==='master'){if(q.stage<3){q.stage++;render();}}else{q.hints++;render();}};
+function answer(o){if(G.locked)return;G.locked=true;clearInterval(G.qt);const q=G.q,ok=o===q.a;let gain=0;
+ if(G.mode==='classic'){if(ok)gain=Math.max(20,100+Math.round(G.left*5)-q.hints*50);}else if(G.mode==='blitz'){if(ok)gain=100*(1+Math.floor(G.streak/3));else G.left=Math.max(0,G.left-5);}
+ if(ok){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);G.score+=gain;sfx.ok();boom();}else{G.streak=0;sfx.bad();}
+ G.log.push({a:q.a,ok,gain,type:q.type});
+ for(const b of $$('.opt')){const i=+b.dataset.i;if(i===q.a.i)b.classList.add('ok');else if(o&&i===o.i)b.classList.add('bad');else b.classList.add('dim');}
+ status();$('#hintBtn').disabled=true;
+ if(G.mode==='blitz'){setTimeout(()=>{if(G&&G.mode==='blitz'&&G.left>0)next();},ok?450:900);return;}
+ feedback(ok,gain,o===null?'หมดเวลา!':null);}
+function feedback(ok,gain,why){const a=G.q.a,F=$('#fb');const last=G.mode==='master'?G.idx>=MODES.master.n:G.idx>=MODES[G.mode].n;
+ F.innerHTML=`<div class="verdict ${ok?'ok':'bad'}">${ok?'ถูกต้อง! +'+gain:(why||'ผิด!')}</div><p><b>${esc(a.th)}</b> (${esc(a.en)}) ฉายครั้งแรกปี ${a.y} สตูดิโอ ${esc(a.st)}</p><p style="color:var(--muted)">${esc(a.c[2])}</p><div class="row"><span style="color:var(--muted);font-size:14px">กด Enter เพื่อไปต่อ</span><button class="btn" id="nextBtn" type="button">${last?'ดูผลคะแนน':'ข้อต่อไป'}</button></div>`;
+ F.hidden=false;$('#nextBtn').onclick=next;try{$('#nextBtn').focus({preventScroll:true});}catch(e){}F.scrollIntoView({block:'nearest',behavior:'smooth'});}
+$('#typed').addEventListener('submit',e=>{e.preventDefault();if(!G||G.locked)return;const v=$('#ans').value.trim();if(!v)return;const q=G.q;
+ if(matches(v,q.a)){const gain=[400,300,200,100][q.stage];G.score+=gain;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);G.locked=true;G.log.push({a:q.a,ok:true,gain,type:'clue'});sfx.ok();boom();status();render();feedback(true,gain);}
+ else{sfx.bad();q.tries++;const box=$('#ans');box.value='';box.placeholder=`"${v}" ยังไม่ใช่ ลองอีกครั้ง`;if(q.stage<3){q.stage++;render();}else if(q.tries>=5){giveUp();}}});
+$('#skip').onclick=()=>{if(G&&!G.locked)giveUp();};
+function giveUp(){G.locked=true;G.streak=0;G.log.push({a:G.q.a,ok:false,gain:0,type:'clue'});status();render();feedback(false,0,'เฉลย');}
+$('#quitBtn').onclick=()=>{clearInterval(timer);if(G)clearInterval(G.qt);G=null;home();};
+function finish(){clearInterval(timer);clearInterval(G.qt);if(G.done)return;G.done=true;sfx.end();const key=G.mode+'-'+era,nb=G.score>(best[key]||0);if(nb){best[key]=G.score;try{localStorage.setItem('anime-quiz-best',JSON.stringify(best));}catch(e){}}
+ const n=G.log.length,c=G.log.filter(l=>l.ok).length,pct=n?c/n:0;
+ $('#endMode').textContent=MODES[G.mode].name;$('#endScore').textContent=G.score;$('#endRank').textContent=pct>=.9?'ตำนานโอตาคุ ระดับโฮคาเงะ':pct>=.7?'โอตาคุระดับคาเงะ':pct>=.5?'แฟนพันธุ์แท้ระดับจูนิน':pct>=.3?'นักดูสายชิล ระดับเกะนิน':'ผู้ชมหน้าใหม่ ไปดูเพิ่มอีกนิด';
+ $('#endInfo').textContent=`ถูก ${c} จาก ${n} ข้อ · ตอบถูกติดกันสูงสุด ${G.bestStreak} ข้อ${nb&&G.score>0?' · สถิติใหม่ของยุคนี้!':''}`;
+ $('#review').innerHTML=G.log.map(l=>`<li><i class="${l.ok?'y':'n'}">${l.ok?'✓':'✗'}</i><span><b>${esc(l.a.th)}</b> <small>${esc(l.a.en)} · ${l.a.y}</small></span><small>${l.ok?'+'+l.gain:'0'}</small></li>`).join('');
+ $('#play').hidden=true;$('#end').hidden=false;scrollTo({top:0});}
+$('#again').onclick=()=>start(mode);$('#home2').onclick=home;
+function home(){$('#play').hidden=true;$('#end').hidden=true;$('#home').hidden=false;showBest();}
+function boom(){const b=$('#burst');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');}
+addEventListener('keydown',e=>{if(!G||$('#play').hidden)return;if(e.target&&e.target.id==='ans'&&e.key!=='Enter')return;
+ if(!G.locked&&G.mode!=='master'&&/^[1-4]$/.test(e.key)){const b=$$('.opt')[+e.key-1];if(b)b.click();}
+ else if(G.locked&&e.key==='Enter'&&!$('#fb').hidden){e.preventDefault();next();}});
+const samp=pick(A.filter(a=>a.q.length));$('#sampleEmo').textContent=samp.e;$('#sampleQ').textContent='“'+split(pick(samp.q)).t+'”';$('#sampleA').textContent='ทั้งสองช่องคือเรื่องเดียวกัน แตะที่ช่องคำพูดเพื่อเฉลย';
+$('#sampleA').onclick=$('#sampleQ').onclick=()=>{$('#sampleA').textContent=`เฉลย: ${samp.th} (${samp.en}) ปี ${samp.y}`;};
+showBest();window.ANIME={A,matches,norm};
+}
+</script>
+</body>
+</html>
