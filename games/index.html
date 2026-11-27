@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>ลานเกมมันส์</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +38,20 @@ header p{margin:6px 0 0;color:var(--muted);max-width:52ch}
 footer{margin-top:34px;color:var(--muted);font-size:14px}
 @media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(n){--r:0deg}.st:nth-child(odd){--r:-.8deg}.st:nth-child(even){--r:.8deg}}
 @media (max-width:600px){header{grid-template-columns:1fr}.grid{grid-template-columns:1fr;gap:18px}.st{grid-template-rows:none;grid-template-columns:42% 1fr}.pic{aspect-ratio:auto;border-radius:10px 0 0 10px;min-height:150px}.pic svg{height:100%}.txt{padding:10px 12px 12px}.txt h2{font-size:20px}.txt p{font-size:14px}.meta .go{margin-left:0}}
-@media (prefers-reduced-motion:reduce){.st{transition:none}}
+.quiz{margin-top:44px}
+.qhead{display:grid;gap:4px;margin-bottom:16px}
+.qhead h2{margin:0;font-weight:900;font-style:italic;font-size:clamp(30px,5vw,44px);line-height:1.05}
+.qhead p{margin:0;color:var(--muted);max-width:62ch}
+.cards6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mini{display:grid;gap:4px;align-content:start;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:12px;padding:14px 16px 14px 16px;border-left:10px solid var(--c);box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .15s}
+.mini:hover,.mini:focus-visible{transform:translateY(-3px)}
+.mini:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.mini b{font-size:20px;font-weight:900;font-style:italic;line-height:1.15}
+.mini span{color:var(--sub);font-size:14.5px;line-height:1.4}
+.mini small{font-size:13px;font-weight:600;color:#7a4b00;margin-top:2px}
+@media (max-width:960px){.cards6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards6{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.st,.mini{transition:none}}
 </style>
 
 <div class="band">
@@ -46,7 +60,7 @@ footer{margin-top:34px;color:var(--muted);font-size:14px}
       <h1>ลานเกมมันส์</h1>
       <p>เกมฟุตบอลห้าแบบไม่ซ้ำกัน กับควิซทายอนิเมะระดับตำนานอีกหนึ่ง เล่นได้ทันทีทั้งคอมและมือถือ</p>
     </div>
-    <div class="tally"><span><b>5</b>เกมฟุตบอล</span><span><b>60</b>อนิเมะในควิซ</span></div>
+    <div class="tally"><span><b>5</b>เกมฟุตบอล</span><span><b>6</b>เกมทายนักบอล</span><span><b>60</b>อนิเมะในควิซ</span></div>
   </header>
 
   <main class="grid">
@@ -140,6 +154,18 @@ footer{margin-top:34px;color:var(--muted);font-size:14px}
       <span class="txt"><h2>ทายอนิเมะระดับตำนาน</h2><p>60 เรื่อง ตั้งแต่ดราก้อนบอล เซนต์เซย่า กินทามะ โจโจ้ นารูโตะ ถึงยุคใหม่ ทายจากอีโมจิ คำใบ้ ตัวละคร และประโยคเด็ด</p><span class="meta"><span>3 โหมด</span><span>พิมพ์ตอบได้</span><span class="go">เล่นเลย</span></span></span>
     </a>
   </main>
+
+  <section class="quiz" id="baller">
+    <div class="qhead"><h2>ทายนักบอล</h2><p>หกเกมทายชื่อนักฟุตบอล 84 คน ตั้งแต่เปเล่ถึงยามาล รวมดาวเตะไทย ใส่ชื่อเพื่อนในวงแล้วแข่งกันได้ทั้งผลัดกันตอบ แย่งกดบัซเซอร์บนจอเดียว หรือคนละเครื่องผ่านห้องออนไลน์</p></div>
+    <div class="cards6">
+      <a class="mini" href="footballer.html#whoami" style="--c:#ff4b3e"><b>ใครเอ่ย 5 คำใบ้</b><span>คำใบ้เปิดทีละข้อจากยากไปง่าย ตอบเร็วได้ 5 แต้ม</span><small>1–6 คน ผลัดกันตอบ</small></a>
+      <a class="mini" href="footballer.html#career" style="--c:#2f86e0"><b>เส้นทางค้าแข้ง</b><span>ดูสโมสรที่เคยเล่นเรียงตามปี เปิดทีละทีมจนกว่าจะรู้</span><small>1–6 คน ผลัดกันตอบ</small></a>
+      <a class="mini" href="footballer.html#nick" style="--c:#ffd23f"><b>ฉายาสายฟ้าแลบ</b><span>ทายจากฉายาและอีโมจิให้ได้มากที่สุดในเวลาจำกัด</span><small>1–6 คน คนละรอบ</small></a>
+      <a class="mini" href="footballer.html#puzzle" style="--c:#3ddc84"><b>ปริศนานักเตะ</b><span>เดาชื่อแล้วดูว่าชาติ ตำแหน่ง ปีเกิด ลีก สโมสร ใกล้แค่ไหน</span><small>เดี่ยว หรือดวลผลัดกันเดา</small></a>
+      <a class="mini" href="footballer.html#buzzer" style="--c:#b06bff"><b>ศึกบัซเซอร์จอเดียว</b><span>คำใบ้ไหลมาเรื่อยๆ ใครรู้ก่อนกดปุ่มสีตัวเองแย่งตอบ</span><small>2–4 คน จอเดียว</small></a>
+      <a class="mini" href="footballer.html#online" style="--c:#ff8a3d"><b>ห้องแข่งออนไลน์</b><span>สร้างห้อง ส่งรหัสให้เพื่อน ตอบจากมือถือของแต่ละคน</span><small>2 คนขึ้นไป คนละเครื่อง</small></a>
+    </div>
+  </section>
 
   <footer>สถิติและดาวที่สะสมจะเก็บไว้ในเบราว์เซอร์เครื่องนี้ เกมที่มีโหมด 2 คนใช้คีย์บอร์ดเครื่องเดียว หรือปุ่มบนจอเมื่อเล่นบนมือถือ</footer>
 </div>
