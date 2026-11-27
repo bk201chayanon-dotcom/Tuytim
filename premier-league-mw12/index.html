@@ -1,0 +1,434 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>พรีเมียร์ลีก นัดที่ 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: a fan's matchday analysis sheet, read on a phone before kick-off
+   IDEA a pools coupon printed on mown grass: every fixture one row, the call and the odds on it
+   PICTURE the coupon itself, 10 rows with home/draw/away bars, hanging Thai kick-off times
+   COLOUR white ground, grass green leads (home), vermilion for away, chalk grey for draw
+   TYPE Chakra Petch (scoreboard) + IBM Plex Sans Thai
+   LAYOUT grass band with title and pick tally, then the full coupon; phone: rows stack time / teams / bar */
+:root{--bg:#ffffff;--surface:#f3f6f4;--ink:#0f1a13;--muted:#56635b;--line:#dce3de;--grass:#1d7a3f;--grass2:#1a6f39;--home:#1d7a3f;--draw:#b3bbb5;--away:#d6452a;--on-home:#ffffff;--on-draw:#0f1a13;--on-away:#ffffff;--hit:#1d7a3f;--miss:#d6452a;--f-d:"Chakra Petch","IBM Plex Sans Thai",system-ui,sans-serif;--f-b:"IBM Plex Sans Thai",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b110d;--surface:#121b15;--ink:#ecf2ee;--muted:#9aa79f;--line:#26332b;--grass:#11502a;--grass2:#0f4725;--home:#45c97c;--draw:#56625b;--away:#ff7a5e;--on-home:#06120a;--on-draw:#ecf2ee;--on-away:#1c0803;--hit:#45c97c;--miss:#ff7a5e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b110d;--surface:#121b15;--ink:#ecf2ee;--muted:#9aa79f;--line:#26332b;--grass:#11502a;--grass2:#0f4725;--home:#45c97c;--draw:#56625b;--away:#ff7a5e;--on-home:#06120a;--on-draw:#ecf2ee;--on-away:#1c0803;--hit:#45c97c;--miss:#ff7a5e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)}
+.nw{white-space:nowrap}
+
+/* Grass band */
+.hero{background:repeating-linear-gradient(90deg,var(--grass) 0 72px,var(--grass2) 72px 144px);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);border-bottom:3px solid rgba(255,255,255,.85)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.3rem);font-weight:700;letter-spacing:-.01em}
+.hero .sub{margin-top:10px;font-size:1.02rem;max-width:46ch;opacity:.92}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tally div{border-top:2px solid rgba(255,255,255,.7);padding-top:8px}
+.tally b{display:block;font:700 clamp(2rem,5vw,2.8rem)/1 var(--f-d)}
+.tally span{font-size:.9rem;opacity:.92}
+.hero-note{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.95rem}
+.hero-note strong{font-family:var(--f-d);font-weight:600}
+@media (max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+/* Coupon */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:18px}
+.head h2{font-size:clamp(1.5rem,3vw,2rem)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.night{font:600 1rem var(--f-d);color:var(--muted);padding:18px 0 8px;border-bottom:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:8.6rem minmax(0,1.2fr) minmax(0,1fr) 4.8rem;gap:8px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row:hover .tm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.when b{display:block;font:700 1.45rem/1 var(--f-d)}
+.when small{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.tm{font:600 1.08rem/1.25 var(--f-d)}
+.tm small{display:block;font:400 .82rem var(--f-b);color:var(--muted)}
+.match .tm:first-child{text-align:right}
+.plate{font:700 1.3rem/1 var(--f-d);padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;text-align:center;white-space:nowrap;background:var(--bg)}
+.plate small{display:block;font:500 .72rem var(--f-b);color:var(--muted);margin-top:4px}
+.actual{font-size:.8rem;font-weight:600;margin-top:4px;text-align:center;white-space:nowrap}
+.hit{color:var(--hit)} .miss{color:var(--miss)}
+.conf{font:600 .85rem var(--f-d);text-align:center;padding:4px 6px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.conf.c3{background:var(--home);color:var(--on-home);border-color:transparent}
+.conf.c2{border-color:var(--home);color:var(--home)}
+.bar{display:flex;height:28px;border-radius:3px;overflow:hidden;font:600 .82rem var(--f-d)}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.bh{background:var(--home);color:var(--on-home)} .bd{background:var(--draw);color:var(--on-draw)} .ba{background:var(--away);color:var(--on-away)}
+@media (max-width:760px){
+  .row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"when . conf" "match match match" "bar bar bar";gap:10px}
+  .when{grid-area:when;display:flex;align-items:baseline;gap:8px}.when small{margin:0}
+  .conf{grid-area:conf}.match{grid-area:match}.row>.bar{grid-area:bar}
+}
+
+/* Match cards */
+.cards{display:grid;gap:28px}
+.card{border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;scroll-margin-top:16px}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.pill{font:600 .85rem var(--f-d);color:var(--ink)}
+.pill.live{color:var(--away)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;padding:22px 20px 18px}
+.score .tm{font-size:clamp(1.25rem,3vw,1.75rem);font-weight:700}
+.score .tm small{font-size:.88rem;margin-top:4px}
+.score .side:first-child{text-align:right}
+.score .side:first-child .forms{justify-content:flex-end}
+.score .plate{font-size:clamp(1.6rem,4vw,2.2rem);padding:10px 14px}
+.forms{display:flex;gap:4px;margin-top:8px}
+.f{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:3px;font:600 .8rem var(--f-b);color:#fff}
+.f-W{background:var(--home);color:var(--on-home)} .f-D{background:var(--draw);color:var(--on-draw)} .f-L{background:var(--away);color:var(--on-away)}
+.body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.body>div{padding:20px;display:grid;gap:20px;align-content:start}
+.body>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.body{grid-template-columns:minmax(0,1fr)}.body>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:520px){.score{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;padding:18px 16px}.body>div{padding:18px 16px}.card-top{padding:10px 16px}}
+.lab{font:600 .95rem var(--f-d);margin-bottom:8px}
+.why{font-size:1.02rem;max-width:62ch}
+.probs{display:grid;gap:12px}
+.pr .src{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;margin-bottom:4px}
+.pr .src span:last-child{color:var(--muted);text-align:right}
+.pr.ours .src span:first-child{font-weight:600}
+.pr.ours .bar{height:34px;font-size:.9rem}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.keys li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.keys .tag{font:600 .75rem var(--f-d);padding:2px 8px;border-radius:3px;white-space:nowrap;align-self:start;margin-top:2px}
+.tag.h{background:var(--home);color:var(--on-home)} .tag.a{background:var(--away);color:var(--on-away)} .tag.n{background:var(--draw);color:var(--on-draw)}
+.keys b{font-weight:600}
+.keys p{grid-column:2;color:var(--muted);font-size:.94rem}
+@media (max-width:520px){.keys li{grid-template-columns:minmax(0,1fr)}.keys .tag{justify-self:start}.keys p{grid-column:1}}
+.short{display:none}
+@media (max-width:520px){.score .full{display:none}.score .short{display:inline}}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:520px){.news{grid-template-columns:minmax(0,1fr)}}
+.news h4{margin:0 0 6px;font:600 .92rem var(--f-d)}
+.news ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.news li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.st{font-size:.75rem;font-weight:600;padding:1px 6px;border-radius:3px;border:1px solid var(--line);white-space:nowrap;align-self:start;margin-top:2px}
+.st.out{border-color:var(--away);color:var(--away)} .st.ok{border-color:var(--home);color:var(--home)}
+.news small{display:block;color:var(--muted);font-size:.82rem}
+.media{display:flex;flex-wrap:wrap;gap:6px}
+.media span{font-size:.86rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.media b{font-family:var(--f-d);margin-left:4px}
+.cons{font-size:.86rem;color:var(--muted);margin-top:6px}
+.fact{font-size:.94rem;padding:10px 12px;background:var(--surface);border-radius:4px}
+.res{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:.92rem}
+.res input{width:3.4rem;font:600 16px var(--f-d);padding:8px;text-align:center;border:1px solid var(--muted);border-radius:4px;background:var(--bg);color:var(--ink)}
+.res button{font:500 .88rem var(--f-b);padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer}
+.res button:hover{border-color:var(--muted)}
+.res output{font-weight:600}
+.srcs{font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+/* Table */
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media (max-width:860px){.tables{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font:600 .82rem var(--f-d);color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.p{font:700 1rem var(--f-d)}
+tr.zone-top td:first-child{box-shadow:inset 3px 0 var(--home)}
+tr.zone-bot td:first-child{box-shadow:inset 3px 0 var(--away)}
+td .forms{margin:0}
+.fx{white-space:nowrap;color:var(--muted);font-size:.88rem}
+@media (max-width:600px){table{font-size:13px}th,td{padding:7px 4px}}
+
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+@media (max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes p,.notes li{font-size:.95rem;color:var(--muted)}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.notes h3{font-size:1.1rem;margin-bottom:8px}
+footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="hero band">
+  <div class="in">
+    <div>
+      <h1>พรีเมียร์ลีก นัดที่ 12 วิเคราะห์ครบทั้ง 10 คู่</h1>
+      <p class="sub">27–29 พฤศจิกายน 2569 · เวลาประเทศไทย · ราคาต่อรอง ข่าวทีม และผลทายจากสื่อ รวบรวมเมื่อ 27 พ.ย.</p>
+    </div>
+    <div class="tally" id="tally"></div>
+    <div class="hero-note" id="hero-note"></div>
+  </div>
+</header>
+
+<main>
+  <section class="band" aria-labelledby="h-coupon">
+    <div class="in">
+      <div class="head">
+        <h2 id="h-coupon">โปรแกรมและคำทายของเรา</h2>
+        <div class="legend"><span><i style="background:var(--home)"></i>เจ้าบ้านชนะ</span><span><i style="background:var(--draw)"></i>เสมอ</span><span><i style="background:var(--away)"></i>ทีมเยือนชนะ</span><span>แตะแต่ละคู่เพื่อดูบทวิเคราะห์</span></div>
+      </div>
+      <div id="coupon"></div>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--surface)" aria-labelledby="h-cards">
+    <div class="in">
+      <div class="head">
+        <h2 id="h-cards">วิเคราะห์รายคู่</h2>
+        <p class="muted" style="max-width:60ch">แต่ละคู่เทียบความน่าจะเป็นจากราคาตลาด แบบจำลองสถิติ และตัวเลขของเรา พร้อมข่าวทีมและผลทายจากสื่อ หลังจบเกมกรอกผลจริงได้เพื่อดูว่าทายถูกกี่คู่</p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-table">
+    <div class="in">
+      <div class="head">
+        <h2 id="h-table">ตารางคะแนนก่อนนัดที่ 12</h2>
+        <p class="muted">หลังจบนัดที่ 11 (23 พ.ย.) · ทุกทีมลงเล่น 11 นัด</p>
+      </div>
+      <div class="tables" id="table"></div>
+      <p class="muted" style="font-size:.86rem;margin-top:12px">ตารางนี้เรียบเรียงจาก Sky Sports, Goal, Squawka และพรีวิวรายคู่ แต้มตรงกันทุกแหล่ง แต่อันดับของทีมที่แต้มเท่ากันอิงตามที่พรีวิวระบุ ควรเทียบกับตารางทางการอีกครั้ง ช่อง “2 นัดหลัง” คือผลนัดที่ 10 และ 11</p>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--surface)" aria-labelledby="h-notes">
+    <div class="in notes">
+      <div>
+        <h3 id="h-notes">วิธีคิดตัวเลข</h3>
+        <ul>
+          <li><b>ราคาตลาด</b> แปลงราคาทศนิยม (1X2) เป็นความน่าจะเป็น แล้วหารด้วยผลรวมเพื่อตัดค่าน้ำออก ให้รวมเป็น 100%</li>
+          <li><b>แบบจำลอง</b> ใส่เฉพาะคู่ที่มีตัวเลขเผยแพร่ เช่น Opta supercomputer, Statz, Squawka, Dimers</li>
+          <li><b>ของเรา</b> เริ่มจากราคาตลาด แล้วปรับไม่เกินราว 5 จุดตามข่าวทีม ฟอร์ม 2 นัดล่าสุด และแบบจำลองที่มี ยกเว้นพาเลซ–ฮัลล์ที่เราเพิ่มโอกาสเสมอมากกว่านั้น เพราะทั้งสองทีมขาดกองหน้าตัวหลัก</li>
+          <li><b>ความมั่นใจ</b> สูงเมื่อผลที่เราเลือกมีโอกาส 55% ขึ้นไป กลาง 45–54% ต่ำกว่านั้นคือต่ำ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>แหล่งข้อมูลหลัก</h3>
+        <div class="srcs" id="gsrc"></div>
+        <p style="margin-top:12px">ราคาต่อรองเป็นราคา ณ เวลาที่บทความเผยแพร่และเปลี่ยนได้ตลอด ข่าวบาดเจ็บบางรายการแต่ละแหล่งไม่ตรงกัน ซึ่งเราระบุไว้ในแต่ละคู่ ควรเช็กรายชื่อตัวจริงราว 1 ชั่วโมงก่อนเตะ</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="in">หน้านี้ทำขึ้นเพื่อความบันเทิงและการติดตามฟุตบอลเท่านั้น ไม่ใช่คำแนะนำในการเดิมพัน</div>
+</footer>
+
+<script>
+{
+const T={ars:['อาร์เซนอล','อาร์เซนอล'],bha:['ไบรท์ตัน','ไบรท์ตัน'],mci:['แมนเชสเตอร์ ซิตี้','แมนซิตี้'],liv:['ลิเวอร์พูล','ลิเวอร์พูล'],bou:['บอร์นมัธ','บอร์นมัธ'],bre:['เบรนท์ฟอร์ด','เบรนท์ฟอร์ด'],lee:['ลีดส์ ยูไนเต็ด','ลีดส์'],che:['เชลซี','เชลซี'],eve:['เอฟเวอร์ตัน','เอฟเวอร์ตัน'],tot:['ท็อตแนม ฮอตสเปอร์','สเปอร์ส'],hul:['ฮัลล์ ซิตี้','ฮัลล์'],avl:['แอสตัน วิลล่า','วิลล่า'],new:['นิวคาสเซิล','นิวคาสเซิล'],cov:['โคเวนทรี ซิตี้','โคเวนทรี'],ful:['ฟูแล่ม','ฟูแล่ม'],ips:['อิปสวิช ทาวน์','อิปสวิช'],nfo:['น็อตติงแฮม ฟอเรสต์','ฟอเรสต์'],sun:['ซันเดอร์แลนด์','ซันเดอร์แลนด์'],mun:['แมนเชสเตอร์ ยูไนเต็ด','แมนยู'],cry:['คริสตัล พาเลซ','พาเลซ']};
+const ORDER=['ars','bha','mci','liv','bou','bre','lee','che','eve','tot','hul','avl','new','cov','ful','ips','nfo','sun','mun','cry'];
+const PTS={ars:28,bha:22,mci:22,liv:21,bou:18,bre:17,lee:17,che:16,eve:16,tot:15,hul:14,avl:14,new:13,cov:12,ful:11,ips:11,nfo:9,sun:9,mun:8,cry:7};
+// Matchweeks 10 and 11: home, away, home goals, away goals
+const RES=[['eve','cov',3,1],['lee','tot',1,0],['ars','hul',1,0],['ful','new',1,1],['nfo','mci',3,1],['bha','bre',2,0],['cry','liv',1,3],['ips','bou',1,2],['sun','che',1,0],['mun','avl',4,4],
+['mci','ful',1,1],['avl','sun',0,0],['bou','nfo',2,0],['che','lee',1,4],['cov','cry',3,2],['tot','ips',2,0],['new','ars',2,2],['hul','bha',2,0],['liv','mun',4,0],['bre','eve',4,0]];
+const NIGHTS=[['fri','คืนวันศุกร์ 27 พ.ย.'],['sat','คืนวันเสาร์ 28 พ.ย.'],['sun','คืนวันอาทิตย์ 29 พ.ย.']];
+
+const M=[
+{id:'nfo-che',h:'nfo',a:'che',ko:'2026-11-27T20:00:00Z',night:'fri',t:'03:00',tn:'เช้ามืดวันเสาร์',day:'เสาร์ 28 พ.ย. 03:00 น.',venue:'ซิตี้ กราวด์',
+ odds:[2.60,3.68,2.92],oddsSrc:'Oddspedia ราคาดีสุด',models:[['Opta supercomputer',[39.9,26.6,33.5]],['Polymarket',[37,28,35]]],
+ ours:[39,27,34],pick:[2,1],
+ why:'ตลาดและ Opta ให้ฟอเรสต์เหนือกว่าเล็กน้อย ทั้งที่เชลซีอยู่สูงกว่า 9 อันดับ เชลซีแพ้มา 2 นัดติดและอาจไม่มีไกเซโด ส่วนฟอเรสต์เพิ่งเปิดบ้านชนะแมนซิตี้ 3–1',
+ keys:[['h','เกมเหย้าที่ซิตี้ กราวด์','ฟอเรสต์ชนะแมนซิตี้ 3–1 ในบ้านเมื่อสองนัดก่อน ระบบ 3-4-2-1 มีดีแลปเป็นหน้าเป้า กิบส์-ไวท์กับเอ็นโดเยคอยรับบอลระหว่างแนว'],
+       ['h','แดนกลางเชลซีอาจขาดไกเซโด','ไกเซโดออกจากสนามนาทีที่ 22 ตอนแพ้ลีดส์ 1–4 ด้วยอาการที่หลังส่วนล่าง ถ้าลงไม่ได้ เชลซีจะขาดคนตัดเกมคนสำคัญ'],
+       ['a','สถิติพบกันเอียงไปทางเชลซี','11 นัดหลังสุดเชลซีชนะ 6 ฟอเรสต์ชนะ 2 และฟอเรสต์เพิ่งแพ้บอร์นมัธ 0–2 นอกบ้าน']],
+ news:{h:[['out','นิโคลัส โดมิงเกซ'],['out','นิโคโล ซาโวนา'],['out','คัลลัม ฮัดสัน-โอดอย']],a:[['doubt','มอยเซส ไกเซโด','หลังส่วนล่าง รอผลตรวจ']]},
+ media:[['Rotowire','2–1','H'],['LiveScore','2–0','H'],['Yahoo Sports','1–1','D'],['The Hard Tackle','เชลซีชนะ','A']],
+ fact:'11 นัดหลังสุด: เชลซีชนะ 6 · ฟอเรสต์ชนะ 2 · เสมอ 3',
+ src:[['Opta Analyst','https://theanalyst.com/articles/nottingham-forest-vs-chelsea-prediction-premier-league-11-2026'],['Rotowire','https://www.rotowire.com/soccer/article/nottingham-forest-vs-chelsea-prediction-predicted-lineups-team-news-148031'],['Yahoo Sports','https://sports.yahoo.com/soccer/articles/nottingham-forest-vs-chelsea-score-110100594.html'],['Oddspedia','https://oddspedia.com/football/chelsea-nottingham-forest-50618']]},
+
+{id:'lee-cov',h:'lee',a:'cov',ko:'2026-11-28T15:00:00Z',night:'sat',t:'22:00',day:'เสาร์ 28 พ.ย. 22:00 น.',venue:'เอลแลนด์ โร้ด',
+ odds:[1.53,4.00,5.25],oddsSrc:'Bet365 ผ่าน Wincomparator',models:[['Statz',[61,22,17]]],
+ ours:[61,22,17],pick:[2,0],
+ why:'ลีดส์ชนะ 2 นัดติดรวมถึงบุกถล่มเชลซี 4–1 และไม่แพ้ในบ้านมาราว 9–10 นัด ขณะที่โคเวนทรีเก็บได้แค่ 3 แต้มจาก 5 นัดเยือน ทุกแหล่งที่เราอ่านทายลีดส์ชนะ',
+ keys:[['h','ฟอร์มในบ้านของลีดส์','เอลแลนด์ โร้ดยังไม่มีทีมไหนมาชนะได้ราว 9 เดือน (แต่ละแหล่งนับ 9–10 นัด) และโอคาฟอร์กับชตัคหายเจ็บกลับมาแล้ว'],
+       ['h','โคเวนทรีอาจไม่มีอโวนิยี','กองหน้าตัวเป้าเจ็บข้อเท้าตอนชนะพาเลซ แหล่งหนึ่งว่าพักถึงปลายธันวาคม อีกแหล่งว่าแค่ลุ้น'],
+       ['a','โคเวนทรีเพิ่งชนะมา','ชนะพาเลซ 3–2 นัดล่าสุด แต่เกมเยือนยังเป็นจุดอ่อน ชนะ 1 แพ้ 4']],
+ news:{h:[['out','มาเตโอ โจเซฟ'],['back','โนอาห์ โอคาฟอร์, อันโทน ชตัค','หายเจ็บ']],a:[['out','ไทโว อโวนิยี','ข้อเท้า · บางแหล่งว่าแค่ลุ้น'],['out','ออเรล อาเมนดา'],['doubt','จอช เอ็กเคิลส์, ลุค วูล์ฟเฟนเดน','ใกล้หายเจ็บ']]},
+ media:[['Statz','2–0','H'],['Yahoo Sports','2–0','H'],['LiveScore','3–1','H'],['Football Whispers','3–1','H'],['BJ Sports','2–1','H']],
+ fact:'โคเวนทรีในเกมเยือนฤดูกาลนี้: ชนะ 1 แพ้ 4 เก็บ 3 แต้ม',
+ src:[['Statz','https://statz.ai/news/19722087-leeds-vs-coventry-predictions-betting-tips'],['Yahoo Sports','https://sports.yahoo.com/soccer/articles/leeds-vs-coventry-score-prediction-080212979.html'],['NeverManageAlone','https://www.nevermanagealone.com/premier-league/16915/leeds-vs-coventry-score-prediction-injury-news-head-to-head-record'],['Wincomparator','https://www.wincomparator.com/predictions/leeds-coventry-city-8558929/']]},
+
+{id:'mun-bre',h:'mun',a:'bre',ko:'2026-11-28T15:00:00Z',night:'sat',t:'22:00',day:'เสาร์ 28 พ.ย. 22:00 น.',venue:'โอลด์ แทรฟฟอร์ด',
+ odds:[2.10,3.70,3.20],oddsSrc:'Ladbrokes',models:[['Opta supercomputer',[44.1,26.8,29.1]]],
+ ours:[42,27,31],pick:[2,1],
+ why:'เกมเหย้านัดแรกของโปเช็ตติโน่ Opta และตลาดยังให้แมนยูเป็นต่อเล็กน้อย แต่แนวรับที่เสีย 34 ประตูใน 16 นัดทุกรายการทำให้ยากจะเก็บคลีนชีต สื่อ 3 จาก 5 แห่งทายเสมอ 2–2',
+ keys:[['h','ตัวหลักกลับมา','คุนญาพ้นโทษแบน ส่วนใบแดงของโยโรที่แอนฟิลด์ถูกยกเลิกหลังอุทธรณ์ จึงลงได้ทั้งคู่'],
+       ['a','แนวรับแมนยูรั่ว','เสีย 34 ประตูใน 16 นัดทุกรายการ เพิ่งเสมอวิลล่า 4–4 และแพ้ลิเวอร์พูล 0–4'],
+       ['h','เบรนท์ฟอร์ดขาดหน้าเป้า','อิกอร์ ติอาโกไม่อยู่ แม้ทีมเพิ่งถล่มเอฟเวอร์ตัน 4–0 และขึ้นมาอันดับ 6']],
+ news:{h:[['back','มาเธอุส คุนญา','พ้นโทษแบน'],['back','เลนี โยโร','ใบแดงถูกยกเลิก']],a:[['out','อิกอร์ ติอาโก']]},
+ media:[['Sports Mole','2–2','D'],['NeverManageAlone','2–2','D'],['LiveScore','2–2','D'],['Football Whispers','2–1','H'],['Football Faithful','เสมอหรือเบรนท์ฟอร์ด','A']],
+ fact:'โปเช็ตติโน่ 2 นัดแรก: แพ้ลิเวอร์พูล 0–4 · เสมอสปอร์ติ้ง 2–2 ในแชมเปียนส์ลีก',
+ src:[['Opta Analyst','https://theanalyst.com/articles/man-utd-vs-brentford-prediction-premier-league-preview-11-2026'],['Sports Mole','https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-brentford-prediction-team-news-lineups_609874.html'],['Ladbrokes','https://www.ladbrokes.com/en/news/manchester-united-brentford-premier-league-predictions-tips-2026-11-28/'],['Khelnow','https://khelnow.com/football/manchester-united-vs-brentford-preview-premier-league-202611']]},
+
+{id:'ips-avl',h:'ips',a:'avl',ko:'2026-11-28T17:30:00Z',night:'sat',t:'00:30',tn:'เช้ามืดวันอาทิตย์',day:'อาทิตย์ 29 พ.ย. 00:30 น.',venue:'พอร์ตแมน โร้ด',
+ odds:[3.40,3.75,1.95],oddsSrc:'Yahoo Sports',models:[],
+ ours:[29,27,44],pick:[1,2],
+ why:'วิลล่าเป็นต่อในราคา แต่ไม่ชนะมา 6 นัดทุกรายการและขาดตัวหลักสามคน อิปสวิชแพ้ 2 นัดติดและอาจไม่มีลีฟ เดวิส สื่อส่วนใหญ่ทายวิลล่าชนะ 2–1',
+ keys:[['a','นิโคลัส แจ็คสัน','ยิงไปแล้ว 6 ประตูจาก xG 3.70 จบสกอร์ได้เกินคาดต่อเนื่อง'],
+       ['h','วิลล่าไม่ชนะ 6 นัด','ล่าสุดเสมอแมนยู 4–4 และเสมอซันเดอร์แลนด์ 0–0 และขาดแคช โอนาน่า รุจเจรี'],
+       ['a','อิปสวิชเสียแบ็กซ้ายตัวหลัก','ลีฟ เดวิสบาดเจ็บ แหล่งข่าวระบุต่างกันว่าน่องหรือช่องท้อง เกมรุกริมเส้นซ้ายจะหายไป']],
+ news:{h:[['out','ลีฟ เดวิส','น่องหรือช่องท้อง · แหล่งข่าวไม่ตรงกัน']],a:[['out','แมตตี้ แคช'],['out','อมาดู โอนาน่า'],['out','มัตเตโอ รุจเจรี']]},
+ media:[['Yahoo Sports','1–2','A'],['Dave Sport','1–2','A'],['LiveScore','0–2','A'],['Football Whispers','1–1','D'],['Statz','1–1','D']],
+ fact:'วิลล่าไม่ชนะ 6 นัดติดทุกรายการ · อิปสวิชอันดับ 16 มี 11 แต้ม',
+ src:[['Yahoo Sports','https://sports.yahoo.com/soccer/articles/ipswich-vs-aston-villa-score-080842469.html'],['LiveScore','https://www.livescore.com/en/news/football/premier-league/predictions/ipswich-vs-aston-villa-predictions-villans-can-strike-late-at-portman-road/'],['Khelnow','https://khelnow.com/football/ipswich-town-vs-aston-villa-preview-premier-league-202611']]},
+
+{id:'eve-liv',h:'eve',a:'liv',ko:'2026-11-29T12:00:00Z',night:'sun',t:'19:00',day:'อาทิตย์ 29 พ.ย. 19:00 น.',venue:'ฮิลล์ ดิกคินสัน สเตเดียม',
+ odds:[4.05,3.65,1.80],oddsSrc:'NeverManageAlone',models:[],
+ ours:[23,26,51],pick:[1,2],
+ why:'ลิเวอร์พูลชนะ 2 นัดติดรวมถึงถล่มแมนยู 4–0 ส่วนเอฟเวอร์ตันเพิ่งแพ้เบรนท์ฟอร์ด 0–4 และไม่มีทาร์คอฟสกี้ ตลาดให้ลิเวอร์พูลราวครึ่งหนึ่ง',
+ keys:[['a','เอฟเวอร์ตันไม่มีกัปตัน','ทาร์คอฟสกี้โดนแบนจากใบแดงใบแรกใน 351 นัดลีกสูงสุด แนวรับขาดหัวใจในเกมที่ต้องรับมืออิซัค'],
+       ['h','ลิเวอร์พูลขาดตัวรุก','กักโปเจ็บกล้ามเนื้อน่อง เอกิติเก้หมดฤดูกาล และกราเวนแบร์คยังต้องลุ้น'],
+       ['a','สถิติดาร์บี้','เมษายนที่สนามนี้ ฟาน ไดจ์คโขกชัยช่วงทดเจ็บ 2–1 และฟาน ไดจ์คกลับมาเป็นกัปตันนัดนี้']],
+ news:{h:[['ban','เจมส์ ทาร์คอฟสกี้','ใบแดง']],a:[['out','โคดี้ กักโป','กล้ามเนื้อน่อง'],['out','อูโก้ เอกิติเก้','หมดฤดูกาล'],['doubt','ไรอัน กราเวนแบร์ค'],['out','คอเนอร์ แบรดลีย์, จิโอวานนี่ เลโอนี่','ยังไม่พร้อม'],['back','เฟอร์จิล ฟาน ไดจ์ค']]},
+ media:[['Rotowire','1–2','A'],['NeverManageAlone','1–2','A'],['Read Everton','1–2','A'],['LiveScore','0–2','A'],['SI','1–1','D']],
+ fact:'35 นัดที่พรีวิวอ้างถึง: ลิเวอร์พูลชนะ 18 · เอฟเวอร์ตันชนะ 3 · เสมอ 14',
+ src:[['Rotowire','https://www.rotowire.com/soccer/article/everton-vs-liverpool-prediction-predicted-lineups-team-news-148343'],['Sports Mole','https://www.sportsmole.co.uk/football/liverpool/merseyside-derby/preview/everton-vs-liverpool-prediction-team-news-lineups_595862.html'],['NeverManageAlone','https://www.nevermanagealone.com/premier-league/16924/everton-vs-liverpool-score-prediction-injury-news-head-to-head-record']]},
+
+{id:'bha-new',h:'bha',a:'new',ko:'2026-11-29T14:05:00Z',night:'sun',t:'21:05',day:'อาทิตย์ 29 พ.ย. 21:05 น.',venue:'อเม็กซ์ สเตเดียม',
+ odds:[1.55,4.50,4.95],oddsSrc:'Yahoo Sports',models:[],
+ ours:[58,23,19],pick:[2,1],
+ why:'ไบรท์ตันอันดับ 2 เป็นต่อชัด แม้เพิ่งแพ้ฮัลล์ 0–2 และมีตัวรุกเจ็บหลายคน นิวคาสเซิลไม่เคยชนะที่ไบรท์ตันในพรีเมียร์ลีกเลย',
+ keys:[['h','สถิติสนาม','นิวคาสเซิลมาเยือนไบรท์ตันในพรีเมียร์ลีก 9 ครั้ง เสมอ 5 แพ้ 4'],
+       ['a','ตัวรุกไบรท์ตันหาย','เฟอร์กูสัน มินเตห์ มิโตมะ ไม่อยู่ทั้งหมด ตัวเลือกริมเส้นเหลือน้อย'],
+       ['h','นิวคาสเซิลชนะยาก','เสมอ 2 นัดติด (ฟูแล่ม 1–1, อาร์เซนอล 2–2) อยู่อันดับ 13 ตามไบรท์ตัน 9 แต้ม']],
+ news:{h:[['out','เอวาน เฟอร์กูสัน'],['out','ยันกุบา มินเตห์'],['out','คาโอรุ มิโตมะ'],['out','แม็ตส์ วีฟเฟอร์'],['out','มาลิค ยัลคูเย, ซาด็อก โยฮันนา']],a:[['out','โจลินตัน'],['out','อีเวน ฌาอูเอน']]},
+ media:[['Yahoo Sports','2–1','H'],['Statz','2–1','H'],['LiveScore','2–0','H'],['Squawka','2–0','H'],['Read Newcastle','1–1','D']],
+ fact:'นิวคาสเซิลที่ไบรท์ตันในพรีเมียร์ลีก: เสมอ 5 · แพ้ 4 · ไม่เคยชนะ',
+ src:[['Yahoo Sports','https://sports.yahoo.com/soccer/articles/brighton-vs-newcastle-score-prediction-082337200.html'],['Squawka','https://www.squawka.com/us/news/premier-league/match-preview-brighton-vs-newcastle-29-11-26-premier-league/'],['Statz','https://statz.ai/news/19722092-brighton-vs-newcastle-predictions-betting-tips']]},
+
+{id:'cry-hul',h:'cry',a:'hul',ko:'2026-11-29T14:05:00Z',night:'sun',t:'21:05',day:'อาทิตย์ 29 พ.ย. 21:05 น.',venue:'เซลเฮิร์สต์ พาร์ค',
+ odds:[1.80,3.80,3.95],oddsSrc:'Yahoo Sports',models:[['Squawka',[28,27,45]]],
+ ours:[34,35,31],pick:[1,1],
+ why:'ตลาดให้พาเลซเป็นต่อ แต่แบบจำลองของ Squawka กลับเชียร์ฮัลล์ พาเลซแพ้ 5 นัดติดและขาดทั้งมาเตต้าและปิโน่ ฮัลล์เองก็ไม่มีครูกส์ เราจึงคาดเกมประตูน้อยและเสมอ',
+ keys:[['a','พาเลซไร้กองหน้า','มาเตต้าและปิโน่ติดโทษแบนทั้งคู่ ซาร์ยังเจ็บ ทีมบ๊วยที่แพ้ 5 นัดติดต้องหาประตูจากที่อื่น'],
+       ['h','เกมเหย้าแรกของโธมัส แฟรงค์','รับงาน 16 พ.ย. แพ้นัดแรกที่โคเวนทรี 2–3 แต่ทีมยังยิงได้ 2 ประตู'],
+       ['n','ฮัลล์เหลือแม็คเบอร์นี่คนเดียว','ครูกส์ติดแบน แม้ทีมเพิ่งชนะไบรท์ตัน 2–0 และหยุดสถิติไม่ชนะ 8 นัดได้']],
+ news:{h:[['ban','ฌอง-ฟิลิปป์ มาเตต้า'],['ban','เยเรมี ปิโน่'],['out','ชาดี ริอาด'],['doubt','อิสมาอิลา ซาร์, ทาเคฮิโระ โทมิยาสุ','ใกล้หายเจ็บ']],a:[['ban','แมตต์ ครูกส์'],['out','โมฮาเหม็ด เบลลูมี'],['out','เอลิโอต มาตาโซ']]},
+ media:[['Yahoo Sports','1–1','D'],['Statz','1–1','D'],['SI','0–0','D'],['Squawka','ฮัลล์ชนะ','A'],['BetMGM','ฮัลล์ไม่แพ้','A']],
+ fact:'พาเลซแพ้ 5 นัดลีกติดต่อกัน · ฮัลล์อันดับ 11 มี 14 แต้ม',
+ src:[['Yahoo Sports','https://sports.yahoo.com/soccer/articles/crystal-palace-vs-hull-score-082631387.html'],['Squawka','https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-hull-city-29-11-26-premier-league/'],['NeverManageAlone','https://www.nevermanagealone.com/premier-league/16928/crystal-palace-vs-hull-score-prediction-injury-news-head-to-head-record'],['OG','https://og.com/learn/crystal-palace-hull-city-11-26-prediction']]},
+
+{id:'ful-bou',h:'ful',a:'bou',ko:'2026-11-29T14:05:00Z',night:'sun',t:'21:05',day:'อาทิตย์ 29 พ.ย. 21:05 น.',venue:'คราเวน คอทเทจ',
+ odds:[2.68,3.74,2.72],oddsSrc:'Oddspedia ราคาดีสุด',models:[],
+ ours:[33,28,39],pick:[1,2],
+ why:'ราคาแทบเท่ากัน บอร์นมัธชนะ 2 นัดติดและมีสถิติพบกันเหนือกว่า ฟูแล่มไม่แพ้ 5 นัดแต่เสมอบ่อยและไม่มีผู้รักษาประตูเลอกงต์',
+ keys:[['a','สถิติพบกัน','15 นัดหลังสุด บอร์นมัธชนะ 8 ฟูแล่มชนะ 2 เสมอ 5'],
+       ['h','ฟูแล่มแพ้ยาก','ไม่แพ้ 5 นัดลีกติด ล่าสุดไปเสมอแมนซิตี้ 1–1 ถึงถิ่น'],
+       ['a','บอร์นมัธฟอร์มดี','ชนะอิปสวิช 2–1 และฟอเรสต์ 2–0 ขึ้นมาอันดับ 5']],
+ news:{h:[['out','เบนจามิน เลอกงต์','ผู้รักษาประตู'],['doubt','เอมิล สมิธ โรว์','แหล่งข่าวไม่ตรงกัน']],a:[['out','อเล็กซ์ โตธ','ถึง ก.พ.'],['doubt','ฆวนลู ซานเชซ, ฆูเลียน อาราอูโฮ','ใกล้หายเจ็บ']]},
+ media:[['Squawka','0–1','A'],['SI','0–1','A'],['BJ Sports','1–2','A'],['Statz','1–1','D'],['Dimers','บอร์นมัธ 39%','A']],
+ fact:'15 นัดหลังสุด: บอร์นมัธชนะ 8 · ฟูแล่มชนะ 2 · เสมอ 5',
+ src:[['Squawka','https://www.squawka.com/us/news/premier-league/match-preview-fulham-vs-bournemouth-29-11-26-premier-league/'],['Dimers','https://www.dimers.com/epl/news/fulham-vs-bournemouth-prediction-11-29-2026-ac'],['NeverManageAlone','https://www.nevermanagealone.com/premier-league/16931/fulham-vs-bournemouth-score-prediction-injury-news-head-to-head-record'],['Oddspedia','https://oddspedia.com/football/bournemouth-fulham-49873']]},
+
+{id:'sun-tot',h:'sun',a:'tot',ko:'2026-11-29T14:05:00Z',night:'sun',t:'21:05',day:'อาทิตย์ 29 พ.ย. 21:05 น.',venue:'สเตเดียม ออฟ ไลท์',
+ odds:[3.66,3.68,2.13],oddsSrc:'NeverManageAlone',models:[['Opta supercomputer',[34.8,25.9,39.3]],['Dimers',[28.6,25.1,46.3]]],
+ ours:[29,28,43],pick:[0,1],
+ why:'สเปอร์สเป็นต่อทั้งในราคาและแบบจำลองส่วนใหญ่ ซันเดอร์แลนด์ขาดทั้งชาก้าและบร็อบบีย์ และผลต่างประตู −9 บอกว่าทีมยิงยาก',
+ keys:[['a','ซันเดอร์แลนด์ขาดตัวหลัก','กัปตันชาก้า (น่อง) และบร็อบบีย์ดาวซัลโวร่วมของทีม (ต้นขา) น่าจะไม่ได้ลง'],
+       ['h','ซันเดอร์แลนด์เพิ่งเก็บแต้ม','ชนะเชลซี 1–0 และเสมอวิลล่า 0–0 แนวรับเหนียวขึ้น Squawka จึงเชียร์เจ้าบ้าน'],
+       ['h','Opta ไม่ได้ให้ห่าง','Opta ให้สเปอร์ส 39% ต่อซันเดอร์แลนด์ 35% ใกล้กันกว่าราคาตลาดมาก']],
+ news:{h:[['out','กรานิต ชาก้า','น่อง'],['out','ไบรอัน บร็อบบีย์','ต้นขา · บางแหล่งว่าใกล้หาย'],['out','ฮาบิบ ดิอาร์รา'],['ban','เควิน ดันโซ','ยืมตัวจากสเปอร์ส ลงเจอต้นสังกัดไม่ได้']],a:[['out','ชาบี ซิมอนส์'],['out','วิลสัน โอโดแบร์'],['doubt','มาธีส เทล','ใกล้หายเจ็บ']]},
+ media:[['Squawka','1–0','H'],['Football Whispers','1–0','H'],['Statz','1–1','D'],['TTLB','1–2','A'],['Spurs Web','0–2','A']],
+ fact:'ซันเดอร์แลนด์ฤดูกาลนี้: ชนะ 2 เสมอ 3 แพ้ 6 · ผลต่างประตู −9',
+ src:[['Squawka','https://www.squawka.com/us/news/premier-league/match-preview-sunderland-vs-tottenham-29-11-26-premier-league/'],['Football365','https://www.football365.com/match-preview/sunderland-tottenham'],['Dimers','https://www.dimers.com/epl/news/sunderland-vs-tottenham-prediction-11-29-2026-ac'],['SoccerNews','https://www.soccernews.com/premier-league-predictions-pochettino-backed-to-get-first-win-on-old-trafford-bow/408957/']]},
+
+{id:'ars-mci',h:'ars',a:'mci',ko:'2026-11-29T16:30:00Z',night:'sun',t:'23:30',day:'อาทิตย์ 29 พ.ย. 23:30 น.',venue:'เอมิเรตส์ สเตเดียม',
+ odds:[1.95,3.75,3.55],oddsSrc:'NeverManageAlone',models:[],
+ ours:[46,27,27],pick:[2,1],
+ why:'จ่าฝูงนำแมนซิตี้ 6 แต้ม แต่ไม่มีซาก้าและซูบิเมนดี และรายายังไม่แน่ ซิตี้ไม่ชนะ 2 นัดหลัง สื่อส่วนใหญ่ทายอาร์เซนอลชนะ 2–1',
+ keys:[['a','อาร์เซนอลขาดตัวสำคัญ','ซาก้าพักถึงปลายธันวาคม ซูบิเมนดีพักถึงต้นธันวาคม รายาเจ็บไหล่ อาจต้องใช้เคปา'],
+       ['h','ซิตี้ฟอร์มสะดุด','แพ้ฟอเรสต์ 1–3 และเสมอฟูแล่ม 1–1 ส่วนอาร์เซนอลแพ้แค่นัดเดียวทั้งฤดูกาล และซาลิบากลับมาฟิต'],
+       ['a','ฮาลันด์กับโดกูในจังหวะสวนกลับ','Rotowire มองว่าความเร็วในจังหวะเปลี่ยนเกมคือทางที่ซิตี้จะเก็บแต้มจากเอมิเรตส์']],
+ news:{h:[['out','บูกาโย ซาก้า','กล้ามเนื้อ · ถึงปลาย ธ.ค.'],['out','มาร์ติน ซูบิเมนดี','แฮมสตริง · ถึงต้น ธ.ค.'],['doubt','ดาบิด รายา','ไหล่'],['back','วิลเลียม ซาลิบา','หายเจ็บหลัง']],a:[['out','อองตวน เซเมนโย','แหล่งหนึ่งว่าเป็นคนเดียวที่เจ็บ']]},
+ media:[['Rotowire','1–1','D'],['Yahoo Sports','1–1','D'],['Squawka','1–0','H'],['NeverManageAlone','2–1','H'],['LiveScore','2–1','H'],['Provenquality','2–1','H'],['ArsenalStation','3–1','H']],
+ fact:'45 นัดที่พบกัน: แมนซิตี้ชนะ 23 · อาร์เซนอลชนะ 12 · เสมอ 10',
+ src:[['Rotowire','https://www.rotowire.com/soccer/article/arsenal-vs-manchester-city-prediction-predicted-lineups-team-news-148253'],['Squawka','https://www.squawka.com/us/news/premier-league/match-preview-arsenal-vs-manchester-city-29-11-26-premier-league/'],['NeverManageAlone','https://www.nevermanagealone.com/premier-league/16935/arsenal-vs-manchester-city-score-prediction-injury-news-head-to-head-record']]}
+];
+
+const GSRC=[['Premier League · โปรแกรม 2026/27','https://www.premierleague.com/en/news/4675097'],['Sky Sports · ตารางคะแนน','https://www.skysports.com/football/news/13565655/live-premier-league-table-2026-27-season-standings'],['Goal · ตารางคะแนน','https://www.goal.com/en/competition/premier-league/table/2kwbbcootiqqgmrzs6o5inle5'],['LiveScore · ทายผลครบ 10 คู่','https://www.livescore.com/en/news/football/premier-league/predictions/premier-league-predictions-all-10-premier-league-gameweek-12-predictions/'],['SI · ทายผลนัดที่ 12','https://www.si.com/soccer/premier-league-predictions-everton-liverpool-arsenal-man-city-gameweek-12-2026-27'],['ผลนัดที่ 10','https://sport.news.am/eng/news/170138/premier-league-matchday-10-results-and-standings.html'],['ผลนัดที่ 11','https://sport.news.am/eng/news/170448/premier-league-matchday-11-results-and-standings.html']];
+
+const KEY='pl2627-mw12-results';
+let RS={};
+try{RS=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){RS={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(RS))}catch(e){}};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pos=c=>ORDER.indexOf(c)+1;
+const sign=(x,y)=>x>y?'H':x<y?'A':'D';
+const devig=o=>{const p=o.map(x=>1/x),s=p.reduce((a,b)=>a+b,0);return p.map(x=>x/s*100)};
+const LETTER={W:'ช',D:'ส',L:'พ'},WORD={W:'ชนะ',D:'เสมอ',L:'แพ้'};
+function form(c){return RES.filter(r=>r[0]===c||r[1]===c).map(r=>{const home=r[0]===c,gf=home?r[2]:r[3],ga=home?r[3]:r[2];return {r:gf>ga?'W':gf<ga?'L':'D',s:gf+'–'+ga,opp:T[home?r[1]:r[0]][1],home}})}
+const chips=c=>'<span class="forms">'+form(c).map(f=>{const tip=`${WORD[f.r]} ${f.s} พบ${f.opp} (${f.home?'เหย้า':'เยือน'})`;return `<span class="f f-${f.r}" title="${esc(tip)}" aria-label="${esc(tip)}">${LETTER[f.r]}</span>`}).join('')+'</span>';
+function bar(p){const r=p.map(Math.round);return `<div class="bar" role="img" aria-label="เจ้าบ้าน ${r[0]}% เสมอ ${r[1]}% ทีมเยือน ${r[2]}%">`+['bh','bd','ba'].map((k,i)=>`<div class="${k}" style="width:${p[i]}%">${p[i]>=13?r[i]+'%':''}</div>`).join('')+'</div>'}
+function conf(m){const x=Math.max(...m.ours);return x>=55?['c3','มั่นใจสูง']:x>=45?['c2','กลาง']:['c1','ต่ำ']}
+function status(m){const d=Date.parse(m.ko)-Date.now();if(d>0){const mi=Math.floor(d/60000),dd=Math.floor(mi/1440),h=Math.floor(mi%1440/60),mm=mi%60;return ['pre',dd?`อีก ${dd} วัน ${h} ชม.`:h?`อีก ${h} ชม. ${mm} นาที`:`อีก ${mm} นาที`]}return d>-115*60000?['live','กำลังแข่ง']:['ft','จบเกมแล้ว']}
+function verdict(m){const r=RS[m.id];if(!r||r[0]===''||r[1]===''||r[0]==null||r[1]==null)return null;const a=+r[0],b=+r[1];const ok=sign(a,b)===sign(m.pick[0],m.pick[1]),exact=a===m.pick[0]&&b===m.pick[1];return {a,b,ok,exact}}
+const vText=v=>v?`<span class="${v.ok?'hit':'miss'}">ผลจริง ${v.a}–${v.b} · ${v.exact?'สกอร์ตรง':v.ok?'ทายผลถูก':'ทายผิด'}</span>`:'';
+
+function renderHero(){
+  const n={H:0,D:0,A:0};M.forEach(m=>n[sign(m.pick[0],m.pick[1])]++);
+  const done=M.map(verdict).filter(Boolean),ok=done.filter(v=>v.ok).length,ex=done.filter(v=>v.exact).length;
+  document.getElementById('tally').innerHTML=[[n.H,'ทายเจ้าบ้านชนะ'],[n.D,'ทายเสมอ'],[n.A,'ทายทีมเยือนชนะ']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const best=M.slice().sort((a,b)=>Math.max(...b.ours)-Math.max(...a.ours))[0],bi=best.ours.indexOf(Math.max(...best.ours));
+  const bw=bi===0?T[best.h][1]+'ชนะ'+T[best.a][1]:bi===2?T[best.a][1]+'ชนะ'+T[best.h][1]:'เสมอ';
+  document.getElementById('hero-note').innerHTML=`<span>มั่นใจที่สุด <strong>${esc(bw)} ${Math.round(best.ours[bi])}%</strong></span><span>บิ๊กแมตช์ <strong>อาร์เซนอล–แมนซิตี้</strong> อา. 23:30 น.</span><span>${done.length?`ทายผลถูก <strong>${ok} จาก ${done.length}</strong> คู่ · สกอร์ตรง <strong>${ex}</strong>`:'ยังไม่มีผลจริง กรอกได้ในแต่ละคู่หลังจบเกม'}</span>`;
+}
+
+function renderCoupon(){
+  document.getElementById('coupon').innerHTML=NIGHTS.map(([k,label])=>{
+    const rows=M.filter(m=>m.night===k).map(m=>{const c=conf(m),s=status(m),v=verdict(m);
+      return `<a class="row" href="#${m.id}"><div class="when"><b>${m.t}</b><small>${m.tn?m.tn+' · ':''}<span data-st="${m.id}">${s[1]}</span></small></div>`+
+      `<div class="match"><div class="tm">${esc(T[m.h][1])}<small>อันดับ ${pos(m.h)}</small></div><div><div class="plate">${m.pick[0]}–${m.pick[1]}</div>${v?`<div class="actual ${v.ok?'hit':'miss'}">จริง ${v.a}–${v.b}</div>`:''}</div><div class="tm">${esc(T[m.a][1])}<small>อันดับ ${pos(m.a)}</small></div></div>`+
+      bar(m.ours)+`<div class="conf ${c[0]}">${c[1]}</div></a>`}).join('');
+    return `<h3 class="night">${label}</h3>${rows}`}).join('');
+}
+
+const ST={out:['เจ็บ','out'],ban:['แบน','out'],doubt:['ลุ้น',''],back:['พร้อม','ok']};
+function card(m){
+  const mk=devig(m.odds),c=conf(m),s=status(m),v=verdict(m),r=RS[m.id]||['',''];
+  const cnt={H:0,D:0,A:0};m.media.forEach(x=>cnt[x[2]]++);
+  const probs=[[ 'ราคาตลาด (ตัดค่าน้ำ)',m.odds.map(o=>o.toFixed(2)).join(' · ')+' · '+m.oddsSrc,mk]].concat(m.models.map(x=>[x[0],'แบบจำลอง',x[1]]));
+  const side=(code)=>`<div class="side"><div class="tm"><span class="full">${esc(T[code][0])}</span><span class="short">${esc(T[code][1])}</span><small><span class="nw">อันดับ ${pos(code)}</span> · <span class="nw">${PTS[code]} แต้ม</span></small></div>${chips(code)}</div>`;
+  const news=k=>`<ul>${m.news[k].map(n=>`<li><span class="st ${ST[n[0]][1]}">${ST[n[0]][0]}</span><span>${esc(n[1])}${n[2]?`<small>${esc(n[2])}</small>`:''}</span></li>`).join('')}</ul>`;
+  const lean={h:T[m.h][1],a:T[m.a][1],n:'ไม่ชัด'};
+  return `<article class="card" id="${m.id}">
+  <div class="card-top"><span>${m.day} · ${esc(m.venue)}</span><span class="pill ${s[0]}" data-st="${m.id}">${s[1]}</span></div>
+  <div class="score">${side(m.h)}<div><div class="plate">${m.pick[0]}–${m.pick[1]}<small>ทายผล · ${c[1]}</small></div></div>${side(m.a)}</div>
+  <div class="body"><div>
+    <p class="why">${esc(m.why)}</p>
+    <div><div class="lab">ความน่าจะเป็น เจ้าบ้าน · เสมอ · ทีมเยือน</div><div class="probs">${probs.map(p=>`<div class="pr"><div class="src"><span>${esc(p[0])}</span><span>${esc(p[1])}</span></div>${bar(p[2])}</div>`).join('')}<div class="pr ours"><div class="src"><span>ของเรา</span><span>${m.ours.join(' · ')}</span></div>${bar(m.ours)}</div></div></div>
+    <div><div class="lab">จุดชี้ขาดเกม</div><ul class="keys">${m.keys.map(k=>`<li><span class="tag ${k[0]}">${k[0]==='n'?'ไม่เอียง':'เอียงทาง'+esc(lean[k[0]])}</span><b>${esc(k[1])}</b><p>${esc(k[2])}</p></li>`).join('')}</ul></div>
+  </div><div>
+    <div><div class="lab">ข่าวทีม</div><div class="news"><div><h4>${esc(T[m.h][1])}</h4>${news('h')}</div><div><h4>${esc(T[m.a][1])}</h4>${news('a')}</div></div></div>
+    <div><div class="lab">สื่อทายผล</div><div class="media">${m.media.map(x=>`<span>${esc(x[0])}<b>${esc(x[1])}</b></span>`).join('')}</div><p class="cons">${m.media.length} แหล่ง: เจ้าบ้านชนะ ${cnt.H} · เสมอ ${cnt.D} · ทีมเยือนชนะ ${cnt.A}</p></div>
+    <p class="fact">${esc(m.fact)}</p>
+    <div><div class="lab"><label for="${m.id}-h">ผลจริง</label></div><form class="res" data-id="${m.id}"><input id="${m.id}-h" type="number" inputmode="numeric" min="0" max="20" value="${esc(r[0]??'')}" aria-label="ประตู${esc(T[m.h][1])}"><span>–</span><input id="${m.id}-a" type="number" inputmode="numeric" min="0" max="20" value="${esc(r[1]??'')}" aria-label="ประตู${esc(T[m.a][1])}"><button type="button" data-clear="${m.id}">ล้าง</button><output data-v="${m.id}">${v?vText(v):'<span class="muted">กรอกหลังจบเกม</span>'}</output></form></div>
+    <div class="srcs">${m.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>
+  </div></div></article>`;
+}
+
+function renderTable(){
+  const nxt={};M.forEach(m=>{nxt[m.h]=T[m.a][1]+' (เหย้า)';nxt[m.a]=T[m.h][1]+' (เยือน)'});
+  const tb=list=>`<div class="scroll"><table><thead><tr><th class="n">#</th><th>ทีม</th><th class="n">แต้ม</th><th>2 นัดหลัง</th><th>นัดนี้</th></tr></thead><tbody>${list.map(c=>{const p=pos(c);return `<tr class="${p<=4?'zone-top':p>=18?'zone-bot':''}"><td class="n">${p}</td><td>${esc(T[c][0])}</td><td class="n p">${PTS[c]}</td><td>${chips(c)}</td><td class="fx">${esc(nxt[c])}</td></tr>`}).join('')}</tbody></table></div>`;
+  document.getElementById('table').innerHTML=tb(ORDER.slice(0,10))+tb(ORDER.slice(10));
+}
+
+function refreshResults(){renderHero();renderCoupon();M.forEach(m=>{const o=document.querySelector(`[data-v="${m.id}"]`),v=verdict(m);if(o)o.innerHTML=v?vText(v):'<span class="muted">กรอกหลังจบเกม</span>'})}
+
+renderHero();renderCoupon();
+document.getElementById('cards').innerHTML=M.map(card).join('');
+renderTable();
+document.getElementById('gsrc').innerHTML=GSRC.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('');
+
+const cards=document.getElementById('cards');
+cards.addEventListener('input',e=>{const f=e.target.closest('form.res');if(!f)return;const id=f.dataset.id;RS[id]=[document.getElementById(id+'-h').value,document.getElementById(id+'-a').value];if(RS[id][0]===''&&RS[id][1]==='')delete RS[id];save();refreshResults()});
+cards.addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const id=b.dataset.clear;document.getElementById(id+'-h').value='';document.getElementById(id+'-a').value='';delete RS[id];save();refreshResults()});
+cards.addEventListener('submit',e=>e.preventDefault());
+
+const tick=()=>M.forEach(m=>{const s=status(m);document.querySelectorAll(`[data-st="${m.id}"]`).forEach(el=>{el.textContent=s[1];if(el.classList.contains('pill'))el.className='pill '+s[0]})});
+const timer=setInterval(tick,30000);
+}
+</script>
