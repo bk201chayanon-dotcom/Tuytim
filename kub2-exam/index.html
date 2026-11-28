@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUB II Mock Exam</title>
+<meta name="description" content="ข้อสอบ MCQ 40 ข้อ Metabolic disturbance & RTA และ Approach to glomerular diseases พร้อมเฉลยภาษาไทยและวิเคราะห์จุดอ่อน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ec; --surface:#ffffff; --surface-2:#f0ece1; --line:#e2dccb; --line-strong:#cbc2ab;
+  --text:#1c2228; --muted:#5b646d; --faint:#89919a;
+  --accent:#1d5d8a; --accent-ink:#ffffff; --accent-soft:#e2edf5;
+  --pad-empty:#e9e3d1; --pad-done:#3a8c86; --pad-flag:#d0952a;
+  --ok:#2c7a4d; --ok-soft:#e2f1e7; --bad:#b63f2e; --bad-soft:#f8e3de; --warn:#a96d14; --warn-soft:#f9eed8;
+  --key-bg:#fff8dc; --key-line:#e8d488;
+  --shadow:0 1px 2px rgba(40,35,20,.05),0 6px 20px rgba(40,35,20,.06);
+  --serif:'Source Serif 4','Noto Serif Thai',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121519; --surface:#1a1f25; --surface-2:#21272e; --line:#2d353e; --line-strong:#3d4853;
+    --text:#e5e8eb; --muted:#a2abb4; --faint:#77818b;
+    --accent:#72b2e2; --accent-ink:#0c1822; --accent-soft:#1b2e3d;
+    --pad-empty:#2a3139; --pad-done:#4aa59e; --pad-flag:#e0a944;
+    --ok:#5cc08a; --ok-soft:#173025; --bad:#ee7d6b; --bad-soft:#3a1e1a; --warn:#e3aa4c; --warn-soft:#342916;
+    --key-bg:#2b2918; --key-line:#5a5227;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121519; --surface:#1a1f25; --surface-2:#21272e; --line:#2d353e; --line-strong:#3d4853;
+  --text:#e5e8eb; --muted:#a2abb4; --faint:#77818b;
+  --accent:#72b2e2; --accent-ink:#0c1822; --accent-soft:#1b2e3d;
+  --pad-empty:#2a3139; --pad-done:#4aa59e; --pad-flag:#e0a944;
+  --ok:#5cc08a; --ok-soft:#173025; --bad:#ee7d6b; --bad-soft:#3a1e1a; --warn:#e3aa4c; --warn-soft:#342916;
+  --key-bg:#2b2918; --key-line:#5a5227;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+.mono{font-family:var(--mono)}
+b,strong{font-weight:600}
+
+/* ── top bar ── */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(6px)){.top{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px)}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;background:none;border:0;padding:0}
+.brand b{font-weight:700}
+.strip{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface)}
+.strip i{display:block;width:6px;height:11px;border-radius:1.5px}
+.strip i:nth-child(1){background:#e6cc55}.strip i:nth-child(2){background:#b5c65a}.strip i:nth-child(3){background:#6caf78}.strip i:nth-child(4){background:#3a8c86}.strip i:nth-child(5){background:#2a5a7c}
+.top-mid{flex:1;min-width:0;font-size:.86rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px}
+.timer{display:flex;align-items:baseline;gap:6px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
+.timer .tl{font-size:.72rem;color:var(--muted)}
+.timer .tv{font-family:var(--mono);font-weight:600;font-size:1rem;letter-spacing:.02em}
+.timer.warn{border-color:var(--warn);background:var(--warn-soft)}.timer.warn .tv{color:var(--warn)}
+.timer.crit{border-color:var(--bad);background:var(--bad-soft);animation:pulse 1s ease-in-out infinite}.timer.crit .tv{color:var(--bad)}
+@keyframes pulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.timer.crit{animation:none}}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:1rem}
+.pstrip{display:flex;gap:2px;padding:0 16px;height:5px;margin-top:6px}
+.pstrip i{flex:1;border-radius:2px;background:var(--pad-empty)}
+.pstrip i.done{background:var(--pad-done)}.pstrip i.flag{background:var(--pad-flag)}
+.pstrip i.ok{background:var(--ok)}.pstrip i.bad{background:var(--bad)}
+.pstrip i.cur{box-shadow:0 0 0 1.5px var(--accent);background:var(--accent)}
+
+main{max-width:1140px;margin:0 auto;padding:20px 16px 96px}
+.view{display:none}.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:1.02rem;margin:0 0 12px;font-weight:600}
+.card h2 .n{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.muted{color:var(--muted)} .small{font-size:.85rem} .faint{color:var(--faint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-weight:500;line-height:1.3;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.big{padding:14px 22px;font-size:1.05rem;width:100%}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.on{background:var(--pad-flag);border-color:var(--pad-flag);color:#1d1404}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.l1{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--accent)}
+.chip.l2{border-color:color-mix(in srgb,var(--pad-done) 45%,var(--line));color:var(--pad-done)}
+.chip.flag{background:var(--warn-soft);border-color:var(--pad-flag);color:var(--warn)}
+
+/* ── start ── */
+.hero{padding:26px 4px 18px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted);margin:0 0 8px;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.75rem,4.6vw,2.7rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;max-width:620px}
+.facts div{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-family:var(--mono);font-size:1.45rem;line-height:1.1}
+.facts span{font-size:.8rem;color:var(--muted)}
+.start-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.choices{display:grid;gap:10px;margin-bottom:18px}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--surface)}
+.choice:hover{border-color:var(--line-strong)}
+.choice input{margin-top:5px;accent-color:var(--accent);flex:0 0 auto}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choice .ct{font-weight:600}
+.choice .cd{font-size:.86rem;color:var(--muted)}
+.choice .cm{margin-left:auto;font-family:var(--mono);font-size:.82rem;color:var(--muted);white-space:nowrap;padding-left:8px}
+.check{display:flex;gap:10px;align-items:center;margin:4px 0 18px;font-size:.92rem;cursor:pointer}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.hint{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+kbd{font-family:var(--mono);font-size:.78rem;padding:1px 6px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;background:var(--surface-2)}
+.resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-color:var(--pad-flag);background:var(--warn-soft)}
+.resume p{margin:0}
+.scope h3{font-size:.95rem;margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.scope h3:first-of-type{margin-top:0}
+.scope ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+.scope li{margin:2px 0}
+.scope .cnt{font-family:var(--mono);color:var(--text)}
+.note{font-size:.84rem;color:var(--muted);border-left:3px solid var(--line-strong);padding:6px 10px;margin:14px 0 0;background:var(--surface-2);border-radius:0 8px 8px 0}
+table.hist{width:100%;border-collapse:collapse;font-size:.86rem}
+table.hist th,table.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.hist th{color:var(--muted);font-weight:500}
+table.hist td.num{font-family:var(--mono)}
+
+/* ── exam ── */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"q side";gap:18px;align-items:start}
+.qcol{grid-area:q;min-width:0}
+.side{grid-area:side;position:sticky;top:78px}
+.navtoggle{display:none;width:100%;margin-bottom:12px;justify-content:space-between}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.qno{font-family:var(--mono);font-weight:600;font-size:.95rem;margin-right:4px}
+.stem{font-family:var(--serif);font-size:1.1rem;line-height:1.6;margin:0 0 12px}
+.labs{font-family:var(--mono);font-size:.88rem;line-height:1.7;background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 14px;overflow-x:auto}
+.ask{font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 6px}
+.opts{margin-top:8px}
+.opt-row{display:flex;gap:6px;align-items:stretch;margin-top:10px}
+.opt{flex:1;min-width:0;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .12s,background .12s}
+.opt:not(:disabled):hover{border-color:var(--line-strong);background:var(--surface-2)}
+.opt .L{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:.9rem}
+.opt .T{flex:1;padding-top:3px;line-height:1.5}
+.opt .tag{flex:0 0 auto;font-size:.72rem;padding:2px 8px;border-radius:999px;align-self:center;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.elim .T{text-decoration:line-through;opacity:.45}
+.opt.elim .L{opacity:.5}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.ok .tag{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.bad .tag{background:var(--bad);color:#fff}
+.elim-btn{flex:0 0 38px;border:1px dashed var(--line-strong);border-radius:12px;background:transparent;color:var(--faint);font-size:.85rem}
+.elim-btn:hover{color:var(--bad);border-color:var(--bad)}
+.elim-btn.on{color:var(--bad);border-style:solid;border-color:var(--bad)}
+.qbar{display:flex;gap:10px;margin-top:14px;align-items:center}
+.qbar .sp{flex:1}
+.side-inner{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.side-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.side-head b{font-family:var(--mono)}
+.ngroup{margin-top:12px}
+.nlabel{font-size:.78rem;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:6px}
+.ngrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pad{aspect-ratio:1/1.15;border-radius:6px;border:1px solid var(--line-strong);background:var(--pad-empty);font-family:var(--mono);font-size:.74rem;font-weight:500;padding:0;position:relative;color:var(--muted)}
+.pad.done{background:var(--pad-done);border-color:var(--pad-done);color:#fff}
+.pad.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.pad.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.pad.flag::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--pad-flag);border:1.5px solid var(--surface)}
+.pad.cur{outline:2px solid var(--accent);outline-offset:1.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.74rem;color:var(--muted);margin:14px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--line-strong)}
+
+/* ── explanation ── */
+.explain{margin-top:18px;border-top:1px dashed var(--line-strong);padding-top:16px}
+.ex-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.verdict{font-weight:700;font-size:.9rem;padding:3px 10px;border-radius:999px}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--bad-soft);color:var(--bad)}
+.verdict.skip{background:var(--surface-2);color:var(--muted)}
+.ans-chip{font-family:var(--mono);font-weight:600;font-size:.86rem;padding:3px 10px;border-radius:999px;background:var(--ok);color:#fff}
+.stars{font-size:.78rem;color:var(--pad-flag);letter-spacing:1px}
+.explain h4{font-size:.9rem;margin:14px 0 6px;color:var(--text)}
+.explain p{margin:0}
+.why{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.optnotes{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.optnotes li{display:flex;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.92rem}
+.optnotes li .L{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.78rem;font-weight:600;border:1px solid var(--line-strong);margin-top:1px}
+.optnotes li.ok{border-color:var(--ok);background:var(--ok-soft)}
+.optnotes li.ok .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.optnotes li.bad{border-color:var(--bad);background:var(--bad-soft)}
+.optnotes li.bad .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.optnotes .ot{font-family:var(--serif);font-size:.95rem}
+.optnotes .on{color:var(--muted);font-size:.88rem}
+.optnotes li.ok .on,.optnotes li.bad .on{color:var(--text)}
+.keybox{background:var(--key-bg);border:1px solid var(--key-line);border-radius:12px;padding:12px 14px;margin-top:14px}
+.keybox h4{margin:0 0 6px}
+.keybox ul{margin:0;padding-left:18px}
+.keybox li{margin:3px 0;font-size:.92rem}
+.ref{font-size:.8rem;color:var(--faint);margin-top:10px!important}
+
+/* ── results ── */
+.res-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.score{display:flex;gap:20px;align-items:center}
+.ring{flex:0 0 auto;position:relative;width:128px;height:128px}
+.ring svg{transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .rv b{font-family:var(--mono);font-size:1.7rem;display:block}
+.ring .rv span{font-size:.78rem;color:var(--muted)}
+.score h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 4px}
+.score p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
+.stats b{display:block;font-family:var(--mono);font-size:1.15rem}
+.stats span{font-size:.76rem;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow .bl{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;margin-bottom:4px}
+.barrow .bl .v{font-family:var(--mono);white-space:nowrap}
+.bar{height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.bar i.s-ok{background:var(--ok)}.bar i.s-warn{background:var(--pad-flag)}.bar i.s-bad{background:var(--bad)}
+.topics{display:grid;gap:10px}
+.trow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.trow.s-bad{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));background:color-mix(in srgb,var(--bad-soft) 55%,var(--surface))}
+.trow.s-warn{border-color:color-mix(in srgb,var(--pad-flag) 55%,var(--line))}
+.trow .th{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.trow .tn{font-weight:600;font-size:.94rem}
+.st{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.st.s-ok{background:var(--ok-soft);color:var(--ok)}.st.s-warn{background:var(--warn-soft);color:var(--warn)}.st.s-bad{background:var(--bad-soft);color:var(--bad)}
+.trow .tip{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.trow .tip b{color:var(--text)}
+.qlinks{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:4px}
+.qlink{font-family:var(--mono);font-size:.74rem;padding:0 7px;border-radius:6px;border:1px solid var(--bad);color:var(--bad);background:transparent}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2)}
+.dim .dl{font-size:.8rem;color:var(--muted)}
+.dim b{font-family:var(--mono);font-size:1.2rem}
+.slow{margin:8px 0 0;padding-left:18px;font-size:.88rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface)}
+.filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+details.rv{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.rv>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+details.rv>summary::-webkit-details-marker{display:none}
+details.rv[open]>summary{border-bottom:1px solid var(--line);background:var(--surface-2)}
+.rv-no{font-family:var(--mono);font-weight:600;min-width:2.2em}
+.rv-st{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:0 0 auto}
+.rv-st.ok{background:var(--ok);color:#fff}.rv-st.bad{background:var(--bad);color:#fff}.rv-st.skip{background:var(--surface-2);color:var(--muted);border:1px solid var(--line-strong)}
+.rv-t{flex:1;min-width:0;font-size:.88rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-a{font-family:var(--mono);font-size:.78rem;white-space:nowrap;color:var(--muted)}
+.rv-body{padding:16px}
+.rv-body .opt{cursor:default}
+.formula{width:100%;border-collapse:collapse;font-size:.88rem}
+.formula td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.formula td:first-child{color:var(--muted);width:34%}
+.formula td:last-child{font-family:var(--mono);font-size:.84rem}
+.tbl-wrap{overflow-x:auto}
+table.rta{border-collapse:collapse;font-size:.82rem;min-width:520px;width:100%}
+table.rta th,table.rta td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.rta th{background:var(--surface-2);font-weight:600}
+table.rta td:first-child,table.rta th:first-child{text-align:left}
+details.sheet>summary{cursor:pointer;font-weight:600}
+
+/* ── modal / toast ── */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,12,15,.5)}
+.dialog{width:min(440px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dialog h3{margin:0 0 8px;font-size:1.1rem}
+.dialog .db{color:var(--muted);font-size:.95rem}
+.dialog .da{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.92rem;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+
+@media (max-width:920px){
+  .exam{grid-template-columns:1fr;grid-template-areas:"side" "q"}
+  .side{position:static;display:none}
+  .side.open{display:block;margin-bottom:12px}
+  .navtoggle{display:flex}
+  .start-grid,.res-top{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  main{padding:14px 16px 90px}
+  .card,.qcard{padding:16px;border-radius:14px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top{padding:8px 12px;gap:8px}
+  .brand .bt{display:none}
+  .top-mid{font-size:.78rem}
+  .timer .tl{display:none}
+  .pstrip{padding:0 12px}
+  .stem,.ask{font-size:1.02rem}
+  .opt{padding:10px 11px;gap:10px}
+  .elim-btn{flex-basis:34px}
+  .score{flex-direction:column;align-items:flex-start}
+  .stats,.dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qbar .btn{padding:10px 12px}
+  .rv-t{display:none}
+  .ngrid{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media print{.top,.pstrip,.filters,.actions{display:none}details.rv{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="homeBtn" type="button" aria-label="หน้าแรก">
+    <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="bt">KUB II <b>Mock Exam</b></span>
+  </button>
+  <div class="top-mid" id="topMid"></div>
+  <div class="top-right">
+    <div class="timer hidden" id="timer" aria-live="off"><span class="tl" id="timerLabel">เหลือเวลา</span><span class="tv" id="timerVal">50:00</span></div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="สลับธีมสว่าง/มืด" title="สลับธีม"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="pstrip hidden" id="pstrip" aria-hidden="true"></div>
+
+<main>
+  <section class="view" id="vStart"></section>
+  <section class="view" id="vExam"></section>
+  <section class="view" id="vResult"></section>
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="dialog">
+    <h3 id="mTitle"></h3>
+    <div class="db" id="mBody"></div>
+    <div class="da"><button class="btn ghost" id="mCancel" type="button"></button><button class="btn primary" id="mOk" type="button"></button></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="questions.js"></script>
+<script>
+(function(){
+'use strict';
+const LETTERS = ['A','B','C','D','E'];
+const SEC_PER_Q = 75;                       // 40 ข้อ × 75 วินาที = 50 นาที
+const KEY = 'kub2-mock-exam-session-v1';
+const HKEY = 'kub2-mock-exam-history-v1';
+const TKEY = 'kub2-mock-exam-theme';
+const LECS = window.KUB_LECS, TOPICS = window.KUB_TOPICS, QUESTIONS = window.KUB_QUESTIONS;
+
+/* place the correct option at its assigned letter */
+const QMAP = {};
+QUESTIONS.forEach(q => {
+  const opts = q.no.map(o => ({ t:o.t, n:o.n, ok:false }));
+  const ai = LETTERS.indexOf(q.at);
+  opts.splice(ai, 0, { t:q.ok.t, n:q.ok.n, ok:true });
+  q.opts = opts; q.ans = ai; QMAP[q.id] = q;
+});
+
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+let S = null, qEnter = 0, tickId = null, lastSave = 0, navOpen = false, reviewFilter = 'wrong';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const mmss = sec => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec/60), s = sec % 60; return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); };
+const pct = (a,b) => b ? Math.round(a / b * 100) : 0;
+const status = p => p >= 80 ? 's-ok' : p >= 50 ? 's-warn' : 's-bad';
+const statusTH = { 's-ok':'แข็ง', 's-warn':'พอใช้', 's-bad':'จุดอ่อน' };
+const stars = y => '★'.repeat(y) + '☆'.repeat(3 - y);
+function save(){ if(S){ store.set(KEY, S); lastSave = Date.now(); } }
+function show(v){ ['vStart','vExam','vResult'].forEach(id => $(id).classList.toggle('active', id === v)); window.scrollTo(0,0); }
+
+/* ── theme ── */
+(function(){
+  const t = store.get(TKEY);
+  if(t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  $('themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next); store.set(TKEY, next);
+  });
+})();
+
+/* ── modal / toast ── */
+function modal({ title, body, ok, cancel, onOk }){
+  $('mTitle').textContent = title; $('mBody').innerHTML = body;
+  $('mOk').textContent = ok || 'ตกลง';
+  $('mCancel').textContent = cancel || 'ยกเลิก'; $('mCancel').classList.toggle('hidden', cancel === false);
+  $('modal').classList.remove('hidden'); $('mOk').focus();
+  const close = () => { $('modal').classList.add('hidden'); $('mOk').onclick = null; $('mCancel').onclick = null; };
+  $('mOk').onclick = () => { close(); onOk && onOk(); };
+  $('mCancel').onclick = close;
+}
+let toastT = 0;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 4200); }
+
+/* ── formula sheet (shared) ── */
+function sheetHTML(open){
+  const rows = [
+    ['Winter\'s formula','PCO₂ = 1.5 × HCO₃⁻ + 8 ± 2'],
+    ['Metabolic alkalosis','PCO₂ ↑ 0.6–0.7 ต่อ HCO₃⁻ ↑ 1'],
+    ['Respiratory acidosis','HCO₃⁻ ↑ 1 (acute) / 3.5–5 (chronic) ต่อ PCO₂ ↑ 10'],
+    ['Respiratory alkalosis','HCO₃⁻ ↓ 2 (acute) / 4–5 (chronic) ต่อ PCO₂ ↓ 10'],
+    ['Anion gap','Na⁺ − (Cl⁻ + HCO₃⁻) = 12 ± 2 ; + 2.5 × (4 − alb g/dL)'],
+    ['ΔAG / ΔHCO₃⁻','< 1 HAGMA+NAGMA · 1–2 HAGMA · > 2 HAGMA+met. alk'],
+    ['Urine anion gap','U-Na⁺ + U-K⁺ − U-Cl⁻ ; ลบ = GI , บวก = renal'],
+    ['Urine osmolal gap','measured − [2(Na⁺+K⁺) + BUN/2.8 + Glu/18] ; NH₄⁺ ≈ UOG/2'],
+    ['Plasma osmolal gap','measured − [2Na⁺ + Glu/18 + BUN/2.8] ; > 25 → toxic alcohol'],
+    ['FEHCO₃⁻','> 15% ระหว่าง HCO₃⁻ loading → proximal RTA'],
+    ['Net acid excretion','TA + NH₄⁺ − HCO₃⁻ ; filtered HCO₃⁻ ~4,300 mEq/d'],
+    ['Metabolic alkalosis','urine Cl⁻ < 20 = Cl-responsive ; > 20 → ดู BP / renin / aldo'],
+    ['Proteinuria','ปกติ < 150 mg/d ; nephrotic > 3.5 g/d ; dipstick 1+ 30 · 2+ 100 · 3+ 300 · 4+ 1,000 mg/dL'],
+    ['Nephrotic syndrome','edema + > 3.5 g/d + alb < 3 (2.5) + hyperchol + lipiduria'],
+    ['Glomerular hematuria','> 2 RBC/HPF ; acanthocyte ≥ 5% ; dysmorphic > 50% ; RBC cast'],
+    ['Time frame','acute nephritis ~2 wk · RPGN 2 wk–3 mo · chronic GN > 3 mo'],
+    ['AKI (KDIGO 2012)','Cr ↑ ≥ 0.3 ใน 48 h / ≥ 1.5× ใน 7 d / UO < 0.5 mL/kg/h × 6 h']
+  ];
+  return `<details class="sheet card"${open ? ' open' : ''}><summary>สูตร & ตารางที่ต้องท่องก่อนสอบ</summary>
+  <table class="formula" style="margin-top:12px">${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+  <h2 style="margin:18px 0 8px">Investigation of RTA (slide 41)</h2>
+  <div class="tbl-wrap"><table class="rta"><thead><tr><th>Type</th><th>K⁺</th><th>Urine pH</th><th>UAG</th><th>U–B PCO₂</th><th>อื่น ๆ</th></tr></thead><tbody>
+  <tr><td>Classic dRTA</td><td>↓</td><td>&gt; 5.5</td><td>+</td><td>&lt; 30</td><td>CaP stone, nephrocalcinosis</td></tr>
+  <tr><td>Voltage dRTA</td><td>↑</td><td>&gt; 5.5</td><td>+</td><td>&lt; 30</td><td>obstruction, sickle cell</td></tr>
+  <tr><td>Back-leak dRTA</td><td>↓</td><td>&gt; 5.5</td><td>+</td><td>&gt; 30</td><td>amphotericin B</td></tr>
+  <tr><td>Proximal (type 2)</td><td>↓</td><td>≤ 5.5 (steady)</td><td>− / +</td><td>—</td><td>FEHCO₃⁻ &gt; 15%, Fanconi</td></tr>
+  <tr><td>Type 4</td><td>↑</td><td>&lt; 5.5</td><td>+ / −</td><td>&gt; 30</td><td>aldo deficiency/resistance</td></tr>
+  </tbody></table></div></details>`;
+}
+
+/* ── START ── */
+function renderStart(){
+  const saved = store.get(KEY);
+  const hist = store.get(HKEY) || [];
+  const n1 = QUESTIONS.filter(q => q.lec === 1).length, n2 = QUESTIONS.filter(q => q.lec === 2).length, nAll = QUESTIONS.length;
+  const topicList = lec => Object.keys(TOPICS).filter(k => TOPICS[k].lec === lec).map(k => {
+    const c = QUESTIONS.filter(q => q.topic === k).length;
+    return `<li>${esc(TOPICS[k].th)} <span class="cnt">· ${c}</span></li>`;
+  }).join('');
+  let resume = '';
+  if(saved && saved.ids && !saved.submitted){
+    const answered = saved.ids.filter(id => saved.ans[id] != null).length;
+    const left = saved.mode === 'exam' ? `เหลือเวลา ${mmss((saved.endAt - Date.now())/1000)}` : 'โหมดฝึก';
+    resume = `<div class="card resume"><p><b>มีข้อสอบที่ทำค้างไว้</b> — ตอบแล้ว ${answered}/${saved.ids.length} ข้อ · ${left}</p><button class="btn primary" type="button" data-act="resume">ทำต่อ →</button></div>`;
+  } else if(saved && saved.submitted){
+    const ok = saved.ids.filter(id => saved.ans[id] === QMAP[id].ans).length;
+    resume = `<div class="card resume" style="border-color:var(--line);background:var(--surface)"><p>ผลครั้งล่าสุด: <b class="mono">${ok}/${saved.ids.length}</b> (${pct(ok, saved.ids.length)}%)</p><button class="btn" type="button" data-act="lastresult">ดูผลและเฉลย</button></div>`;
+  }
+  const histHTML = hist.length ? `<div class="card"><h2>ประวัติการทำข้อสอบ</h2><div class="tbl-wrap"><table class="hist"><thead><tr><th>วันที่</th><th>ชุด</th><th>โหมด</th><th>คะแนน</th><th>เวลา</th></tr></thead><tbody>${hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(setName(h.set))}</td><td>${h.mode === 'exam' ? 'สอบจริง' : 'ฝึก'}</td><td class="num">${h.ok}/${h.n} (${h.pct}%)</td><td class="num">${mmss(h.used)}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+
+  $('vStart').innerHTML = `
+  <div class="hero">
+    <p class="eyebrow">499328 Urinary System 2 · แพทย์ปี 3</p>
+    <h1>Patho KUB II — Mock Exam</h1>
+    <p class="lede">ข้อสอบ MCQ 5 ตัวเลือก โจทย์ภาษาอังกฤษแนว case scenario ตามรูปแบบข้อสอบจริงของรายวิชา เฉลยภาษาไทยทุกตัวเลือก พร้อมสิ่งที่ควรจำ และวิเคราะห์จุดอ่อนรายหัวข้อหลังส่ง</p>
+    <div class="facts"><div><b>${nAll}</b><span>ข้อ</span></div><div><b>${nAll * SEC_PER_Q / 60}</b><span>นาที</span></div><div><b>5</b><span>ตัวเลือก / ข้อ</span></div><div><b>2</b><span>Lectures</span></div></div>
+  </div>
+  ${resume}
+  <div class="start-grid">
+    <div class="card">
+      <h2><span class="n">1</span>เลือกชุดข้อสอบ</h2>
+      <div class="choices" role="radiogroup" aria-label="ชุดข้อสอบ">
+        <label class="choice"><input type="radio" name="set" value="all" checked><div><div class="ct">รวม 2 Lec</div><div class="cd">${LECS[1].code} + ${LECS[2].code} แยกตอนตาม Lec</div></div><span class="cm">${nAll} ข้อ · ${nAll*SEC_PER_Q/60} นาที</span></label>
+        <label class="choice"><input type="radio" name="set" value="1"><div><div class="ct">${LECS[1].code} · ${esc(LECS[1].short)}</div><div class="cd">${esc(LECS[1].name)}</div></div><span class="cm">${n1} ข้อ · ${n1*SEC_PER_Q/60} นาที</span></label>
+        <label class="choice"><input type="radio" name="set" value="2"><div><div class="ct">${LECS[2].code} · ${esc(LECS[2].short)}</div><div class="cd">${esc(LECS[2].name)}</div></div><span class="cm">${n2} ข้อ · ${n2*SEC_PER_Q/60} นาที</span></label>
+      </div>
+      <h2><span class="n">2</span>เลือกโหมด</h2>
+      <div class="choices" role="radiogroup" aria-label="โหมด">
+        <label class="choice"><input type="radio" name="mode" value="exam" checked><div><div class="ct">สอบจริง (จับเวลา)</div><div class="cd">นับถอยหลัง 75 วินาที/ข้อ ส่งอัตโนมัติเมื่อหมดเวลา เฉลยหลังส่ง</div></div></label>
+        <label class="choice"><input type="radio" name="mode" value="practice"><div><div class="ct">ฝึกทีละข้อ</div><div class="cd">ตอบแล้วเห็นเฉลยทันที จับเวลาเดินหน้า</div></div></label>
+      </div>
+      <label class="check"><input type="checkbox" id="optShuffle"> สลับลำดับข้อ (ภายในแต่ละ Lec)</label>
+      <button class="btn primary big" type="button" data-act="start">เริ่มทำข้อสอบ →</button>
+      <p class="hint">คีย์ลัด: <kbd>1</kbd>–<kbd>5</kbd> หรือ <kbd>A</kbd>–<kbd>E</kbd> เลือกคำตอบ · <kbd>←</kbd> <kbd>→</kbd> เปลี่ยนข้อ · <kbd>F</kbd> ปักธง · ปุ่ม ✕ ข้างตัวเลือก = ตัดช้อยที่ไม่ใช่ออก</p>
+    </div>
+    <div class="card scope">
+      <h2>ขอบเขตเนื้อหา</h2>
+      <h3><span class="chip l1">${LECS[1].code}</span> ${esc(LECS[1].short)} <span class="faint small">${n1} ข้อ</span></h3>
+      <ul>${topicList(1)}</ul>
+      <h3><span class="chip l2">${LECS[2].code}</span> ${esc(LECS[2].short)} <span class="faint small">${n2} ข้อ</span></h3>
+      <ul>${topicList(2)}</ul>
+      <p class="note">อิง Table of specification ของรายวิชา: Metabolic disturbance & RTA <b>8 ข้อ</b> และ Clinical approach to glomerular diseases <b>5 ข้อ</b> (MCQ 5 ตัวเลือก ภาษาอังกฤษ 100%) — ชุดนี้ขยายเป็น ${n1} : ${n2} ตามสัดส่วนเดียวกัน · เฉลยกระจาย A–E เท่ากัน ข้อละ 8</p>
+    </div>
+  </div>
+  ${histHTML}
+  ${sheetHTML(false)}`;
+  $('topMid').textContent = '';
+  $('timer').classList.add('hidden'); $('pstrip').classList.add('hidden');
+  show('vStart');
+}
+function setName(set){ return set === 'all' ? 'รวม 2 Lec' : set === '1' ? LECS[1].code : set === '2' ? LECS[2].code : 'ทำซ้ำข้อที่พลาด'; }
+
+$('vStart').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const act = b.dataset.act;
+  if(act === 'resume'){ S = store.get(KEY); resumeSession(); }
+  else if(act === 'lastresult'){ S = store.get(KEY); reviewFilter = 'wrong'; renderResult(); }
+  else if(act === 'start'){
+    const set = document.querySelector('input[name="set"]:checked').value;
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+    const shuffle = $('optShuffle').checked;
+    const saved = store.get(KEY);
+    if(saved && saved.ids && !saved.submitted){
+      modal({ title:'เริ่มชุดใหม่?', body:'ข้อสอบที่ทำค้างไว้จะถูกแทนที่', ok:'เริ่มใหม่', cancel:'ยกเลิก', onOk:() => startSession(set, mode, shuffle) });
+    } else startSession(set, mode, shuffle);
+  }
+});
+
+function shuffled(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function startSession(set, mode, shuffle, ids){
+  let list = ids || QUESTIONS.filter(q => set === 'all' || String(q.lec) === set).map(q => q.id);
+  if(shuffle){ const l1 = list.filter(id => QMAP[id].lec === 1), l2 = list.filter(id => QMAP[id].lec === 2); list = shuffled(l1).concat(shuffled(l2)); }
+  const now = Date.now();
+  S = { v:1, set, mode, ids:list, ans:{}, flag:{}, elim:{}, time:{}, cur:0, startAt:now,
+        total:list.length * SEC_PER_Q, endAt: mode === 'exam' ? now + list.length * SEC_PER_Q * 1000 : null, submitted:false };
+  navOpen = false; save(); openExam();
+}
+function resumeSession(){
+  if(!S || S.submitted){ renderStart(); return; }
+  if(S.mode === 'exam' && Date.now() >= S.endAt){ openExam(); finish(true); return; }
+  openExam();
+}
+
+/* ── EXAM ── */
+function openExam(){
+  show('vExam');
+  $('vExam').innerHTML = `<div class="exam">
+    <aside class="side${navOpen ? ' open' : ''}" id="side"><div class="side-inner" id="sideInner"></div></aside>
+    <div class="qcol"><button class="btn navtoggle" id="navToggle" type="button" aria-expanded="${navOpen}"></button><article class="qcard" id="qcard" aria-live="polite"></article>
+      <div class="qbar"><button class="btn" type="button" id="prevBtn">← ก่อนหน้า</button><button class="btn" type="button" id="flagBtn">⚑ ปักธง</button><span class="sp"></span><button class="btn primary" type="button" id="nextBtn">ถัดไป →</button></div>
+    </div></div>`;
+  $('timer').classList.remove('hidden'); $('pstrip').classList.remove('hidden');
+  $('timerLabel').textContent = S.mode === 'exam' ? 'เหลือเวลา' : 'เวลาที่ใช้';
+  qEnter = document.hidden ? 0 : Date.now();
+  renderQ(); renderNav(); tick();
+  clearInterval(tickId); tickId = setInterval(tick, 500);
+}
+function curQ(){ return QMAP[S.ids[S.cur]]; }
+function flush(){
+  if(!S || S.submitted || !qEnter) return;
+  const id = S.ids[S.cur], d = (Date.now() - qEnter) / 1000;
+  if(d > 0 && d < 3600) S.time[id] = (S.time[id] || 0) + d;
+  qEnter = Date.now();
+}
+function sumTime(){ return S.ids.reduce((a,id) => a + (S.time[id] || 0), 0); }
+
+function tick(){
+  if(!S || S.submitted) return;
+  let txt, cls = '';
+  if(S.mode === 'exam'){
+    const remain = (S.endAt - Date.now()) / 1000;
+    if(remain <= 0){ finish(true); return; }
+    txt = mmss(remain); cls = remain <= 60 ? 'crit' : remain <= 300 ? 'warn' : '';
+  } else {
+    txt = mmss(sumTime() + (qEnter ? (Date.now() - qEnter) / 1000 : 0));
+  }
+  $('timerVal').textContent = txt;
+  $('timer').className = 'timer' + (cls ? ' ' + cls : '');
+  if(Date.now() - lastSave > 8000){ flush(); save(); }
+}
+
+function qBodyHTML(q){
+  return `<p class="stem">${fmt(q.stem)}</p>${q.labs && q.labs.length ? `<div class="labs">${q.labs.map(l => `<div>${fmt(l)}</div>`).join('')}</div>` : ''}<p class="ask">${fmt(q.q)}</p>`;
+}
+function lecChip(q){ return `<span class="chip l${q.lec}">${LECS[q.lec].code} · ${esc(LECS[q.lec].short)}</span>`; }
+
+function explainHTML(q, chosen){
+  const st = chosen == null ? 'skip' : chosen === q.ans ? 'ok' : 'bad';
+  const vt = st === 'ok' ? '✓ ตอบถูก' : st === 'bad' ? `✗ ตอบผิด (เลือก ${LETTERS[chosen]})` : '— ไม่ได้ตอบ';
+  return `<div class="explain">
+    <div class="ex-head"><span class="verdict ${st}">${vt}</span><span class="ans-chip">เฉลย: ${LETTERS[q.ans]}</span><span class="chip">${esc(TOPICS[q.topic].th)}</span><span class="stars" title="ความสำคัญ/โอกาสออก">${stars(q.y)}</span></div>
+    <h4>ทำไมข้อ ${LETTERS[q.ans]} ถูก</h4>
+    <p class="why">${fmt(q.why)}</p>
+    <h4>วิเคราะห์ทีละตัวเลือก</h4>
+    <ul class="optnotes">${q.opts.map((o,i) => `<li class="${o.ok ? 'ok' : (i === chosen ? 'bad' : '')}"><span class="L">${LETTERS[i]}</span><div><div class="ot">${esc(o.t)}</div><div class="on">${fmt(o.n)}</div></div></li>`).join('')}</ul>
+    <div class="keybox"><h4>สิ่งที่ควรจำ</h4><ul>${q.key.map(k => `<li>${fmt(k)}</li>`).join('')}</ul></div>
+    <p class="ref">อ้างอิง: ${esc(q.ref)}</p>
+  </div>`;
+}
+
+function renderQ(){
+  const q = curQ(), id = q.id, chosen = S.ans[id], el = S.elim[id] || [];
+  const locked = S.mode === 'practice' && chosen != null;
+  const opts = q.opts.map((o,i) => {
+    const c = ['opt']; if(chosen === i) c.push('sel'); if(el.includes(i)) c.push('elim');
+    if(locked){ if(o.ok) c.push('ok'); else if(chosen === i) c.push('bad'); }
+    const tag = locked && o.ok ? '<span class="tag">เฉลย</span>' : locked && chosen === i ? '<span class="tag">คุณตอบ</span>' : '';
+    return `<div class="opt-row"><button type="button" class="${c.join(' ')}" data-i="${i}" aria-pressed="${chosen === i}"${locked ? ' disabled' : ''}><span class="L">${LETTERS[i]}</span><span class="T">${esc(o.t)}</span>${tag}</button>${locked ? '' : `<button type="button" class="elim-btn${el.includes(i) ? ' on' : ''}" data-e="${i}" aria-label="ตัดตัวเลือก ${LETTERS[i]}" title="ตัดตัวเลือกนี้">✕</button>`}</div>`;
+  }).join('');
+  $('qcard').innerHTML = `<div class="qmeta"><span class="qno">ข้อ ${S.cur + 1}<span class="faint"> / ${S.ids.length}</span></span>${lecChip(q)}${S.flag[id] ? '<span class="chip flag">⚑ ปักธง</span>' : ''}</div>
+    ${qBodyHTML(q)}<div class="opts" role="group" aria-label="ตัวเลือก">${opts}</div>${locked ? explainHTML(q, chosen) : ''}`;
+  $('prevBtn').disabled = S.cur === 0;
+  const last = S.cur === S.ids.length - 1;
+  $('nextBtn').textContent = last ? 'ส่งคำตอบ ✓' : 'ถัดไป →';
+  $('flagBtn').classList.toggle('on', !!S.flag[id]);
+  $('flagBtn').textContent = S.flag[id] ? '⚑ ปักธงแล้ว' : '⚑ ปักธง';
+  $('topMid').textContent = `${LECS[q.lec].code} · ${LECS[q.lec].short}`;
+}
+
+function renderNav(){
+  const groups = {};
+  S.ids.forEach((id,idx) => { const l = QMAP[id].lec; (groups[l] = groups[l] || []).push({ id, idx }); });
+  const answered = S.ids.filter(id => S.ans[id] != null).length;
+  const flags = S.ids.filter(id => S.flag[id]).length;
+  const practice = S.mode === 'practice';
+  const okN = practice ? S.ids.filter(id => S.ans[id] === QMAP[id].ans).length : 0;
+  $('sideInner').innerHTML = `<div class="side-head"><span>ตอบแล้ว</span><b>${answered}/${S.ids.length}</b></div>
+    ${practice ? `<div class="small muted">ถูก <b class="mono" style="color:var(--ok)">${okN}</b> · ผิด <b class="mono" style="color:var(--bad)">${answered - okN}</b></div>` : ''}
+    ${Object.keys(groups).map(l => `<div class="ngroup"><div class="nlabel"><span>${LECS[l].code} · ${esc(LECS[l].short)}</span><span>${groups[l].length} ข้อ</span></div><div class="ngrid">${groups[l].map(({id,idx}) => {
+      const c = ['pad']; const a = S.ans[id];
+      if(a != null) c.push(practice ? (a === QMAP[id].ans ? 'ok' : 'bad') : 'done');
+      if(S.flag[id]) c.push('flag'); if(idx === S.cur) c.push('cur');
+      return `<button type="button" class="${c.join(' ')}" data-go="${idx}" aria-label="ข้อ ${idx + 1}${a != null ? ' ตอบแล้ว' : ''}${S.flag[id] ? ' ปักธง' : ''}">${idx + 1}</button>`;
+    }).join('')}</div></div>`).join('')}
+    <div class="legend"><span><i style="background:var(--pad-empty)"></i>ยังไม่ตอบ</span>${practice ? '<span><i style="background:var(--ok)"></i>ถูก</span><span><i style="background:var(--bad)"></i>ผิด</span>' : '<span><i style="background:var(--pad-done)"></i>ตอบแล้ว</span>'}<span><i style="background:var(--pad-flag);border-radius:50%"></i>ปักธง</span></div>
+    <button class="btn primary" type="button" id="submitBtn" style="width:100%">${practice ? 'จบและดูสรุปผล' : 'ส่งคำตอบ'}</button>`;
+  $('navToggle').innerHTML = `<span>☰ แผนที่ข้อสอบ</span><span class="mono small">ตอบ ${answered}/${S.ids.length}${flags ? ` · ⚑${flags}` : ''} ${navOpen ? '▴' : '▾'}</span>`;
+  $('pstrip').innerHTML = S.ids.map((id,idx) => {
+    const a = S.ans[id]; let c = '';
+    if(a != null) c = practice ? (a === QMAP[id].ans ? 'ok' : 'bad') : 'done';
+    if(S.flag[id] && !practice) c = 'flag';
+    if(idx === S.cur) c = 'cur';
+    return `<i class="${c}"></i>`;
+  }).join('');
+}
+
+function go(i){
+  if(i < 0 || i >= S.ids.length) return;
+  flush(); S.cur = i; save(); renderQ(); renderNav();
+  if(navOpen && matchMedia('(max-width:920px)').matches){ navOpen = false; $('side').classList.remove('open'); renderNav(); }
+  const top = $('qcard').getBoundingClientRect().top + window.scrollY - 70;
+  if(window.scrollY > top) window.scrollTo({ top: Math.max(0, top) });
+}
+function choose(i){
+  const q = curQ(), id = q.id;
+  if(S.mode === 'practice' && S.ans[id] != null) return;
+  S.ans[id] = i;
+  if(S.elim[id]) S.elim[id] = S.elim[id].filter(x => x !== i);
+  flush(); save(); renderQ(); renderNav();
+}
+function toggleElim(i){
+  const id = curQ().id; const el = S.elim[id] || [];
+  S.elim[id] = el.includes(i) ? el.filter(x => x !== i) : el.concat(i);
+  if(S.ans[id] === i && S.elim[id].includes(i)) delete S.ans[id];
+  save(); renderQ(); renderNav();
+}
+function toggleFlag(){ const id = curQ().id; if(S.flag[id]) delete S.flag[id]; else S.flag[id] = true; save(); renderQ(); renderNav(); }
+
+$('vExam').addEventListener('click', e => {
+  if(!S || S.submitted) return;
+  const t = e.target;
+  const o = t.closest('.opt'); if(o && !o.disabled){ choose(+o.dataset.i); return; }
+  const el = t.closest('.elim-btn'); if(el){ toggleElim(+el.dataset.e); return; }
+  const p = t.closest('[data-go]'); if(p){ go(+p.dataset.go); return; }
+  if(t.closest('#prevBtn')) return go(S.cur - 1);
+  if(t.closest('#nextBtn')) return S.cur === S.ids.length - 1 ? askSubmit() : go(S.cur + 1);
+  if(t.closest('#flagBtn')) return toggleFlag();
+  if(t.closest('#submitBtn')) return askSubmit();
+  if(t.closest('#navToggle')){ navOpen = !navOpen; $('side').classList.toggle('open', navOpen); $('navToggle').setAttribute('aria-expanded', navOpen); renderNav(); }
+});
+
+document.addEventListener('keydown', e => {
+  if(!$('modal').classList.contains('hidden')){ if(e.key === 'Escape') $('mCancel').click(); return; }
+  if(!$('vExam').classList.contains('active') || !S || S.submitted) return;
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  const map = { '1':0,'2':1,'3':2,'4':3,'5':4,'a':0,'b':1,'c':2,'d':3,'e':4 };
+  if(k in map){ e.preventDefault(); choose(map[k]); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); go(S.cur + 1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); go(S.cur - 1); }
+  else if(k === 'f'){ e.preventDefault(); toggleFlag(); }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if(!S || S.submitted || !$('vExam').classList.contains('active')) return;
+  if(document.hidden){ flush(); qEnter = 0; save(); } else { qEnter = Date.now(); tick(); }
+});
+window.addEventListener('pagehide', () => { if(S && !S.submitted){ flush(); save(); } });
+
+function askSubmit(){
+  flush(); save();
+  const n = S.ids.length, answered = S.ids.filter(id => S.ans[id] != null).length, flags = S.ids.filter(id => S.flag[id]).length;
+  const practice = S.mode === 'practice';
+  modal({
+    title: practice ? 'จบการฝึกและดูสรุปผล?' : 'ส่งคำตอบ?',
+    body: `ตอบแล้ว <b>${answered}/${n}</b> ข้อ${n - answered ? ` · <b style="color:var(--bad)">ยังไม่ได้ตอบ ${n - answered} ข้อ</b>` : ''}${flags ? ` · ปักธงไว้ ${flags} ข้อ` : ''}${practice ? '' : '<br>เมื่อส่งแล้วจะแก้คำตอบไม่ได้'}`,
+    ok: practice ? 'ดูสรุปผล' : 'ส่งคำตอบ', cancel: 'กลับไปทำต่อ', onOk: () => finish(false)
+  });
+}
+function finish(auto){
+  if(!S || S.submitted) return;
+  flush(); S.submitted = true; S.submitAt = Date.now();
+  S.used = S.mode === 'exam' ? Math.min(S.total, (S.submitAt - S.startAt) / 1000) : sumTime();
+  clearInterval(tickId); tickId = null; qEnter = 0;
+  const n = S.ids.length, ok = S.ids.filter(id => S.ans[id] === QMAP[id].ans).length;
+  const hist = store.get(HKEY) || [];
+  hist.push({ at:S.submitAt, set:S.set, mode:S.mode, n, ok, pct:pct(ok,n), used:Math.round(S.used) });
+  store.set(HKEY, hist.slice(-10));
+  save();
+  if(!$('modal').classList.contains('hidden')) $('modal').classList.add('hidden');
+  reviewFilter = 'wrong';
+  renderResult();
+  if(auto) toast('หมดเวลา — ระบบส่งคำตอบให้อัตโนมัติ');
+}
+
+/* ── RESULT ── */
+function renderResult(){
+  $('timer').classList.add('hidden'); $('pstrip').classList.add('hidden');
+  $('topMid').textContent = 'ผลสอบและเฉลย';
+  const items = S.ids.map((id,idx) => { const q = QMAP[id], a = S.ans[id]; return { q, idx, a, st: a == null ? 'skip' : a === q.ans ? 'ok' : 'bad', t: S.time[id] || 0, flag: !!S.flag[id] }; });
+  const n = items.length, ok = items.filter(x => x.st === 'ok').length, bad = items.filter(x => x.st === 'bad').length, skip = n - ok - bad;
+  const p = pct(ok, n);
+  const verdict = p >= 80 ? ['ดีมาก — พร้อมสอบ','เก็บรายละเอียดข้อที่พลาดก็พอ'] : p >= 65 ? ['ดี — ผ่านสบาย','ยังมีบางหัวข้อที่ควรเก็บให้แน่น'] : p >= 50 ? ['พอใช้ — ต้องทวนเพิ่ม','เริ่มจากหัวข้อสีแดง/ส้มด้านล่าง'] : ['ต้องทวนจริงจัง','ไล่ทวนตามหัวข้อจุดอ่อนด้านล่างทีละหัวข้อ'];
+  const C = 2 * Math.PI * 54, ringCol = status(p) === 's-ok' ? 'var(--ok)' : status(p) === 's-warn' ? 'var(--pad-flag)' : 'var(--bad)';
+
+  const lecRows = [1,2].map(l => { const it = items.filter(x => x.q.lec === l); if(!it.length) return ''; const o = it.filter(x => x.st === 'ok').length, pp = pct(o, it.length);
+    return `<div class="barrow"><div class="bl"><span>${LECS[l].code} · ${esc(LECS[l].name)}</span><span class="v">${o}/${it.length} · ${pp}%</span></div><div class="bar"><i class="${status(pp)}" style="width:${pp}%"></i></div></div>`; }).join('');
+
+  const tmap = {};
+  items.forEach(x => { const k = x.q.topic; (tmap[k] = tmap[k] || { n:0, ok:0, miss:[] }); tmap[k].n++; if(x.st === 'ok') tmap[k].ok++; else tmap[k].miss.push(x.idx); });
+  const tlist = Object.keys(tmap).map(k => ({ k, ...tmap[k], p: pct(tmap[k].ok, tmap[k].n) })).sort((a,b) => a.p - b.p || b.n - a.n);
+  const weakCount = tlist.filter(t => status(t.p) !== 's-ok').length;
+  const topicRows = tlist.map(t => { const s = status(t.p); return `<div class="trow ${s}">
+      <div class="th"><span class="tn"><span class="chip l${TOPICS[t.k].lec}" style="margin-right:6px">${LECS[TOPICS[t.k].lec].code}</span>${esc(TOPICS[t.k].th)}</span><span><span class="mono small">${t.ok}/${t.n}</span> <span class="st ${s}">${statusTH[s]}</span></span></div>
+      <div class="bar"><i class="${s}" style="width:${t.p}%"></i></div>
+      ${s !== 's-ok' ? `<p class="tip"><b>ควรทวน:</b> ${esc(TOPICS[t.k].tip)}${t.miss.length ? ` <span class="qlinks">${t.miss.map(i => `<button type="button" class="qlink" data-jump="${i}">ข้อ ${i + 1}</button>`).join('')}</span>` : ''}</p>` : ''}
+    </div>`; }).join('');
+
+  const dim = (label, f) => { const it = items.filter(f); if(!it.length) return ''; const o = it.filter(x => x.st === 'ok').length; return `<div class="dim"><div class="dl">${label}</div><b>${o}/${it.length}</b> <span class="small muted">${pct(o, it.length)}%</span></div>`; };
+  const dims = dim('ข้อคำนวณ (ABG, AG, gap)', x => x.q.calc) + dim('ข้อ concept / case', x => !x.q.calc) + dim('ข้อสำคัญมาก ★★★', x => x.q.y === 3);
+
+  const answeredItems = items.filter(x => x.a != null);
+  const avg = answeredItems.length ? answeredItems.reduce((a,x) => a + x.t, 0) / answeredItems.length : 0;
+  const slow = items.slice().sort((a,b) => b.t - a.t).slice(0,3).filter(x => x.t > 0);
+  const timeCard = `<div class="card"><h2>วิเคราะห์เวลา</h2>
+    <div class="dims"><div class="dim"><div class="dl">เวลาที่ใช้</div><b>${mmss(S.used)}</b>${S.mode === 'exam' ? ` <span class="small muted">/ ${mmss(S.total)}</span>` : ''}</div>
+    <div class="dim"><div class="dl">เฉลี่ยต่อข้อที่ตอบ</div><b>${Math.round(avg)}</b> <span class="small muted">วินาที (เป้า ≤ ${SEC_PER_Q})</span></div>
+    <div class="dim"><div class="dl">ไม่ได้ตอบ / ปักธง</div><b>${skip}</b> <span class="small muted">/ ${items.filter(x => x.flag).length}</span></div></div>
+    ${slow.length ? `<p class="small muted" style="margin:12px 0 0">ข้อที่ใช้เวลานานที่สุด (มักเป็นจุดที่ยังไม่แม่น):</p><ul class="slow">${slow.map(x => `<li><button type="button" class="qlink" style="border-color:var(--line-strong);color:var(--text)" data-jump="${x.idx}">ข้อ ${x.idx + 1}</button> ${mmss(x.t)} · ${esc(TOPICS[x.q.topic].th)} · ${x.st === 'ok' ? '<span style="color:var(--ok)">ถูก</span>' : x.st === 'bad' ? '<span style="color:var(--bad)">ผิด</span>' : 'ไม่ได้ตอบ'}</li>`).join('')}</ul>` : ''}
+    ${avg > SEC_PER_Q ? '<p class="note">ใช้เวลาเฉลี่ยเกิน 75 วินาที/ข้อ — ฝึกสูตรคำนวณให้เร็วขึ้น (Winter\'s, AG, ΔAG/ΔHCO₃⁻, OG) และอ่านคำถามท้ายโจทย์ก่อนอ่าน case</p>' : ''}
+  </div>`;
+
+  const wrongIds = items.filter(x => x.st !== 'ok').map(x => x.q.id);
+  const counts = { wrong: n - ok, all: n, flag: items.filter(x => x.flag).length, ok };
+  if(reviewFilter === 'wrong' && !counts.wrong) reviewFilter = 'all';
+
+  const reviewItems = items.map(x => {
+    const q = x.q;
+    const opts = q.opts.map((o,i) => { const c = ['opt']; if(o.ok) c.push('ok'); else if(i === x.a) c.push('bad');
+      const tag = o.ok ? '<span class="tag">เฉลย</span>' : i === x.a ? '<span class="tag">คุณตอบ</span>' : '';
+      return `<div class="opt-row"><div class="${c.join(' ')}"><span class="L">${LETTERS[i]}</span><span class="T">${esc(o.t)}</span>${tag}</div></div>`; }).join('');
+    const sym = x.st === 'ok' ? '✓' : x.st === 'bad' ? '✗' : '–';
+    return `<details class="rv" id="rv-${x.idx}" data-st="${x.st}" data-flag="${x.flag ? 1 : 0}">
+      <summary><span class="rv-no">${x.idx + 1}</span><span class="rv-st ${x.st}">${sym}</span><span class="rv-t">${esc(TOPICS[q.topic].th)}</span><span class="rv-a">${x.a != null ? `ตอบ ${LETTERS[x.a]} · ` : ''}เฉลย ${LETTERS[q.ans]}${x.flag ? ' ⚑' : ''}</span></summary>
+      <div class="rv-body"><div class="qmeta">${lecChip(q)}<span class="stars">${stars(q.y)}</span></div>${qBodyHTML(q)}<div class="opts">${opts}</div>${explainHTML(q, x.a)}</div>
+    </details>`;
+  }).join('');
+
+  $('vResult').innerHTML = `
+  <div class="res-top">
+    <div class="card"><div class="score">
+      <div class="ring"><svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="64" cy="64" r="54" fill="none" stroke="${ringCol}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(p / 100 * C).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="rv"><div><b>${p}%</b><span>${ok}/${n} ข้อ</span></div></div></div>
+      <div><h2>${verdict[0]}</h2><p class="muted">${verdict[1]}</p><p class="small faint" style="margin-top:6px">${esc(setName(S.set))} · ${S.mode === 'exam' ? 'โหมดสอบจริง' : 'โหมดฝึก'}</p></div>
+    </div>
+    <div class="stats"><div><b style="color:var(--ok)">${ok}</b><span>ถูก</span></div><div><b style="color:var(--bad)">${bad}</b><span>ผิด</span></div><div><b>${skip}</b><span>ไม่ได้ตอบ</span></div></div></div>
+    <div class="card"><h2>คะแนนแยกตาม Lecture</h2><div class="bars">${lecRows}</div><h2 style="margin-top:18px">มิติของข้อสอบ</h2><div class="dims">${dims}</div></div>
+  </div>
+  <div class="card"><h2>วิเคราะห์จุดอ่อนรายหัวข้อ ${weakCount ? `<span class="faint small">· ต้องเก็บ ${weakCount} หัวข้อ (เรียงจากอ่อนสุด)</span>` : '<span class="faint small">· ผ่านทุกหัวข้อ</span>'}</h2><div class="topics">${topicRows}</div></div>
+  ${timeCard}
+  <div class="card actions">
+    ${wrongIds.length ? `<button class="btn primary" type="button" data-act="retry">ทำซ้ำเฉพาะข้อที่พลาด (${wrongIds.length} ข้อ)</button>` : ''}
+    <button class="btn" type="button" data-act="again">ทำชุดเดิมใหม่</button>
+    <button class="btn ghost" type="button" data-act="home">กลับหน้าแรก</button>
+  </div>
+  <div class="card"><h2>เฉลยละเอียดรายข้อ</h2>
+    <div class="filters" role="group" aria-label="กรองข้อ">
+      <button type="button" data-f="wrong" class="${reviewFilter === 'wrong' ? 'on' : ''}">ผิด + ไม่ได้ตอบ (${counts.wrong})</button>
+      <button type="button" data-f="all" class="${reviewFilter === 'all' ? 'on' : ''}">ทั้งหมด (${counts.all})</button>
+      <button type="button" data-f="flag" class="${reviewFilter === 'flag' ? 'on' : ''}">ปักธง (${counts.flag})</button>
+      <button type="button" data-f="ok" class="${reviewFilter === 'ok' ? 'on' : ''}">ถูก (${counts.ok})</button>
+      <button type="button" data-f="expand">กาง/พับทั้งหมด</button>
+    </div>
+    <div id="review">${reviewItems}</div>
+  </div>
+  ${sheetHTML(false)}`;
+  applyFilter();
+  show('vResult');
+}
+function applyFilter(){
+  document.querySelectorAll('#review details.rv').forEach(d => {
+    const st = d.dataset.st, fl = d.dataset.flag === '1';
+    const vis = reviewFilter === 'all' || (reviewFilter === 'wrong' && st !== 'ok') || (reviewFilter === 'ok' && st === 'ok') || (reviewFilter === 'flag' && fl);
+    d.classList.toggle('hidden', !vis);
+  });
+}
+$('vResult').addEventListener('click', e => {
+  const t = e.target;
+  const f = t.closest('[data-f]');
+  if(f){
+    if(f.dataset.f === 'expand'){ const ds = [...document.querySelectorAll('#review details.rv:not(.hidden)')]; const anyClosed = ds.some(d => !d.open); ds.forEach(d => d.open = anyClosed); return; }
+    reviewFilter = f.dataset.f; document.querySelectorAll('.filters [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === reviewFilter)); applyFilter(); return;
+  }
+  const j = t.closest('[data-jump]');
+  if(j){ const d = $('rv-' + j.dataset.jump); if(d){ if(d.classList.contains('hidden')){ reviewFilter = 'all'; document.querySelectorAll('.filters [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === 'all')); applyFilter(); } d.open = true; d.scrollIntoView({ behavior:'smooth', block:'start' }); } return; }
+  const a = t.closest('[data-act]'); if(!a) return;
+  if(a.dataset.act === 'retry'){ const ids = S.ids.filter(id => S.ans[id] !== QMAP[id].ans); startSession('retry', S.mode, false, ids); }
+  else if(a.dataset.act === 'again'){ startSession(S.set, S.mode, false, S.set === 'retry' ? S.ids.slice() : null); }
+  else if(a.dataset.act === 'home'){ renderStart(); }
+});
+
+$('homeBtn').addEventListener('click', () => {
+  if(S && !S.submitted && $('vExam').classList.contains('active')){
+    modal({ title:'ออกไปหน้าแรก?', body:'ความคืบหน้าถูกบันทึกไว้ กลับมาทำต่อได้จากหน้าแรก' + (S.mode === 'exam' ? ' <b>แต่เวลายังเดินต่อ</b>' : ''), ok:'ไปหน้าแรก', cancel:'อยู่ต่อ', onOk:() => { flush(); save(); clearInterval(tickId); tickId = null; qEnter = 0; renderStart(); } });
+  } else { clearInterval(tickId); tickId = null; renderStart(); }
+});
+
+/* ── boot ── */
+renderStart();
+})();
+</script>
+</body>
+</html>

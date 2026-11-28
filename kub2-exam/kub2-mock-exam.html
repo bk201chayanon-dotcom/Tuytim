@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUB II Mock Exam</title>
+<meta name="description" content="ข้อสอบ MCQ 40 ข้อ Metabolic disturbance & RTA และ Approach to glomerular diseases พร้อมเฉลยภาษาไทยและวิเคราะห์จุดอ่อน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ec; --surface:#ffffff; --surface-2:#f0ece1; --line:#e2dccb; --line-strong:#cbc2ab;
+  --text:#1c2228; --muted:#5b646d; --faint:#89919a;
+  --accent:#1d5d8a; --accent-ink:#ffffff; --accent-soft:#e2edf5;
+  --pad-empty:#e9e3d1; --pad-done:#3a8c86; --pad-flag:#d0952a;
+  --ok:#2c7a4d; --ok-soft:#e2f1e7; --bad:#b63f2e; --bad-soft:#f8e3de; --warn:#a96d14; --warn-soft:#f9eed8;
+  --key-bg:#fff8dc; --key-line:#e8d488;
+  --shadow:0 1px 2px rgba(40,35,20,.05),0 6px 20px rgba(40,35,20,.06);
+  --serif:'Source Serif 4','Noto Serif Thai',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121519; --surface:#1a1f25; --surface-2:#21272e; --line:#2d353e; --line-strong:#3d4853;
+    --text:#e5e8eb; --muted:#a2abb4; --faint:#77818b;
+    --accent:#72b2e2; --accent-ink:#0c1822; --accent-soft:#1b2e3d;
+    --pad-empty:#2a3139; --pad-done:#4aa59e; --pad-flag:#e0a944;
+    --ok:#5cc08a; --ok-soft:#173025; --bad:#ee7d6b; --bad-soft:#3a1e1a; --warn:#e3aa4c; --warn-soft:#342916;
+    --key-bg:#2b2918; --key-line:#5a5227;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121519; --surface:#1a1f25; --surface-2:#21272e; --line:#2d353e; --line-strong:#3d4853;
+  --text:#e5e8eb; --muted:#a2abb4; --faint:#77818b;
+  --accent:#72b2e2; --accent-ink:#0c1822; --accent-soft:#1b2e3d;
+  --pad-empty:#2a3139; --pad-done:#4aa59e; --pad-flag:#e0a944;
+  --ok:#5cc08a; --ok-soft:#173025; --bad:#ee7d6b; --bad-soft:#3a1e1a; --warn:#e3aa4c; --warn-soft:#342916;
+  --key-bg:#2b2918; --key-line:#5a5227;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+.mono{font-family:var(--mono)}
+b,strong{font-weight:600}
+
+/* ── top bar ── */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(6px)){.top{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px)}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;background:none;border:0;padding:0}
+.brand b{font-weight:700}
+.strip{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface)}
+.strip i{display:block;width:6px;height:11px;border-radius:1.5px}
+.strip i:nth-child(1){background:#e6cc55}.strip i:nth-child(2){background:#b5c65a}.strip i:nth-child(3){background:#6caf78}.strip i:nth-child(4){background:#3a8c86}.strip i:nth-child(5){background:#2a5a7c}
+.top-mid{flex:1;min-width:0;font-size:.86rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px}
+.timer{display:flex;align-items:baseline;gap:6px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
+.timer .tl{font-size:.72rem;color:var(--muted)}
+.timer .tv{font-family:var(--mono);font-weight:600;font-size:1rem;letter-spacing:.02em}
+.timer.warn{border-color:var(--warn);background:var(--warn-soft)}.timer.warn .tv{color:var(--warn)}
+.timer.crit{border-color:var(--bad);background:var(--bad-soft);animation:pulse 1s ease-in-out infinite}.timer.crit .tv{color:var(--bad)}
+@keyframes pulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.timer.crit{animation:none}}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:1rem}
+.pstrip{display:flex;gap:2px;padding:0 16px;height:5px;margin-top:6px}
+.pstrip i{flex:1;border-radius:2px;background:var(--pad-empty)}
+.pstrip i.done{background:var(--pad-done)}.pstrip i.flag{background:var(--pad-flag)}
+.pstrip i.ok{background:var(--ok)}.pstrip i.bad{background:var(--bad)}
+.pstrip i.cur{box-shadow:0 0 0 1.5px var(--accent);background:var(--accent)}
+
+main{max-width:1140px;margin:0 auto;padding:20px 16px 96px}
+.view{display:none}.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:1.02rem;margin:0 0 12px;font-weight:600}
+.card h2 .n{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.muted{color:var(--muted)} .small{font-size:.85rem} .faint{color:var(--faint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-weight:500;line-height:1.3;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.big{padding:14px 22px;font-size:1.05rem;width:100%}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.on{background:var(--pad-flag);border-color:var(--pad-flag);color:#1d1404}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.l1{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--accent)}
+.chip.l2{border-color:color-mix(in srgb,var(--pad-done) 45%,var(--line));color:var(--pad-done)}
+.chip.flag{background:var(--warn-soft);border-color:var(--pad-flag);color:var(--warn)}
+
+/* ── start ── */
+.hero{padding:26px 4px 18px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted);margin:0 0 8px;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.75rem,4.6vw,2.7rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;max-width:620px}
+.facts div{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-family:var(--mono);font-size:1.45rem;line-height:1.1}
+.facts span{font-size:.8rem;color:var(--muted)}
+.start-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.choices{display:grid;gap:10px;margin-bottom:18px}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--surface)}
+.choice:hover{border-color:var(--line-strong)}
+.choice input{margin-top:5px;accent-color:var(--accent);flex:0 0 auto}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choice .ct{font-weight:600}
+.choice .cd{font-size:.86rem;color:var(--muted)}
+.choice .cm{margin-left:auto;font-family:var(--mono);font-size:.82rem;color:var(--muted);white-space:nowrap;padding-left:8px}
+.check{display:flex;gap:10px;align-items:center;margin:4px 0 18px;font-size:.92rem;cursor:pointer}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.hint{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+kbd{font-family:var(--mono);font-size:.78rem;padding:1px 6px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;background:var(--surface-2)}
+.resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-color:var(--pad-flag);background:var(--warn-soft)}
+.resume p{margin:0}
+.scope h3{font-size:.95rem;margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.scope h3:first-of-type{margin-top:0}
+.scope ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+.scope li{margin:2px 0}
+.scope .cnt{font-family:var(--mono);color:var(--text)}
+.note{font-size:.84rem;color:var(--muted);border-left:3px solid var(--line-strong);padding:6px 10px;margin:14px 0 0;background:var(--surface-2);border-radius:0 8px 8px 0}
+table.hist{width:100%;border-collapse:collapse;font-size:.86rem}
+table.hist th,table.hist td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.hist th{color:var(--muted);font-weight:500}
+table.hist td.num{font-family:var(--mono)}
+
+/* ── exam ── */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"q side";gap:18px;align-items:start}
+.qcol{grid-area:q;min-width:0}
+.side{grid-area:side;position:sticky;top:78px}
+.navtoggle{display:none;width:100%;margin-bottom:12px;justify-content:space-between}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.qno{font-family:var(--mono);font-weight:600;font-size:.95rem;margin-right:4px}
+.stem{font-family:var(--serif);font-size:1.1rem;line-height:1.6;margin:0 0 12px}
+.labs{font-family:var(--mono);font-size:.88rem;line-height:1.7;background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 14px;overflow-x:auto}
+.ask{font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 6px}
+.opts{margin-top:8px}
+.opt-row{display:flex;gap:6px;align-items:stretch;margin-top:10px}
+.opt{flex:1;min-width:0;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .12s,background .12s}
+.opt:not(:disabled):hover{border-color:var(--line-strong);background:var(--surface-2)}
+.opt .L{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:.9rem}
+.opt .T{flex:1;padding-top:3px;line-height:1.5}
+.opt .tag{flex:0 0 auto;font-size:.72rem;padding:2px 8px;border-radius:999px;align-self:center;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.elim .T{text-decoration:line-through;opacity:.45}
+.opt.elim .L{opacity:.5}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.ok .tag{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.bad .tag{background:var(--bad);color:#fff}
+.elim-btn{flex:0 0 38px;border:1px dashed var(--line-strong);border-radius:12px;background:transparent;color:var(--faint);font-size:.85rem}
+.elim-btn:hover{color:var(--bad);border-color:var(--bad)}
+.elim-btn.on{color:var(--bad);border-style:solid;border-color:var(--bad)}
+.qbar{display:flex;gap:10px;margin-top:14px;align-items:center}
+.qbar .sp{flex:1}
+.side-inner{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.side-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.side-head b{font-family:var(--mono)}
+.ngroup{margin-top:12px}
+.nlabel{font-size:.78rem;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:6px}
+.ngrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.pad{aspect-ratio:1/1.15;border-radius:6px;border:1px solid var(--line-strong);background:var(--pad-empty);font-family:var(--mono);font-size:.74rem;font-weight:500;padding:0;position:relative;color:var(--muted)}
+.pad.done{background:var(--pad-done);border-color:var(--pad-done);color:#fff}
+.pad.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.pad.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.pad.flag::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--pad-flag);border:1.5px solid var(--surface)}
+.pad.cur{outline:2px solid var(--accent);outline-offset:1.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.74rem;color:var(--muted);margin:14px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--line-strong)}
+
+/* ── explanation ── */
+.explain{margin-top:18px;border-top:1px dashed var(--line-strong);padding-top:16px}
+.ex-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.verdict{font-weight:700;font-size:.9rem;padding:3px 10px;border-radius:999px}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--bad-soft);color:var(--bad)}
+.verdict.skip{background:var(--surface-2);color:var(--muted)}
+.ans-chip{font-family:var(--mono);font-weight:600;font-size:.86rem;padding:3px 10px;border-radius:999px;background:var(--ok);color:#fff}
+.stars{font-size:.78rem;color:var(--pad-flag);letter-spacing:1px}
+.explain h4{font-size:.9rem;margin:14px 0 6px;color:var(--text)}
+.explain p{margin:0}
+.why{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.optnotes{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.optnotes li{display:flex;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.92rem}
+.optnotes li .L{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.78rem;font-weight:600;border:1px solid var(--line-strong);margin-top:1px}
+.optnotes li.ok{border-color:var(--ok);background:var(--ok-soft)}
+.optnotes li.ok .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.optnotes li.bad{border-color:var(--bad);background:var(--bad-soft)}
+.optnotes li.bad .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.optnotes .ot{font-family:var(--serif);font-size:.95rem}
+.optnotes .on{color:var(--muted);font-size:.88rem}
+.optnotes li.ok .on,.optnotes li.bad .on{color:var(--text)}
+.keybox{background:var(--key-bg);border:1px solid var(--key-line);border-radius:12px;padding:12px 14px;margin-top:14px}
+.keybox h4{margin:0 0 6px}
+.keybox ul{margin:0;padding-left:18px}
+.keybox li{margin:3px 0;font-size:.92rem}
+.ref{font-size:.8rem;color:var(--faint);margin-top:10px!important}
+
+/* ── results ── */
+.res-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.score{display:flex;gap:20px;align-items:center}
+.ring{flex:0 0 auto;position:relative;width:128px;height:128px}
+.ring svg{transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .rv b{font-family:var(--mono);font-size:1.7rem;display:block}
+.ring .rv span{font-size:.78rem;color:var(--muted)}
+.score h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 4px}
+.score p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
+.stats b{display:block;font-family:var(--mono);font-size:1.15rem}
+.stats span{font-size:.76rem;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow .bl{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;margin-bottom:4px}
+.barrow .bl .v{font-family:var(--mono);white-space:nowrap}
+.bar{height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.bar i.s-ok{background:var(--ok)}.bar i.s-warn{background:var(--pad-flag)}.bar i.s-bad{background:var(--bad)}
+.topics{display:grid;gap:10px}
+.trow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.trow.s-bad{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));background:color-mix(in srgb,var(--bad-soft) 55%,var(--surface))}
+.trow.s-warn{border-color:color-mix(in srgb,var(--pad-flag) 55%,var(--line))}
+.trow .th{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.trow .tn{font-weight:600;font-size:.94rem}
+.st{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.st.s-ok{background:var(--ok-soft);color:var(--ok)}.st.s-warn{background:var(--warn-soft);color:var(--warn)}.st.s-bad{background:var(--bad-soft);color:var(--bad)}
+.trow .tip{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.trow .tip b{color:var(--text)}
+.qlinks{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:4px}
+.qlink{font-family:var(--mono);font-size:.74rem;padding:0 7px;border-radius:6px;border:1px solid var(--bad);color:var(--bad);background:transparent}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2)}
+.dim .dl{font-size:.8rem;color:var(--muted)}
+.dim b{font-family:var(--mono);font-size:1.2rem}
+.slow{margin:8px 0 0;padding-left:18px;font-size:.88rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface)}
+.filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+details.rv{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.rv>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+details.rv>summary::-webkit-details-marker{display:none}
+details.rv[open]>summary{border-bottom:1px solid var(--line);background:var(--surface-2)}
+.rv-no{font-family:var(--mono);font-weight:600;min-width:2.2em}
+.rv-st{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:0 0 auto}
+.rv-st.ok{background:var(--ok);color:#fff}.rv-st.bad{background:var(--bad);color:#fff}.rv-st.skip{background:var(--surface-2);color:var(--muted);border:1px solid var(--line-strong)}
+.rv-t{flex:1;min-width:0;font-size:.88rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-a{font-family:var(--mono);font-size:.78rem;white-space:nowrap;color:var(--muted)}
+.rv-body{padding:16px}
+.rv-body .opt{cursor:default}
+.formula{width:100%;border-collapse:collapse;font-size:.88rem}
+.formula td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.formula td:first-child{color:var(--muted);width:34%}
+.formula td:last-child{font-family:var(--mono);font-size:.84rem}
+.tbl-wrap{overflow-x:auto}
+table.rta{border-collapse:collapse;font-size:.82rem;min-width:520px;width:100%}
+table.rta th,table.rta td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+table.rta th{background:var(--surface-2);font-weight:600}
+table.rta td:first-child,table.rta th:first-child{text-align:left}
+details.sheet>summary{cursor:pointer;font-weight:600}
+
+/* ── modal / toast ── */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,12,15,.5)}
+.dialog{width:min(440px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dialog h3{margin:0 0 8px;font-size:1.1rem}
+.dialog .db{color:var(--muted);font-size:.95rem}
+.dialog .da{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.92rem;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+
+@media (max-width:920px){
+  .exam{grid-template-columns:1fr;grid-template-areas:"side" "q"}
+  .side{position:static;display:none}
+  .side.open{display:block;margin-bottom:12px}
+  .navtoggle{display:flex}
+  .start-grid,.res-top{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  main{padding:14px 16px 90px}
+  .card,.qcard{padding:16px;border-radius:14px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top{padding:8px 12px;gap:8px}
+  .brand .bt{display:none}
+  .top-mid{font-size:.78rem}
+  .timer .tl{display:none}
+  .pstrip{padding:0 12px}
+  .stem,.ask{font-size:1.02rem}
+  .opt{padding:10px 11px;gap:10px}
+  .elim-btn{flex-basis:34px}
+  .score{flex-direction:column;align-items:flex-start}
+  .stats,.dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qbar .btn{padding:10px 12px}
+  .rv-t{display:none}
+  .ngrid{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media print{.top,.pstrip,.filters,.actions{display:none}details.rv{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="homeBtn" type="button" aria-label="หน้าแรก">
+    <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="bt">KUB II <b>Mock Exam</b></span>
+  </button>
+  <div class="top-mid" id="topMid"></div>
+  <div class="top-right">
+    <div class="timer hidden" id="timer" aria-live="off"><span class="tl" id="timerLabel">เหลือเวลา</span><span class="tv" id="timerVal">50:00</span></div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="สลับธีมสว่าง/มืด" title="สลับธีม"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="pstrip hidden" id="pstrip" aria-hidden="true"></div>
+
+<main>
+  <section class="view" id="vStart"></section>
+  <section class="view" id="vExam"></section>
+  <section class="view" id="vResult"></section>
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="dialog">
+    <h3 id="mTitle"></h3>
+    <div class="db" id="mBody"></div>
+    <div class="da"><button class="btn ghost" id="mCancel" type="button"></button><button class="btn primary" id="mOk" type="button"></button></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+/* KUB II Mock Exam — question bank
+ * Lec 1: Metabolic disturbance & renal tubular acidosis (24 ข้อ)
+ * Lec 2: Approach to glomerular diseases (16 ข้อ)
+ * ok = correct option, no = 4 distractors, at = letter where the correct option is placed.
+ * Text fields support **bold**. Everything else is escaped.
+ */
+window.KUB_LECS = {
+  1: { code: 'Lec 1', name: 'Metabolic disturbance & Renal tubular acidosis', short: 'Metabolic & RTA' },
+  2: { code: 'Lec 2', name: 'Approach to glomerular diseases', short: 'Glomerular diseases' }
+};
+
+window.KUB_TOPICS = {
+  abg:   { lec: 1, th: 'สรีรวิทยากรด-ด่าง & การชดเชย (ABG)',
+           tip: 'ทวน 4 steps และสูตรชดเชย: Winter\'s (PCO₂ = 1.5×HCO₃⁻ + 8 ± 2) · resp. acidosis ↑HCO₃⁻ 1 (acute) / 3.5–5 (chronic) ต่อ PCO₂ 10 · resp. alkalosis ↓2 / ↓4–5 · met. alkalosis PCO₂ ↑0.7 ต่อ HCO₃⁻ 1 · และจำว่า NH₄⁺ คือตัวหลักของ net acid excretion' },
+  ag:    { lec: 1, th: 'Anion gap, albumin & ΔAG/ΔHCO₃⁻',
+           tip: 'ฝึกคำนวณ AG = Na⁺ − (Cl⁻ + HCO₃⁻) ให้เร็ว แก้ albumin (+2.5 ต่อ albumin ที่ลด 1 g/dL) แล้วคิด ΔAG/ΔHCO₃⁻: < 1 = HAGMA + NAGMA · 1–2 = HAGMA เดี่ยว · > 2 = HAGMA + met. alkalosis' },
+  uag:   { lec: 1, th: 'Normal AG acidosis: UAG / UOG',
+           tip: 'UAG = U-Na⁺ + U-K⁺ − U-Cl⁻ · ลบ = ขับ NH₄⁺ ดี (GI loss) · บวก = ไตขับ NH₄⁺ ไม่ได้ (dRTA, type 4) · ข้อจำกัด: hippurate (toluene), ketone, HCO₃⁻ ในปัสสาวะ → ใช้ UOG (NH₄⁺ ≈ UOG/2)' },
+  rta:   { lec: 1, th: 'Renal tubular acidosis (type 1, 2, 4)',
+           tip: 'ท่องตาราง Investigation of RTA (slide 41): K⁺ · urine pH · U–B PCO₂ · FEHCO₃⁻ ของ classic / voltage / back-leak dRTA, pRTA และ type 4 + สาเหตุหลัก (Sjögren, myeloma, amphotericin B, DM + ACEI/NSAID, obstruction)' },
+  hagma: { lec: 1, th: 'High AG acidosis & สารพิษ',
+           tip: 'จับ clue เฉพาะ: OG > 25 → toxic alcohol · Ca-oxalate → ethylene glycol · ตามัว → methanol · tinnitus + resp. alkalosis → salicylate · paracetamol + ขาดสารอาหาร → pyroglutamic · short bowel → D-lactic · AKA → ตรวจ β-OHB' },
+  alk:   { lec: 1, th: 'Metabolic alkalosis & mineralocorticoid excess',
+           tip: 'เดิน algorithm: urine Cl⁻ (< 20 = Cl-responsive) → urine K⁺ → BP → renin → aldosterone · Bartter = hypercalciuria vs Gitelman = hypocalciuria + hypoMg · PA (aldo ↑) / GRA (อายุน้อย + ครอบครัว + CVA) / AME (aldo ↓, licorice)' },
+  gfb:   { lec: 2, th: 'โครงสร้าง GFB, ยีน & ตำแหน่ง deposit',
+           tip: 'ทวน GFB 3 ชั้น + ยีน (NPHS1 congenital NS, NPHS2 SRNS, ACTN4/TRPC6/CD2AP/INF2 FSGS, WT1, LMX1B, LAMB2, COL4A3-5 Alport) และ subendothelial → nephritic / subepithelial → nephrotic / crescent จาก parietal epithelial cell' },
+  sign:  { lec: 2, th: 'อาการแสดง: บวม, proteinuria, hematuria, lipiduria',
+           tip: 'ทวน underfill vs overfill · dipstick ไวต่อ albumin ไม่เห็น light chain (PCR >> ACR) · glomerular hematuria = acanthocyte ≥ 5%, dysmorphic > 50%, RBC cast · oval fat body / Maltese cross' },
+  synd:  { lec: 2, th: 'Glomerular syndromes & การส่งตรวจเร่งด่วน',
+           tip: 'ท่องนิยาม syndrome + time frame (AGN ~2 wk · RPGN 2 wk–3 mo · CGN > 3 mo) · asymptomatic proteinuria: repeat UA 2–3 ครั้ง แยก transient (functional, orthostatic) vs persistent (overflow, tubular, glomerular) · RPGN/pulmonary–renal → ANCA + anti-GBM ด่วน' },
+  ns:    { lec: 2, th: 'โรคใน nephrotic syndrome (MCD / FSGS / MN / amyloid)',
+           tip: 'จำตาราง onset · severity · hematuria · steroid response และ associations: MCD–NSAIDs/Hodgkin · FSGS–HIV/heroin/pamidronate/obesity · MN–SLE/HBV/solid cancer/anti-PLA2R · amyloid–myeloma/chronic inflammation · complication: RVT ใน MN' },
+  dkd:   { lec: 2, th: 'Diabetic kidney disease & SGLT2i',
+           tip: 'จำ atypical features ที่ต้อง biopsy (eGFR ลดเร็ว, NS ฉับพลัน, active sediment, ไม่มี retinopathy / T1DM < 5 ปี) และกลไก SGLT2i: restore TGF → afferent constriction → ↓ glomerular pressure → eGFR dip ช่วงแรก' }
+};
+
+window.KUB_QUESTIONS = [
+/* ───────────────────────── LEC 1 · Metabolic disturbance & RTA ───────────────────────── */
+{
+  id: 'L1-01', lec: 1, topic: 'abg', y: 2, at: 'D',
+  stem: `A healthy 25-year-old volunteer ingests ammonium chloride (NH₄Cl) daily for 5 days to induce a chronic metabolic acidosis.`,
+  labs: [],
+  q: `Compared with baseline, which renal adaptation accounts for MOST of the rise in his net acid excretion?`,
+  ok: { t: `Increased proximal ammoniagenesis with urinary NH₄⁺ excretion`,
+        n: `ถูก — acidosis (และ hypokalemia) กระตุ้น glutaminase: glutamine → NH₄⁺ + HCO₃⁻ ใหม่ จากนั้น NH₄⁺ ถูก recycle ผ่าน TAL/medullary interstitium แล้วถูกดักเป็น NH₄⁺ ใน collecting duct — เป็นระบบเดียวที่ขยายกำลังได้หลายเท่า` },
+  no: [
+    { t: `Excretion of free H⁺ ions, lowering urine pH to about 3.5`,
+      n: `ผิด — urine pH ต่ำสุดที่ไตทำได้ ≈ 4.5 และที่ pH 4.5 มี H⁺ อิสระเพียง ~0.03 mmol/L จึงขับกรดวันละ 50–100 mEq ไม่ได้ ต้องพึ่ง urinary buffer` },
+    { t: `Increased titratable acid excretion as H₂PO₄⁻ buffered by filtered phosphate`,
+      n: `เพิ่มได้น้อย — titratable acid ถูกจำกัดด้วยปริมาณ phosphate ที่กรอง/ขับต่อวัน (slide 15)` },
+    { t: `Increased HCO₃⁻ secretion by type B intercalated cells via pendrin`,
+      n: `ทิศตรงข้าม — type B IC ขับ HCO₃⁻ เพื่อกำจัด alkali load` },
+    { t: `Reduced reabsorption of filtered HCO₃⁻ in the proximal tubule`,
+      n: `ถ้าดูดกลับ HCO₃⁻ ลดลง = เสียด่าง → NAE ลดลง (NAE = TA + NH₄⁺ − HCO₃⁻) และเป็นกลไกของ proximal RTA` }
+  ],
+  why: `ไตคุมกรด-ด่างด้วย 2 งาน: **reclaim filtered HCO₃⁻ (~4,300 mEq/day)** และ **ขับ non-volatile acid 50–100 mEq/day** ในรูป titratable acid (HPO₄²⁻ + H⁺ → H₂PO₄⁻) และ NH₄⁺ โดย **NAE = TA + NH₄⁺ − urinary HCO₃⁻** ภาวะปกติ NH₄⁺ ≈ 2/3 และ TA ≈ 1/3 ของ NAE แต่เมื่อให้ NH₄Cl (slide 16) NAE เพิ่มเป็น ~270 mEq/day ซึ่งเกือบทั้งหมดมาจาก **NH₄⁺ (~240)** เพราะ ammoniagenesis ปรับเพิ่มได้มาก ขณะที่ TA ถูกจำกัดด้วย phosphate`,
+  key: [
+    `NAE = TA + NH₄⁺ − HCO₃⁻ · ปกติ NH₄⁺ : TA ≈ 2 : 1`,
+    `Chronic acid load → **NH₄⁺** คือตัวปรับหลัก (glutamine → NH₄⁺ + new HCO₃⁻)`,
+    `Ammoniagenesis ↑ ใน acidosis & hypokalemia · ↓ ใน hyperkalemia (อธิบาย type 4 RTA)`,
+    `Urine pH ต่ำสุด ≈ 4.5 — H⁺ อิสระมีบทบาทน้อยมาก`
+  ],
+  ref: `Slides 12–16 · Renal regulation, Proximal acidification, Acid load & NAE`
+},
+{
+  id: 'L1-02', lec: 1, topic: 'abg', y: 3, at: 'B', calc: true,
+  stem: `A 67-year-old man with severe pneumonia and septic shock is drowsy and breathing shallowly.`,
+  labs: [`ABG: pH 7.10, PCO₂ 40 mmHg, HCO₃⁻ 12 mmol/L`, `Na⁺ 138, Cl⁻ 100 mmol/L; albumin 4.0 g/dL`],
+  q: `Which is the most accurate acid–base diagnosis?`,
+  ok: { t: `High anion gap metabolic acidosis with concomitant respiratory acidosis`,
+        n: `ถูก — PCO₂ 40 สูงกว่าค่าที่คาด (24–28) → มี respiratory acidosis ร่วม (ซึม หายใจตื้น/respiratory fatigue)` },
+  no: [
+    { t: `High anion gap metabolic acidosis with appropriate respiratory compensation`,
+      n: `ถ้าชดเชยเหมาะสม PCO₂ ต้องอยู่ 24–28 mmHg แต่วัดได้ 40` },
+    { t: `High anion gap metabolic acidosis with concomitant respiratory alkalosis`,
+      n: `respiratory alkalosis ร่วม = PCO₂ ต่ำกว่าที่คาด (< 24) ตรงข้ามกับเคสนี้` },
+    { t: `Normal anion gap metabolic acidosis with concomitant respiratory acidosis`,
+      n: `AG = 138 − (100 + 12) = 26 สูง (ปกติ 12 ± 2) จึงไม่ใช่ normal AG` },
+    { t: `Primary respiratory acidosis with metabolic compensation`,
+      n: `primary resp. acidosis ต้องมี PCO₂ > 40 และ HCO₃⁻ เพิ่มขึ้น แต่เคสนี้ HCO₃⁻ ต่ำมาก → primary เป็น metabolic` }
+  ],
+  why: `Step 1: pH 7.10 + HCO₃⁻ ต่ำ → **primary metabolic acidosis** · Step 2 Winter's: expected PCO₂ = 1.5 × 12 + 8 ± 2 = **26 ± 2 (24–28)** → PCO₂ จริง 40 สูงกว่า = **respiratory acidosis ร่วม** · Step 3: AG = 138 − (100 + 12) = **26** → high AG (น่าจะ lactic acidosis จาก shock) · ข้อสังเกต: PCO₂ "ปกติ" 40 ในคนที่ HCO₃⁻ 12 ถือว่าผิดปกติ เพราะควรหายใจเร็วชดเชย`,
+  key: [
+    `Winter's formula: expected PCO₂ = **1.5 × HCO₃⁻ + 8 ± 2**`,
+    `PCO₂ สูงกว่าที่คาด → resp. acidosis ร่วม · ต่ำกว่า → resp. alkalosis ร่วม`,
+    `ทำ 4 steps เสมอ: primary process → compensation → AG (แก้ albumin) → ΔAG/ΔHCO₃⁻`
+  ],
+  ref: `Slides 23–25 · Calculations, Stepwise approach`
+},
+{
+  id: 'L1-03', lec: 1, topic: 'abg', y: 2, at: 'A', calc: true,
+  stem: `A 24-year-old man is brought to the emergency department after an intravenous heroin overdose. His respiratory rate is 6/min. He has no prior lung disease.`,
+  labs: [`ABG: pH 7.21, PCO₂ 70 mmHg, HCO₃⁻ 27 mmol/L`],
+  q: `Which interpretation is correct?`,
+  ok: { t: `Acute respiratory acidosis with appropriate compensation`,
+        n: `ถูก — acute: HCO₃⁻ ↑ 1 ต่อ PCO₂ ↑ 10 → 24 + 3 = 27 ตรงกับค่าจริง` },
+  no: [
+    { t: `Chronic respiratory acidosis with appropriate compensation`,
+      n: `chronic: HCO₃⁻ ↑ 3.5–5 ต่อ PCO₂ 10 → ควรเป็น ~34–39 mmol/L และต้องใช้เวลาให้ไตปรับหลายวัน` },
+    { t: `Acute respiratory acidosis with concomitant metabolic acidosis`,
+      n: `ถ้ามี metabolic acidosis ร่วม HCO₃⁻ จะต่ำกว่า 27` },
+    { t: `Acute respiratory acidosis with concomitant metabolic alkalosis`,
+      n: `ถ้ามี metabolic alkalosis ร่วม HCO₃⁻ จะสูงกว่า 27 ชัดเจน` },
+    { t: `Primary metabolic alkalosis with respiratory compensation`,
+      n: `pH 7.21 = acidemia จึงไม่ใช่ primary alkalosis และ PCO₂ 70 เกิน limit การชดเชยของ met. alkalosis (~55)` }
+  ],
+  why: `pH ↓ + PCO₂ ↑ → **primary respiratory acidosis** · ΔPCO₂ = 70 − 40 = 30 mmHg · **Acute**: HCO₃⁻ ↑ 1 ต่อ 10 → 24 + 3 = **27** ✓ (มีแค่ cellular buffering ไตยังไม่ทันปรับ) · Chronic จะได้ 34–39 · บริบท opioid overdose = hypoventilation เฉียบพลัน`,
+  key: [
+    `Resp. acidosis: acute ↑HCO₃⁻ **1** · chronic ↑**3.5–5** ต่อ PCO₂ ↑10`,
+    `Resp. alkalosis: acute ↓HCO₃⁻ **2** · chronic ↓**4–5** ต่อ PCO₂ ↓10`,
+    `Met. alkalosis: PCO₂ ↑ ~0.6–0.7 ต่อ HCO₃⁻ ↑1 (limit PCO₂ ~55)`,
+    `เลือกสูตร acute/chronic จาก "เวลา" ของภาวะปัจจุบัน ไม่ใช่แค่ว่าเป็นโรคปอดมานาน`
+  ],
+  ref: `Slide 24 · Calculations (Table 16.1) · เอกสารคำสอน ตารางที่ 1`
+},
+{
+  id: 'L1-04', lec: 1, topic: 'abg', y: 2, at: 'E',
+  stem: `A 29-year-old woman at 30 weeks' gestation is asymptomatic. BP 110/70 mmHg. Routine chemistry is shown.`,
+  labs: [`Na⁺ 137, K⁺ 3.9, Cl⁻ 109, total CO₂ 18 mmol/L; creatinine 0.5 mg/dL`],
+  q: `What is the most appropriate next step in interpreting the low total CO₂?`,
+  ok: { t: `Obtain an ABG to see whether the low HCO₃⁻ is compensation for chronic respiratory alkalosis`,
+        n: `ถูก — algorithm ของ low serum HCO₃⁻ เริ่มที่ ABG เพื่อตัด chronic respiratory alkalosis ก่อนเสมอ` },
+  no: [
+    { t: `Calculate the urine anion gap to distinguish diarrhea from renal tubular acidosis`,
+      n: `ข้ามขั้น — UAG ใช้หลังยืนยันแล้วว่าเป็น normal AG metabolic acidosis` },
+    { t: `Start oral sodium bicarbonate to keep total CO₂ above 22 mmol/L during pregnancy`,
+      n: `ถ้า HCO₃⁻ ต่ำเพราะชดเชย resp. alkalosis การให้ด่างจะทำให้ alkalemia แย่ลง` },
+    { t: `Perform a bicarbonate loading test to measure the fractional excretion of HCO₃⁻`,
+      n: `เป็นการตรวจยืนยัน proximal RTA ซึ่งยังไม่มีข้อบ่งชี้ เพราะยังไม่รู้ด้วยซ้ำว่าเป็น metabolic acidosis` },
+    { t: `Measure serum lactate and β-hydroxybutyrate to look for unmeasured anions`,
+      n: `AG = 137 − (109 + 18) = 10 ปกติ และผู้ป่วยไม่มีอาการ จึงไม่มีเหตุให้หา unmeasured anion` }
+  ],
+  why: `Low serum HCO₃⁻ (total CO₂) แปลได้ 2 แบบ: **primary metabolic acidosis** หรือ **การชดเชย chronic respiratory alkalosis** (ไตลด HCO₃⁻ 4–5 ต่อ PCO₂ ↓10) — slide 32 จึงเริ่ม algorithm ด้วย "check ABG to exclude chronic respiratory alkalosis" ก่อนคำนวณ AG/UAG · หญิงตั้งครรภ์มี progesterone กระตุ้นการหายใจ → chronic respiratory alkalosis (PCO₂ ~30) เป็นภาวะปกติของการตั้งครรภ์`,
+  key: [
+    `Low HCO₃⁻ ≠ metabolic acidosis เสมอไป — ดู pH/PCO₂ จาก ABG ก่อน`,
+    `ABG + electrolyte ต้องเจาะ **พร้อมกัน**`,
+    `สาเหตุ chronic resp. alkalosis: pregnancy, cirrhosis, high altitude, early sepsis, salicylate`
+  ],
+  ref: `Slide 32 · Assessment of low serum HCO₃⁻`
+},
+{
+  id: 'L1-05', lec: 1, topic: 'ag', y: 3, at: 'C', calc: true,
+  stem: `A 52-year-old man with decompensated alcoholic cirrhosis presents with fever and hypotension.`,
+  labs: [`Na⁺ 134, Cl⁻ 103, HCO₃⁻ 19 mmol/L; albumin 2.0 g/dL`, `ABG: pH 7.32, PCO₂ 38 mmHg`],
+  q: `Which statement best interprets these data?`,
+  ok: { t: `High anion gap metabolic acidosis masked by hypoalbuminemia (corrected AG ≈ 17)`,
+        n: `ถูก — corrected AG = 12 + 2.5 × (4 − 2) = 17 → high AG` },
+  no: [
+    { t: `Normal anion gap metabolic acidosis; the next step is the urine anion gap`,
+      n: `measured AG = 12 ดูปกติ แต่ยังไม่ได้แก้ albumin` },
+    { t: `Corrected AG ≈ 12.5 using 0.25 × (4 − albumin), so the acidosis is hyperchloremic`,
+      n: `ใช้ตัวคูณผิดหน่วย — 0.25 ใช้กับ albumin หน่วย g/L (40 − alb) ถ้า albumin เป็น g/dL ต้องใช้ 2.5` },
+    { t: `Metabolic acidosis with concomitant respiratory acidosis`,
+      n: `Winter's = 1.5 × 19 + 8 ± 2 = 34.5–38.5 → PCO₂ 38 อยู่ในช่วง = ชดเชยเหมาะสม` },
+    { t: `Primary respiratory alkalosis with renal compensation`,
+      n: `pH 7.32 = acidemia → primary process เป็น acidosis` }
+  ],
+  why: `Measured AG = 134 − (103 + 19) = **12** (ดูปกติ) · albumin เป็น unmeasured anion หลัก — albumin ลด 1 g/dL ทำให้ AG ลด ~2.5 · **Corrected AG = 12 + 2.5 × (4 − 2.0) = 17** → high AG metabolic acidosis (sepsis + ตับเสีย → lactate ↑ ทั้งจากการสร้างเพิ่มและกำจัดลด) · Winter's = 36.5 ± 2 → PCO₂ 38 เหมาะสม`,
+  key: [
+    `Corrected AG = measured AG + **2.5 × (4 − albumin g/dL)** หรือ + 0.25 × (40 − albumin g/L)`,
+    `Hypoalbuminemia (cirrhosis, nephrotic, sepsis) "ซ่อน" high AG acidosis ได้`,
+    `AG = Na⁺ − (Cl⁻ + HCO₃⁻) · ปกติ 12 ± 2`
+  ],
+  ref: `Slide 26 · Anion gap · เอกสารคำสอน หัวข้อ 3`
+},
+{
+  id: 'L1-06', lec: 1, topic: 'ag', y: 3, at: 'D', calc: true,
+  stem: `A 23-year-old woman with type 1 diabetes has had persistent vomiting for 3 days. Serum ketones are strongly positive and glucose is 480 mg/dL.`,
+  labs: [`Na⁺ 140, Cl⁻ 90, HCO₃⁻ 14 mmol/L`, `ABG: pH 7.31, PCO₂ 29 mmHg`, `(Reference values: AG 12, HCO₃⁻ 24)`],
+  q: `Which best describes her acid–base status?`,
+  ok: { t: `High anion gap metabolic acidosis plus metabolic alkalosis`,
+        n: `ถูก — ΔAG/ΔHCO₃⁻ = 24/10 = 2.4 (> 2) → HCO₃⁻ ลดน้อยกว่าที่ควร เพราะอาเจียนเติมด่าง` },
+  no: [
+    { t: `Pure high anion gap metabolic acidosis`,
+      n: `ratio 2.4 ไม่ได้อยู่ในช่วง 1–2` },
+    { t: `High anion gap plus normal anion gap metabolic acidosis`,
+      n: `ต้องได้ ratio < 1` },
+    { t: `High anion gap metabolic acidosis plus respiratory acidosis`,
+      n: `Winter's = 1.5 × 14 + 8 = 29 ± 2 → PCO₂ 29 พอดี ไม่มี resp. disorder ร่วม` },
+    { t: `High anion gap metabolic acidosis plus respiratory alkalosis`,
+      n: `PCO₂ อยู่ในช่วงที่คาดเช่นกัน` }
+  ],
+  why: `AG = 140 − (90 + 14) = **36** → ΔAG = 36 − 12 = 24 · ΔHCO₃⁻ = 24 − 14 = 10 → **ΔAG/ΔHCO₃⁻ = 2.4 (> 2)** แปลว่า HCO₃⁻ ลดลง "น้อยกว่า" กรดที่เพิ่ม → มี **metabolic alkalosis** ซ้อน (อาเจียนเสีย HCl, Cl⁻ ต่ำ 90 สนับสนุน) · Winter's 29 ± 2 = PCO₂ จริง → ไม่มี resp. disorder`,
+  key: [
+    `ΔAG/ΔHCO₃⁻ **< 1**: HAGMA + NAGMA (หรือ chronic resp. alkalosis เดิม)`,
+    `**1–2**: HAGMA เดี่ยว`,
+    `**> 2**: HAGMA + metabolic alkalosis (หรือ chronic resp. acidosis เดิม)`,
+    `Clue: DKA + vomiting / NG suction → ratio สูง`
+  ],
+  ref: `Slides 30–31 · ΔAG/ΔHCO₃⁻`
+},
+{
+  id: 'L1-07', lec: 1, topic: 'ag', y: 3, at: 'B', calc: true,
+  stem: `A 45-year-old man has had profuse watery diarrhea for 2 days and is now hypotensive; serum lactate is 5 mmol/L.`,
+  labs: [`Na⁺ 135, Cl⁻ 110, HCO₃⁻ 8 mmol/L; albumin 4.0 g/dL`, `ABG: pH 7.22, PCO₂ 20 mmHg`],
+  q: `Which best describes his acid–base status?`,
+  ok: { t: `Mixed high anion gap and normal anion gap metabolic acidosis`,
+        n: `ถูก — ΔAG/ΔHCO₃⁻ = 5/16 ≈ 0.3 (< 1) = lactic acidosis + diarrhea` },
+  no: [
+    { t: `Pure high anion gap metabolic acidosis from lactate`,
+      n: `ratio 0.3 < 1 → ไม่ใช่ HAGMA เดี่ยว` },
+    { t: `High anion gap metabolic acidosis with metabolic alkalosis`,
+      n: `จะได้ ratio > 2` },
+    { t: `Normal anion gap metabolic acidosis with respiratory acidosis`,
+      n: `AG = 17 สูง และ PCO₂ 20 = ค่าที่คาดพอดี (1.5 × 8 + 8 = 20)` },
+    { t: `Normal anion gap metabolic acidosis with respiratory alkalosis`,
+      n: `PCO₂ ตรงตาม Winter's จึงไม่มี resp. alkalosis ร่วม และ AG สูง` }
+  ],
+  why: `AG = 135 − (110 + 8) = **17** → ΔAG = 5 · ΔHCO₃⁻ = 24 − 8 = 16 → **ratio ≈ 0.31 (< 1)** HCO₃⁻ ลดมากกว่าที่ anion เพิ่ม → มี **HCO₃⁻ loss แบบ hyperchloremic (diarrhea)** ร่วมกับ **lactic acidosis (shock)** · Winter's = 20 ± 2 → appropriate`,
+  key: [
+    `Diarrhea = NAGMA (เสีย HCO₃⁻ ทาง GI, Cl⁻ สูงแทน)`,
+    `Diarrhea + shock → NAGMA + HAGMA → ratio < 1`,
+    `Ratio เชื่อถือไม่ได้เมื่อ ΔHCO₃⁻ ใกล้ศูนย์ หรือ baseline AG/HCO₃⁻ ผิดปกติ`
+  ],
+  ref: `Slides 30–31 · ΔAG/ΔHCO₃⁻`
+},
+{
+  id: 'L1-08', lec: 1, topic: 'uag', y: 3, at: 'E', calc: true,
+  stem: `A 26-year-old fashion model complains of fatigue and muscle weakness. She denies vomiting or diarrhea and says she takes no medications. BP 100/60 mmHg. Urine glucose is negative; serum phosphate and uric acid are normal.`,
+  labs: [`Serum: Na⁺ 136, K⁺ 2.8, Cl⁻ 115, HCO₃⁻ 14 mmol/L; pH 7.31, PCO₂ 29`, `Urine: pH 5.8, Na⁺ 35, K⁺ 25, Cl⁻ 95 mmol/L`],
+  q: `What is the most likely diagnosis?`,
+  ok: { t: `Surreptitious laxative abuse`,
+        n: `ถูก — normal AG + hypoK + UAG ลบ (−35) = ไตขับ NH₄⁺ ได้ดี → เสีย HCO₃⁻ ทาง GI` },
+  no: [
+    { t: `Classic distal (type 1) RTA`,
+      n: `dRTA ขับ NH₄⁺ ไม่ได้ → UAG ต้องเป็นบวก` },
+    { t: `Proximal (type 2) RTA`,
+      n: `pRTA ก็อาจมี UAG ลบได้ — แต่ไม่มีลักษณะ Fanconi (glucose/phosphate/uric ปกติ) หรือยา CA inhibitor และบริบทชี้ GI loss · จำ: UAG แยก diarrhea กับ pRTA โดยลำพังไม่ได้` },
+    { t: `Type 4 RTA`,
+      n: `type 4 ต้องมี hyperkalemia` },
+    { t: `Gitelman syndrome`,
+      n: `Gitelman = hypokalemic metabolic ALKALOSIS ไม่ใช่ acidosis` }
+  ],
+  why: `AG = 136 − (115 + 14) = **7** → normal AG (hyperchloremic) acidosis + hypokalemia · **UAG = (35 + 25) − 95 = −35** → ลบ แปลว่ามี NH₄⁺ (cation ที่ไม่ได้วัด) ถูกขับคู่ Cl⁻ มาก = ไตตอบสนองต่อกรดดี → สาเหตุนอกไต (GI HCO₃⁻ loss) · ปฏิเสธท้องเสีย + อาชีพที่กังวลน้ำหนัก → laxative abuse · urine pH 5.8 ไม่ได้ชี้ dRTA เพราะ diarrhea/hypokalemia ทำให้ NH₃ มาก buffer H⁺ ได้ urine pH จึงไม่ต่ำมาก`,
+  key: [
+    `UAG = (U-Na⁺ + U-K⁺) − U-Cl⁻ = surrogate ของ urine NH₄⁺`,
+    `UAG **ลบ** (−20 ถึง −50) → NH₄⁺ ขับดี → GI loss · UAG **บวก** → renal (dRTA, type 4)`,
+    `ข้อจำกัด: ketonuria, bicarbonaturia, hippurate (toluene)`
+  ],
+  ref: `Slides 28, 32 · Urine anion gap, Assessment of low HCO₃⁻`
+},
+{
+  id: 'L1-09', lec: 1, topic: 'uag', y: 2, at: 'A', calc: true,
+  stem: `A 19-year-old man who works in a paint shop admits to recreational glue sniffing. He presents with profound weakness.`,
+  labs: [`Serum: Na⁺ 135, K⁺ 2.4, Cl⁻ 112, HCO₃⁻ 13 mmol/L; pH 7.28`, `Urine: Na⁺ 60, K⁺ 40, Cl⁻ 40 mmol/L; urine osmolal gap 230 mOsm/kg`],
+  q: `Which best explains his POSITIVE urine anion gap?`,
+  ok: { t: `NH₄⁺ is being excreted with hippurate, an unmeasured anion, rather than with chloride`,
+        n: `ถูก — UOG 230 บอกว่าขับ NH₄⁺ สูงมาก (≈ 115 mmol/L) แต่จับคู่กับ hippurate แทน Cl⁻ จึงไม่สะท้อนใน UAG` },
+  no: [
+    { t: `A distal H⁺-secretory defect in α-intercalated cells with markedly reduced NH₄⁺ excretion`,
+      n: `UOG 230 (> 100) = ขับ NH₄⁺ salts มาก ขัดกับ dRTA ที่ NH₄⁺ ต่ำ` },
+    { t: `Massive bicarbonaturia from a proximal reabsorptive defect`,
+      n: `ไม่มีหลักฐาน Fanconi และ bicarbonaturia ไม่อธิบาย UOG ที่สูงมาก` },
+    { t: `Hyperkalemia suppressing proximal ammoniagenesis`,
+      n: `ผู้ป่วย K⁺ 2.4 — hypokalemia กลับกระตุ้น ammoniagenesis` },
+    { t: `Laboratory error, because the urine osmolal gap cannot exceed 100 mOsm/kg`,
+      n: `UOG > 100 เกิดได้จริงเมื่อขับ NH₄⁺ salts เพิ่ม` }
+  ],
+  why: `UAG = (60 + 40) − 40 = **+60** ดูเหมือนไตขับ NH₄⁺ ไม่ได้ แต่ **UOG 230 → NH₄⁺ ≈ UOG/2 ≈ 115** สูงมาก · **Toluene → hippuric acid → H⁺ + hippurate⁻**: hippurate ถูกขับทางไตเร็ว (serum AG จึงอาจปกติ) และ NH₄⁺ ถูกขับคู่กับ hippurate แทน Cl⁻ → UAG บวกหลอก · hypoK เกิดจาก Na⁺-hippurate ไปถึง CD มาก (↑ flow) + volume depletion → ↑ aldosterone`,
+  key: [
+    `Toluene (glue sniffing): NAGMA + hypoK ที่ "เลียนแบบ" dRTA (อาจเป็น normal, high หรือ mixed AG)`,
+    `UAG บวกหลอกเมื่อมี unmeasured anion ในปัสสาวะ (hippurate, ketoanion, HCO₃⁻)`,
+    `UOG = measured − calculated urine osm · **NH₄⁺ ≈ UOG/2** · UOG > 100 = ขับ NH₄⁺ ดี`
+  ],
+  ref: `Slides 29, 41–42 · Urine osmolal gap, Toluene`
+},
+{
+  id: 'L1-10', lec: 1, topic: 'rta', y: 3, at: 'C',
+  stem: `A 40-year-old woman with 2 years of dry eyes and dry mouth presents with progressive flaccid weakness. Renal ultrasound shows bilateral medullary nephrocalcinosis.`,
+  labs: [`Serum: Na⁺ 138, K⁺ 2.5, Cl⁻ 116, HCO₃⁻ 14 mmol/L; pH 7.29, PCO₂ 29`, `Urine: pH 6.8, UAG +18 mmol/L, glucose negative`],
+  q: `What is the most likely diagnosis?`,
+  ok: { t: `Classic (hypokalemic) distal type 1 RTA`,
+        n: `ถูก — NAGMA + hypoK + urine pH > 5.5 ขณะ acidosis + UAG บวก + nephrocalcinosis ใน Sjögren` },
+  no: [
+    { t: `Proximal (type 2) RTA as part of Fanconi syndrome`,
+      n: `ไม่มี glycosuria/phosphaturia และ pRTA ที่ HCO₃⁻ ต่ำขนาดนี้ควรทำ urine pH < 5.5 ได้ (ต่ำกว่า threshold)` },
+    { t: `Type 4 RTA`,
+      n: `type 4 → hyperkalemia และ urine pH < 5.5` },
+    { t: `Gitelman syndrome`,
+      n: `metabolic alkalosis + hypoMg + hypocalciuria` },
+    { t: `Bartter syndrome`,
+      n: `metabolic alkalosis — แม้มี hypercalciuria/nephrocalcinosis ได้ แต่ไม่ใช่ acidosis` }
+  ],
+  why: `AG = 138 − 130 = 8 → **normal AG acidosis + hypokalemia + urine pH 6.8** (> 5.5 ทั้งที่ systemic acidosis) + **UAG บวก** (NH₄⁺ ต่ำ) + **nephrocalcinosis** = **classic dRTA** · **Sjögren syndrome** เป็นสาเหตุ acquired ที่สำคัญ (ภูมิคุ้มกันทำลาย/ขาด H⁺-ATPase ใน α-intercalated cell) · hypoK เกิดจาก K⁺ ถูกขับแทน H⁺ + volume depletion → aldosterone`,
+  key: [
+    `Classic dRTA = NAGMA + **hypoK** + urine pH **> 5.5** + UAG บวก + nephrocalcinosis / CaP stone`,
+    `สาเหตุ: **Sjögren**, autoimmune, amphotericin B, toluene, ifosfamide, lithium, obstruction, hypercalciuria`,
+    `Inherited: AE1 (AD, ovalocytosis) · H⁺-ATPase B1 (AR, deafness) · H⁺/K⁺-ATPase (NE Thai, endemic)`
+  ],
+  ref: `Slides 36, 39, 41 · Distal (type 1) RTA`
+},
+{
+  id: 'L1-11', lec: 1, topic: 'rta', y: 2, at: 'E',
+  stem: `A 30-year-old man with untreated classic distal RTA has recurrent kidney stones.`,
+  labs: [],
+  q: `Which set of urinary findings best explains his stone risk?`,
+  ok: { t: `Alkaline urine pH, hypocitraturia and hypercalciuria, favoring calcium phosphate stones`,
+        n: `ถูก — 3 กลไกของ dRTA รวมกันเป็น CaP stone + nephrocalcinosis` },
+  no: [
+    { t: `Persistently acidic urine (pH < 5.0), favoring uric acid stones`,
+      n: `uric acid stone สัมพันธ์กับ urine pH ต่ำ ตรงข้ามกับ dRTA` },
+    { t: `Hypercitraturia with enteric hyperoxaluria, favoring calcium oxalate monohydrate stones in the papillae`,
+      n: `acidosis ทำให้ citrate "ต่ำ" ไม่ใช่สูง` },
+    { t: `Urease-producing infection, favoring struvite stones`,
+      n: `เป็นนิ่วจากการติดเชื้อ ไม่ใช่กลไกหลักของ dRTA` },
+    { t: `Proximal amino acid wasting, favoring cystine stones`,
+      n: `cystinuria เป็นโรคพันธุกรรมของ proximal tubule ไม่เกี่ยวกับ dRTA` }
+  ],
+  why: `dRTA เพิ่มความเสี่ยงนิ่วผ่าน 3 กลไก: (1) **urine pH สูง** ทำให้ calcium phosphate ตกตะกอนง่าย (2) chronic acidosis → proximal tubule ดูดกลับ citrate มาก → **hypocitraturia** (citrate = ตัวยับยั้งนิ่ว) (3) H⁺ ถูก buffer ในกระดูก (CaCO₃, CaHPO₄) → ปล่อย Ca²⁺ → **hypercalciuria** + bone loss → ผลรวม = **CaP stone & medullary nephrocalcinosis**`,
+  key: [
+    `dRTA = **CaP stone** + nephrocalcinosis (alkaline urine + low citrate + high Ca)`,
+    `Chronic acid load → bone buffering → ↑urine Ca, ↓citrate (slide 8)`,
+    `DDx nephrocalcinosis: hyperPTH, dRTA, Bartter, vit D toxicity, oxalosis, papillary necrosis, medullary sponge kidney`
+  ],
+  ref: `Slides 8, 39 · Intracellular buffers, Nephrocalcinosis`
+},
+{
+  id: 'L1-12', lec: 1, topic: 'rta', y: 3, at: 'B',
+  stem: `A 68-year-old man presents with back pain and anemia. Serum protein electrophoresis shows an M-spike.`,
+  labs: [`Serum: Na⁺ 139, K⁺ 3.2, Cl⁻ 113, HCO₃⁻ 16 mmol/L; glucose 95 mg/dL`, `Phosphate 1.8 mg/dL (low); uric acid 1.9 mg/dL (low)`, `Urine: glucose 2+, generalized aminoaciduria, pH 5.2`],
+  q: `Which statement best explains his acid–base disorder and his urine pH?`,
+  ok: { t: `Proximal RTA from light-chain Fanconi syndrome; below the lowered HCO₃⁻ threshold, distal acidification is intact`,
+        n: `ถูก — threshold ลดลง: เมื่อ plasma HCO₃⁻ ต่ำกว่า threshold ใหม่ HCO₃⁻ ไม่รั่วแล้ว distal ปกติจึงทำ urine pH < 5.5 ได้` },
+  no: [
+    { t: `Classic distal RTA; a urine pH of 5.2 effectively rules out a proximal bicarbonate-reabsorption defect`,
+      n: `urine pH < 5.5 "ไม่ได้ตัด" pRTA — ขึ้นกับ plasma HCO₃⁻ เทียบกับ threshold` },
+    { t: `Type 4 RTA; light-chain deposition in the adrenals causes hypoaldosteronism and impaired NH₄⁺ excretion`,
+      n: `type 4 = hyperkalemia แต่ผู้ป่วย K⁺ 3.2` },
+    { t: `Osmotic diuresis from diabetic glycosuria causes urinary bicarbonate loss and a hyperchloremic acidosis`,
+      n: `blood glucose 95 ปกติ → glycosuria เป็น renal glycosuria จาก proximal defect` },
+    { t: `High anion gap acidosis from anionic paraproteins that titrate plasma bicarbonate and acidify the urine`,
+      n: `AG = 139 − 129 = 10 ปกติ (IgG paraprotein เป็น cation ทำให้ AG "ต่ำ" ได้ด้วยซ้ำ)` }
+  ],
+  why: `NAGMA + hypoK + **renal glycosuria** (glucose เลือดปกติ) + **hypophosphatemia + hypouricemia + aminoaciduria** = **Fanconi syndrome → proximal (type 2) RTA** · multiple myeloma (light chain) เป็นสาเหตุ acquired ที่สำคัญในผู้ใหญ่ · pRTA: threshold การดูดกลับ HCO₃⁻ ลดลง (เช่น 24 → 18) — **bicarbonaturic phase**: plasma HCO₃⁻ > threshold → HCO₃⁻ รั่ว urine pH สูง · **steady state**: plasma HCO₃⁻ ต่ำกว่า threshold ใหม่ → ดูดกลับหมด → distal nephron ทำ urine pH < 5.5 ได้`,
+  key: [
+    `pRTA: urine pH < 5.5 ได้ที่ steady state → **ไม่ตัด pRTA**`,
+    `Fanconi = glucose + amino acid + phosphate + uric acid (+ citrate) wasting`,
+    `สาเหตุ pRTA: **MM**, ifosfamide, lead/heavy metal, CA inhibitor (acetazolamide, topiramate), NBCe1 (ocular), CA II (type 1 + 2, osteopetrosis, cerebral calcification)`
+  ],
+  ref: `Slides 33–35 · Proximal (type 2) RTA`
+},
+{
+  id: 'L1-13', lec: 1, topic: 'rta', y: 2, at: 'D',
+  stem: `A 35-year-old woman taking acetazolamide for idiopathic intracranial hypertension has a normal anion gap metabolic acidosis (HCO₃⁻ 17 mmol/L) with hypokalemia.`,
+  labs: [],
+  q: `Which result would best confirm a proximal (type 2) acidification defect?`,
+  ok: { t: `FEHCO₃⁻ > 15% when plasma HCO₃⁻ is raised toward normal by bicarbonate loading`,
+        n: `ถูก — หัวใจของ pRTA คือ HCO₃⁻ wasting ซึ่งเห็นชัดเมื่อ plasma HCO₃⁻ ถูกยกขึ้นเกิน threshold` },
+  no: [
+    { t: `Urine pH < 5.5 after an oral ammonium chloride acid load`,
+      n: `พบได้ทั้งคนปกติและ pRTA (distal ทำงานปกติ) จึงไม่ยืนยัน · NH₄Cl loading ใช้ตรวจ incomplete dRTA` },
+    { t: `Urine–blood PCO₂ gradient < 30 mmHg when the urine is made alkaline by bicarbonate loading`,
+      n: `บ่ง distal H⁺ secretory defect (classic / voltage dRTA)` },
+    { t: `A strongly negative urine anion gap at steady state`,
+      n: `พบได้ทั้ง diarrhea และ pRTA จึงไม่จำเพาะ` },
+    { t: `Urine osmolal gap > 100 mOsm/kg`,
+      n: `บอกว่า NH₄⁺ excretion ดี แต่ไม่ได้ยืนยัน HCO₃⁻ wasting` }
+  ],
+  why: `**FEHCO₃⁻ = (U-HCO₃⁻ × P-Cr) / (P-HCO₃⁻ × U-Cr) × 100** · ทำ **bicarbonate loading** ให้ plasma HCO₃⁻ เข้าใกล้ปกติ (สูงกว่า threshold) → **FEHCO₃⁻ > 15%** สนับสนุน pRTA · ถ้าตรวจขณะ plasma HCO₃⁻ ยังต่ำกว่า threshold จะไม่เห็น wasting · acetazolamide = carbonic anhydrase inhibitor → ลด proximal HCO₃⁻ reabsorption`,
+  key: [
+    `Confirm pRTA: **FEHCO₃⁻ > 15%** ระหว่าง HCO₃⁻ loading`,
+    `Confirm secretory dRTA: **U–B PCO₂ < 30** · NH₄Cl loading → incomplete dRTA`,
+    `ให้ HCO₃⁻ ใน pRTA → K⁺ loss มากขึ้น ต้องติดตาม K⁺`
+  ],
+  ref: `Slides 35, 41 · Proximal RTA, Investigation of RTA`
+},
+{
+  id: 'L1-14', lec: 1, topic: 'rta', y: 3, at: 'A',
+  stem: `A 66-year-old man with 15 years of type 2 diabetes and CKD (eGFR 38 mL/min/1.73 m²) takes enalapril and frequently uses ibuprofen for knee pain.`,
+  labs: [`Na⁺ 137, K⁺ 6.2, Cl⁻ 112, HCO₃⁻ 17 mmol/L; urine pH 5.1`, `Plasma renin and aldosterone: both low`],
+  q: `Which mechanism best explains his acidosis despite a urine pH of 5.1?`,
+  ok: { t: `Hyperkalemia and aldosterone deficiency reduce ammoniagenesis and NH₄⁺ excretion`,
+        n: `ถูก — H⁺ pump ยังทำงาน (urine pH ต่ำได้) แต่ "ปริมาณ" NH₄⁺ ที่ขับไม่พอ` },
+  no: [
+    { t: `Failure of the H⁺-ATPase in α-intercalated cells, preventing acidification of the urine below pH 5.5`,
+      n: `ถ้า H⁺ pump เสีย urine pH จะ > 5.5 แต่เคสนี้ 5.1` },
+    { t: `Proximal bicarbonate wasting with FEHCO₃⁻ > 15%`,
+      n: `pRTA มัก hypokalemia ไม่ใช่ hyperkalemia` },
+    { t: `Back-leak of secreted H⁺ across a damaged collecting duct`,
+      n: `back-leak (amphotericin B) → hypokalemia และ urine pH > 5.5` },
+    { t: `Gastrointestinal bicarbonate loss due to NSAID gastropathy`,
+      n: `ไม่มีท้องเสีย และ GI loss ให้ hypokalemia ไม่ใช่ hyperK` }
+  ],
+  why: `**Hyperkalemic NAGMA** (AG = 137 − 129 = 8) ใน DM + CKD + NSAID + ACEI = **type 4 RTA (hyporeninemic hypoaldosteronism)** · กลไก: (1) aldosterone ต่ำ → H⁺/K⁺ secretion ใน CD ลด (2) **hyperkalemia ยับยั้ง ammoniagenesis** ที่ proximal tubule และแย่งตำแหน่ง NH₄⁺ ที่ NKCC2 ใน TAL → NH₄⁺ excretion ต่ำ · H⁺ pump ยังทำงาน → **urine pH < 5.5 ได้** จึงห้ามตัด type 4 จาก urine pH ต่ำ`,
+  key: [
+    `Type 4 RTA = **hyperK + NAGMA + urine pH < 5.5** (มักมี CKD เล็กน้อย-ปานกลาง)`,
+    `Low renin–low aldo: **DM, NSAIDs**, CNI (CsA, TAC), β-blocker`,
+    `High renin–low aldo: adrenal destruction, **ACEI/ARB, heparin**, ketoconazole`,
+    `Aldosterone resistance: MR defect, drugs, chronic TI disease`
+  ],
+  ref: `Slides 40–41 · Type 4 RTA`
+},
+{
+  id: 'L1-15', lec: 1, topic: 'rta', y: 2, at: 'C',
+  stem: `A 45-year-old man receives amphotericin B for cryptococcal meningitis. After 10 days he develops polyuria and weakness.`,
+  labs: [`Serum: K⁺ 2.7 mmol/L; normal anion gap metabolic acidosis (HCO₃⁻ 16)`, `Urine pH 6.6; during bicarbonate loading, urine–blood PCO₂ gradient = 40 mmHg`],
+  q: `Which mechanism best explains his acidification defect?`,
+  ok: { t: `Back-leak of secreted H⁺ due to increased collecting-duct membrane permeability`,
+        n: `ถูก — H⁺ ยังหลั่งได้ (U–B PCO₂ > 30) แต่รั่วกลับ จึงทำ urine pH ต่ำไม่ได้` },
+  no: [
+    { t: `Classic secretory distal RTA due to H⁺-ATPase failure`,
+      n: `classic dRTA: U–B PCO₂ < 30 เพราะ H⁺ ไม่ถูกหลั่ง` },
+    { t: `Voltage-dependent distal RTA due to impaired ENaC sodium reabsorption in the collecting duct`,
+      n: `voltage dRTA → hyperkalemia และ U–B PCO₂ < 30` },
+    { t: `Type 4 RTA from aldosterone deficiency`,
+      n: `type 4 → hyperK + urine pH < 5.5` },
+    { t: `Proximal RTA from carbonic anhydrase inhibition`,
+      n: `amphotericin ไม่ได้ยับยั้ง CA และ pRTA ไม่อธิบาย polyuria/concentrating defect` }
+  ],
+  why: `**Amphotericin B สร้างรูใน membrane ของ collecting duct** → H⁺ ที่หลั่งได้ตามปกติ "รั่วกลับ" (back-leak) → urine pH ลดไม่ได้ · ขณะ bicarbonate loading H⁺ ยังหลั่งได้ → ทำปฏิกิริยากับ HCO₃⁻ ใน lumen เกิด CO₂ → **U–B PCO₂ > 30 (ปกติ)** ซึ่งแยกจาก classic dRTA (< 30) · ร่วมกับ K⁺ รั่วออก (**hypokalemia**) และ **concentrating defect (polyuria)**`,
+  key: [
+    `Amphotericin B triad: **hypokalemia + back-leak dRTA + concentrating defect**`,
+    `U–B PCO₂ (HCO₃⁻ loading): **< 30** = H⁺ secretion defect (classic, voltage) · **> 30** = back-leak / type 4`,
+    `ท่องตาราง Investigation of RTA (slide 41) ให้ขึ้นใจ`
+  ],
+  ref: `Slides 37, 41 · Back-leak dRTA, Investigation of RTA`
+},
+{
+  id: 'L1-16', lec: 1, topic: 'rta', y: 2, at: 'E',
+  stem: `A 72-year-old man has long-standing bladder outlet obstruction with bilateral hydronephrosis.`,
+  labs: [`Na⁺ 138, K⁺ 6.0, Cl⁻ 113, HCO₃⁻ 16 mmol/L`, `Urine pH 6.5 despite systemic acidosis`, `Urine–blood PCO₂ gradient 10 mmHg after bicarbonate loading`],
+  q: `What is the most likely diagnosis?`,
+  ok: { t: `Voltage-dependent (hyperkalemic) distal RTA`,
+        n: `ถูก — hyperK + urine pH > 5.5 + U–B PCO₂ < 30 ในบริบท urinary obstruction` },
+  no: [
+    { t: `Type 4 RTA from hyporeninemic hypoaldosteronism`,
+      n: `type 4 ยัง acidify urine ได้ (pH < 5.5) และ U–B PCO₂ > 30` },
+    { t: `Classic hypokalemic distal RTA`,
+      n: `classic dRTA มี hypokalemia` },
+    { t: `Back-leak distal RTA`,
+      n: `back-leak: hypoK และ U–B PCO₂ > 30` },
+    { t: `Proximal (type 2) RTA`,
+      n: `pRTA: hypoK และ urine pH < 5.5 ที่ steady state` }
+  ],
+  why: `**Hyperkalemic NAGMA** (AG = 138 − 129 = 9) มี 2 กลุ่มที่ต้องแยก: **type 4 RTA** กับ **voltage-dependent dRTA** · ใน voltage dRTA (เช่น urinary obstruction, sickle cell, pseudohypoaldosteronism) การดูดกลับ Na⁺ ผ่าน ENaC ลด → **lumen-negative potential ลด** → หลั่งทั้ง H⁺ และ K⁺ ไม่ได้ → **urine pH > 5.5 + U–B PCO₂ < 30 + hyperK** · ส่วน type 4: urine pH < 5.5`,
+  key: [
+    `HyperK + NAGMA: urine pH **> 5.5 → voltage dRTA** · urine pH **< 5.5 → type 4**`,
+    `Obstructive uropathy = สาเหตุสำคัญของ hyperkalemic dRTA`,
+    `Lumen-negative charge (จาก ENaC) ช่วยการหลั่ง H⁺/K⁺ และกัน H⁺ back-leak`
+  ],
+  ref: `Slides 36, 41 · Distal RTA, Investigation of RTA`
+},
+{
+  id: 'L1-17', lec: 1, topic: 'hagma', y: 3, at: 'B', calc: true,
+  stem: `A 38-year-old man is found confused next to a container of automobile antifreeze. His serum creatinine is rising.`,
+  labs: [`Na⁺ 140, Cl⁻ 100, HCO₃⁻ 8 mmol/L; glucose 90 mg/dL; BUN 14 mg/dL`, `Measured plasma osmolality 330 mOsm/kg`, `Urine microscopy: envelope-shaped crystals`],
+  q: `Which choice is correct?`,
+  ok: { t: `Osmolal gap ≈ 40 mOsm/kg; ethylene glycol poisoning with calcium oxalate crystalluria`,
+        n: `ถูก — calc Posm = 290, OG = 40 (> 25) + antifreeze + Ca-oxalate crystal + AKI` },
+  no: [
+    { t: `Osmolal gap ≈ 10 mOsm/kg; salicylate poisoning`,
+      n: `คำนวณ OG ผิด และ salicylate ไม่ทำให้ OG สูงหรือมี oxalate crystal` },
+    { t: `Osmolal gap ≈ 40 mOsm/kg; methanol poisoning with formate-induced optic nerve and retinal toxicity`,
+      n: `methanol → formate → พิษต่อตา/ประสาท ไม่มี oxalate crystal · ประวัติ antifreeze + crystal ชี้ ethylene glycol` },
+    { t: `Osmolal gap ≈ 40 mOsm/kg; isopropanol poisoning causing high anion gap acidosis`,
+      n: `isopropanol → acetone: ketosis + OG สูง แต่โดยทั่วไป "ไม่มี" high AG acidosis` },
+    { t: `Osmolal gap ≈ 10 mOsm/kg; pyroglutamic acidosis`,
+      n: `pyroglutamic: OG ปกติ แต่ที่นี่ OG = 40 และไม่มีประวัติ paracetamol` }
+  ],
+  why: `AG = 140 − (100 + 8) = **32** (high) · **Calc Posm = 2 × 140 + 90/18 + 14/2.8 = 280 + 5 + 5 = 290** → **OG = 330 − 290 = 40** (> 25 → สงสัย toxic alcohol) · **Ethylene glycol (antifreeze)** → glycolate (acidosis) + oxalate → **calcium oxalate crystals** ตกในท่อไต → AKI`,
+  key: [
+    `Calc Posm = **2Na⁺ + glucose/18 + BUN/2.8** · OG ปกติ < 10 · **> 25 → toxic alcohol**`,
+    `Ethylene glycol = antifreeze + Ca-oxalate crystal + AKI · Methanol = retinal/visual toxicity`,
+    `Isopropanol = ketonuria + OG สูง แต่ acid–base ปกติ · OG ปกติไม่ตัด toxic alcohol ระยะท้าย (ถูก metabolize แล้ว)`
+  ],
+  ref: `Slides 47–48 · Plasma osmolal gap, Toxic alcohol`
+},
+{
+  id: 'L1-18', lec: 1, topic: 'hagma', y: 3, at: 'D', calc: true,
+  stem: `A 35-year-old woman presents with tinnitus, nausea and rapid deep breathing 6 hours after deliberately ingesting a large number of aspirin tablets.`,
+  labs: [`ABG: pH 7.45, PCO₂ 22 mmHg, HCO₃⁻ 15 mmol/L`, `Na⁺ 140, Cl⁻ 102 mmol/L`],
+  q: `Which is the correct acid–base diagnosis?`,
+  ok: { t: `High anion gap metabolic acidosis plus primary respiratory alkalosis`,
+        n: `ถูก — AG 23 + PCO₂ 22 ต่ำกว่าที่คาด (28.5–32.5) = mixed disorder แม้ pH ปกติ` },
+  no: [
+    { t: `Primary respiratory alkalosis with appropriate metabolic compensation`,
+      n: `AG = 23 สูง แปลว่ามี HAGMA แน่นอน การชดเชย resp. alkalosis ไม่ทำให้ AG สูง` },
+    { t: `High anion gap metabolic acidosis with appropriate respiratory compensation`,
+      n: `expected PCO₂ = 28.5–32.5 แต่จริง 22 ต่ำกว่า` },
+    { t: `Normal anion gap metabolic acidosis with respiratory alkalosis`,
+      n: `AG 23 = high` },
+    { t: `Metabolic alkalosis with respiratory acidosis`,
+      n: `HCO₃⁻ ต่ำและ PCO₂ ต่ำ ตรงข้ามทั้งคู่` }
+  ],
+  why: `AG = 140 − (102 + 15) = **23** → HAGMA · Winter's = 1.5 × 15 + 8 = **30.5 ± 2** → PCO₂ 22 ต่ำกว่าที่คาดมาก → **primary respiratory alkalosis ร่วม** · pH 7.45 ดู "ปกติ" แต่เป็น mixed disorder · **Salicylate**: (1) กระตุ้น respiratory center โดยตรง → resp. alkalosis (2) uncouple oxidative phosphorylation → lactic + salicylic + ketoacids สะสม → HAGMA`,
+  key: [
+    `Salicylate = **resp. alkalosis + HAGMA** (+ tinnitus)`,
+    `pH ปกติไม่ตัด mixed disorder — คำนวณ Winter's เสมอ`,
+    `HAGMA causes: lactic, keto, intoxication (salicylate, EG, methanol, pyroglutamic), uremia`
+  ],
+  ref: `Slides 43, 49 · HAGMA, Salicylate`
+},
+{
+  id: 'L1-19', lec: 1, topic: 'hagma', y: 2, at: 'A',
+  stem: `A 78-year-old malnourished woman has been hospitalized for 3 weeks with an infected hip prosthesis, treated with flucloxacillin and paracetamol 1 g every 6 hours. She becomes drowsy and tachypneic. She has no history of bowel surgery or toxic ingestion.`,
+  labs: [`Na⁺ 138, Cl⁻ 104, HCO₃⁻ 12 mmol/L (AG 22)`, `Lactate 1.2 mmol/L; serum β-hydroxybutyrate negative; glucose 100 mg/dL`, `Creatinine 1.3 mg/dL; plasma osmolal gap 6 mOsm/kg`],
+  q: `What is the most likely cause of her acidosis?`,
+  ok: { t: `Pyroglutamic (5-oxoproline) acidosis`,
+        n: `ถูก — HAGMA ที่ lactate, ketone, uremia, toxic alcohol อธิบายไม่ได้ + paracetamol + ขาดสารอาหาร/sepsis` },
+  no: [
+    { t: `D-lactic acidosis`,
+      n: `ต้องมี short bowel/small bowel resection ที่ carbohydrate ถึง colon แล้ว bacteria สร้าง D-lactate (lab ทั่วไปวัดแค่ L-lactate) — เคสนี้ไม่มีประวัติลำไส้` },
+    { t: `Methanol poisoning`,
+      n: `OG ปกติ (6) และไม่มีประวัติดื่ม` },
+    { t: `Starvation ketoacidosis`,
+      n: `β-OHB ลบ และ starvation ketosis มักไม่รุนแรง (HCO₃⁻ ไม่ค่อยต่ำกว่า 18)` },
+    { t: `Type A lactic acidosis from tissue hypoperfusion`,
+      n: `lactate ปกติ 1.2` }
+  ],
+  why: `HAGMA ที่อธิบายด้วย lactate, ketone, uremia (Cr 1.3 ไม่พอทำ AG 22) และ toxic alcohol (OG ปกติ) ไม่ได้ → **ทบทวนยา** · paracetamol ใช้ glutathione → glutathione ต่ำ (ร่วมกับ **malnutrition, sepsis, CKD**) → γ-glutamyl cycle เสีย → สะสม **5-oxoproline (pyroglutamic acid)** → **wide AG, normal OG** · ยืนยันด้วย urine organic acids · รักษา: หยุดยา แก้ปัจจัยร่วม ± N-acetylcysteine`,
+  key: [
+    `Pyroglutamic acidosis: **paracetamol + malnutrition/sepsis/CKD** → HAGMA, OG ปกติ`,
+    `D-lactic: short bowel + neuro symptoms (confusion, ataxia, slurred speech) — routine lactate ไม่เห็น`,
+    `Lactic type A = hypoxia/hypoperfusion · type B = B1 deficiency, metformin, liver disease, malignancy, NRTI`
+  ],
+  ref: `Slides 43–45, 50 · HAGMA, Lactic & D-lactic, Pyroglutamic acidosis`
+},
+{
+  id: 'L1-20', lec: 1, topic: 'hagma', y: 3, at: 'C',
+  stem: `A 48-year-old man with chronic heavy alcohol use presents with 2 days of vomiting and abdominal pain after a binge; he has not eaten for 3 days.`,
+  labs: [`Glucose 110 mg/dL; Na⁺ 136, Cl⁻ 96, HCO₃⁻ 14 mmol/L`, `Lactate 2.0 mmol/L; plasma osmolal gap 8 mOsm/kg`, `Urine ketones (nitroprusside): trace`],
+  q: `Which test is most useful to confirm the cause of his acidosis?`,
+  ok: { t: `Serum β-hydroxybutyrate`,
+        n: `ถูก — ใน AKA ketone ส่วนใหญ่อยู่ในรูป β-OHB ซึ่ง nitroprusside ตรวจไม่เห็น` },
+  no: [
+    { t: `Repeat urine nitroprusside ketone test in 6 hours`,
+      n: `nitroprusside ตรวจเฉพาะ acetoacetate (± acetone) ไม่เห็น β-OHB ซึ่งเป็นตัวหลักใน AKA` },
+    { t: `Serum salicylate level`,
+      n: `ไม่มีประวัติ/อาการ salicylate (tinnitus, resp. alkalosis)` },
+    { t: `Urine anion gap`,
+      n: `UAG ใช้ใน normal AG acidosis แต่ AG = 26` },
+    { t: `D-lactate assay`,
+      n: `ไม่มี short bowel` }
+  ],
+  why: `AG = 136 − (96 + 14) = **26** → HAGMA ที่ lactate และ OG อธิบายไม่ได้ · **Alcoholic ketoacidosis**: alcohol + starvation → insulin ต่ำ/glucagon สูง → ketogenesis · การ metabolize ethanol ทำให้ **NADH/NAD⁺ สูง** → ketone ถูก shift เป็น **β-OHB >> acetoacetate** → urine nitroprusside "trace/ลบ" หลอก → ตรวจ **serum β-OHB** ตรงกว่า`,
+  key: [
+    `Urine nitroprusside วัดได้เฉพาะ **acetoacetate** — ไม่เห็น β-OHB`,
+    `AKA: β-OHB >> AcAc (NADH/NAD⁺ สูง) · glucose ปกติ/ต่ำ`,
+    `DKA (consensus 2024): DM หรือ glucose ≥ 200 + β-OHB ≥ 3 (หรือ urine ketone ≥ 2+) + pH < 7.3 และ/หรือ HCO₃⁻ < 18 — glucose > 250 ไม่จำเป็น (euglycemic DKA)`
+  ],
+  ref: `Slide 46 · Ketoacidosis`
+},
+{
+  id: 'L1-21', lec: 1, topic: 'alk', y: 3, at: 'E',
+  stem: `A 22-year-old female ballet dancer with a low BMI has fatigue and palpitations. She denies vomiting and drug use. BP 95/60 mmHg.`,
+  labs: [`Serum: Na⁺ 136, K⁺ 2.6, Cl⁻ 88, HCO₃⁻ 34 mmol/L`, `Urine: Na⁺ 45, K⁺ 40, Cl⁻ < 10 mmol/L, pH 7.5`],
+  q: `What is the most likely diagnosis?`,
+  ok: { t: `Surreptitious vomiting`,
+        n: `ถูก — hypoK met. alkalosis + BP ต่ำ + urine Cl⁻ < 20 = chloride-responsive · urine Na⁺ สูงหลอกเพราะ bicarbonaturia` },
+  no: [
+    { t: `Current loop diuretic abuse`,
+      n: `ขณะยาออกฤทธิ์ urine Cl⁻ จะสูง (> 20)` },
+    { t: `Gitelman syndrome`,
+      n: `Gitelman = chloride-unresponsive: urine Cl⁻ สูง` },
+    { t: `Primary aldosteronism`,
+      n: `ต้องมี hypertension และ urine Cl⁻ สูง` },
+    { t: `Bartter syndrome`,
+      n: `urine Cl⁻ สูงจาก salt wasting ที่ TAL` }
+  ],
+  why: `Hypokalemic metabolic alkalosis + BP ต่ำ + **urine Cl⁻ < 20** → **chloride-responsive alkalosis** · ข้อสังเกต: urine Na⁺ 45 "หลอก" ว่าไม่ขาด volume เพราะช่วง bicarbonaturia (urine pH 7.5) HCO₃⁻ ดึง Na⁺ ออกไปด้วย → ต้องใช้ **urine Cl⁻** · Vomiting: เสีย HCl = **generation** · volume + Cl⁻ depletion + secondary aldosterone = **maintenance** · hypoK เกิดทาง **ไต** เป็นหลัก (Na⁺-HCO₃⁻ เป็น non-reabsorbable anion ไปถึง CD + aldosterone → K⁺ secretion)`,
+  key: [
+    `Urine Cl⁻ **< 20** → Cl-responsive: vomiting, NG suction, remote diuretic, post-hypercapnia, villous adenoma, congenital chloridorrhea`,
+    `Urine Cl⁻ **> 20** + BP ต่ำ/ปกติ → active diuretic, Bartter, Gitelman · + BP สูง → ดู renin/aldosterone`,
+    `Generation vs Maintenance (volume ↓, Cl⁻ ↓, K⁺ ↓, GFR ↓)`,
+    `อาเจียน → hypokalemia จาก **renal K⁺ loss**`
+  ],
+  ref: `Slides 52–54 · Metabolic alkalosis, Surreptitious vomiting`
+},
+{
+  id: 'L1-22', lec: 1, topic: 'alk', y: 3, at: 'B',
+  stem: `A 24-year-old woman has recurrent muscle cramps and carpopedal spasm. BP 100/65 mmHg. A urine diuretic screen is negative.`,
+  labs: [`Serum: K⁺ 2.9, HCO₃⁻ 30 mmol/L, Mg²⁺ 1.0 mg/dL (low)`, `Urine: Cl⁻ 70 mmol/L; calcium/creatinine 0.03 mg/mg`],
+  q: `Which defect is most likely?`,
+  ok: { t: `Loss of function of the thiazide-sensitive NCC in the distal convoluted tubule`,
+        n: `ถูก — Gitelman (SLC12A3): hypoK alkalosis + hypoMg ชัด + hypocalciuria` },
+  no: [
+    { t: `Loss of function of the furosemide-sensitive NKCC2 cotransporter in the thick ascending limb`,
+      n: `Bartter: hypercalciuria (Ca/Cr > 0.07 mg/mg), hypoMg เล็กน้อย, มักเริ่มในวัยเด็ก` },
+    { t: `Gain of function of ENaC in the collecting duct`,
+      n: `ทำให้ hypertension ไม่ใช่ BP ต่ำ` },
+    { t: `Deficiency of 11β-hydroxysteroid dehydrogenase type 2`,
+      n: `AME → hypertension` },
+    { t: `Gastric HCl loss from surreptitious vomiting`,
+      n: `urine Cl⁻ จะต่ำ (< 20)` }
+  ],
+  why: `Hypokalemic met. alkalosis + BP ปกติ/ต่ำ + **urine Cl⁻ สูง** (salt wasting) + **hypomagnesemia ชัด** + **hypocalciuria** (Ca/Cr < 0.07 mg/mg หรือ < 0.2 mmol/mmol) = **Gitelman syndrome** (biallelic SLC12A3 → NCC ใน DCT) เลียนแบบการกิน thiazide · **Bartter** (TAL: NKCC2, ROMK, ClC-Kb, barttin) เลียนแบบ loop diuretic → hypercalciuria`,
+  key: [
+    `**Gitelman** = thiazide-like: hypoK alkalosis + **hypoMg (severe)** + **HYPOcalciuria** · วัยรุ่น–ผู้ใหญ่`,
+    `**Bartter** = loop-like: hypoK alkalosis + **HYPERcalciuria** ± nephrocalcinosis · barttin → SNHL`,
+    `ต้องแยก diuretic/vomiting ก่อน · รักษา: salt, Mg²⁺, K⁺ replacement`
+  ],
+  ref: `Slides 55–56 · Bartter's & Gitelman's syndrome`
+},
+{
+  id: 'L1-23', lec: 1, topic: 'alk', y: 2, at: 'D',
+  stem: `A 50-year-old man has new-onset hypertension (170/100 mmHg). He drinks several cups of a licorice-containing herbal tea every day.`,
+  labs: [`K⁺ 2.8, HCO₃⁻ 32 mmol/L; urine K⁺ 50 mmol/day`, `Plasma renin activity: low; plasma aldosterone: low`],
+  q: `Which mechanism best explains his findings?`,
+  ok: { t: `Inhibition of 11β-HSD2, allowing cortisol to activate the mineralocorticoid receptor`,
+        n: `ถูก — apparent mineralocorticoid excess: renin ↓ + aldosterone ↓ แต่ MR ถูกกระตุ้นโดย cortisol` },
+  no: [
+    { t: `Autonomous aldosterone secretion from an adrenal adenoma`,
+      n: `primary aldosteronism: aldosterone "สูง" renin ต่ำ` },
+    { t: `ACTH-dependent aldosterone overproduction driven by a chimeric CYP11B1/CYP11B2 fusion gene`,
+      n: `GRA: aldosterone "สูง"` },
+    { t: `Renin-secreting tumor or renal artery stenosis`,
+      n: `renin "สูง"` },
+    { t: `Loss of function of the NCC in the distal convoluted tubule`,
+      n: `Gitelman: BP ปกติ/ต่ำ, renin & aldosterone สูง` }
+  ],
+  why: `HT + hypoK met. alkalosis + renal K⁺ loss + **renin ต่ำ + aldosterone ต่ำ** = mineralocorticoid effect ที่ "ไม่ได้มาจาก aldosterone" · ปกติ **11β-HSD2** ใน principal cell เปลี่ยน cortisol → cortisone (ไม่จับ MR) · **licorice (glycyrrhetinic acid)** ยับยั้งเอนไซม์ → cortisol ซึ่งมีมากกว่า aldosterone หลายร้อยเท่าจับ MR → ENaC ↑, K⁺/H⁺ secretion ↑ = **AME** · urine cortisol/cortisone ratio สูง · รักษา: หยุดชะเอม + amiloride/triamterene/spironolactone`,
+  key: [
+    `HT + hypoK alkalosis → แยกด้วย **renin / aldosterone**`,
+    `Renin ↓ Aldo ↑ → primary aldosteronism (adenoma, bilateral hyperplasia), GRA`,
+    `Renin ↓ Aldo ↓ → **AME** (licorice, HSD11B2 defect)`,
+    `Renin ↑ Aldo ↑ → renovascular HT, JGA (renin) tumor, malignant HT`
+  ],
+  ref: `Slides 53, 57–59 · Approach to met. alkalosis, AME`
+},
+{
+  id: 'L1-24', lec: 1, topic: 'alk', y: 2, at: 'A',
+  stem: `A 19-year-old man has resistant hypertension and hypokalemia. His father had hypertension from age 20 and died of a hemorrhagic stroke at 42. Plasma aldosterone is high with suppressed renin; adrenal CT is normal.`,
+  labs: [],
+  q: `What is the most likely diagnosis and the appropriate targeted therapy?`,
+  ok: { t: `Glucocorticoid-remediable aldosteronism; low-dose glucocorticoid`,
+        n: `ถูก — อายุน้อย + ครอบครัว HT + early CVA + aldo ↑ renin ↓ + CT ปกติ` },
+  no: [
+    { t: `Aldosterone-producing adenoma; unilateral adrenalectomy`,
+      n: `CT ปกติ อายุน้อย และประวัติครอบครัวชัด ชี้ familial form` },
+    { t: `Apparent mineralocorticoid excess; stop licorice and give amiloride`,
+      n: `AME aldosterone "ต่ำ"` },
+    { t: `Bartter syndrome; NSAIDs plus potassium and magnesium supplements`,
+      n: `Bartter ไม่มี hypertension` },
+    { t: `Renovascular hypertension from renal artery stenosis; ACE inhibitor`,
+      n: `renin "สูง"` }
+  ],
+  why: `**GRA (FH-I)**: chimeric **CYP11B1/CYP11B2** gene → aldosterone synthase อยู่ใต้การควบคุมของ **ACTH** → aldosterone สูงต่อเนื่อง · ลักษณะ: **resistant HT ในเด็ก/ผู้ใหญ่ตอนต้น, ประวัติครอบครัว HT, early CVA**, aldosterone ถูกกดได้ด้วย dexamethasone · ยืนยันด้วย **genetic testing** (ไม่ใช้ dexamethasone response อย่างเดียว) · รักษา: **low-dose glucocorticoid** กด ACTH ± MR antagonist`,
+  key: [
+    `GRA = **young + family Hx HT + CVA + suppressible with dexamethasone**`,
+    `รักษา glucocorticoid ขนาดต่ำ ± spironolactone`,
+    `คัดกรอง primary aldosteronism (2016): resistant HT, HT + hypoK, HT + adrenal incidentaloma, HT + OSA · (2025: พิจารณาคัดกรองผู้ป่วย HT ด้วย aldosterone + renin/ARR)`
+  ],
+  ref: `Slides 57–58 · Primary aldosteronism, GRA`
+},
+
+/* ───────────────────────── LEC 2 · Approach to glomerular diseases ───────────────────────── */
+{
+  id: 'L2-01', lec: 2, topic: 'gfb', y: 2, at: 'C',
+  stem: `A 2-week-old boy, born at 35 weeks with a large placenta to consanguineous parents, develops massive generalized edema.`,
+  labs: [`Urine protein 4+; serum albumin 0.9 g/dL; urine sediment bland`],
+  q: `A pathogenic variant in which gene is most likely?`,
+  ok: { t: `NPHS1, encoding nephrin of the slit diaphragm`,
+        n: `ถูก — congenital nephrotic syndrome (Finnish type, AR, รกใหญ่) = nephrin` },
+  no: [
+    { t: `NPHS2, encoding podocin`,
+      n: `podocin → steroid-resistant nephrotic syndrome ในเด็กโต มากกว่า congenital NS` },
+    { t: `COL4A5, encoding the α5 chain of type IV collagen`,
+      n: `Alport: hematuria เป็นหลัก ไม่ใช่ congenital NS` },
+    { t: `WT1, a podocyte transcription factor`,
+      n: `Denys–Drash: NS + ambiguous genitalia + Wilms tumor` },
+    { t: `LMX1B, a LIM-homeobox transcription factor`,
+      n: `nail–patella syndrome: เล็บ/กระดูกสะบ้าผิดปกติ` }
+  ],
+  why: `**Congenital nephrotic syndrome** (ภายใน 3 เดือนแรก, รกใหญ่, Finnish type, AR) เกิดจาก **NPHS1 → nephrin** ซึ่งเป็น Ig-like protein ที่สร้าง **slit diaphragm** ระหว่าง podocyte foot processes · ไม่มี nephrin = ตะแกรงกรองเสียตั้งแต่เกิด → proteinuria รุนแรง`,
+  key: [
+    `**NPHS1/nephrin** → congenital NS · **NPHS2/podocin** → steroid-resistant NS`,
+    `ACTN4 (α-actinin-4), TRPC6, CD2AP → genetic FSGS · INF2 → FSGS + Charcot–Marie–Tooth`,
+    `WT1 → Denys–Drash · LMX1B → nail–patella · LAMB2 → Pierson`,
+    `GFB 3 ชั้น: fenestrated endothelium + glycocalyx / GBM (collagen IV α3α4α5 + laminin-521) / podocyte + slit diaphragm`
+  ],
+  ref: `Slides 6–8 · Glomerular filtration barriers, genetic podocytopathy`
+},
+{
+  id: 'L2-02', lec: 2, topic: 'gfb', y: 3, at: 'E',
+  stem: `A 20-year-old man has had persistent microscopic hematuria since childhood and now has proteinuria of 1.2 g/day. He wears hearing aids, and slit-lamp examination shows anterior lenticonus. His maternal uncle started dialysis at age 30; his mother has isolated microscopic hematuria.`,
+  labs: [],
+  q: `Which is the most likely underlying defect?`,
+  ok: { t: `X-linked COL4A5 variant affecting the α5 chain of type IV collagen in the GBM`,
+        n: `ถูก — glomerular hematuria + SNHL + lenticonus + ชายป่วยรุนแรงทางฝั่งแม่ = X-linked Alport` },
+  no: [
+    { t: `Heterozygous NPHS2 variant affecting podocin`,
+      n: `podocin → SRNS ไม่มี SNHL/lenticonus` },
+    { t: `Heterozygous PKD1 variant causing autosomal dominant polycystic kidney disease and hematuria`,
+      n: `ADPKD: ถุงน้ำในไต ไม่มีอาการหู/ตา` },
+    { t: `LAMB2 variant causing Pierson syndrome`,
+      n: `Pierson: congenital NS + microcoria` },
+    { t: `Mesangial IgA deposition (IgA nephropathy)`,
+      n: `IgAN ไม่มี SNHL/lenticonus และไม่ถ่ายทอดแบบ X-linked` }
+  ],
+  why: `Glomerular hematuria → proteinuria + **sensorineural hearing loss + anterior lenticonus** + ชายในครอบครัวฝั่งแม่ ESKD + แม่เป็นพาหะ (hematuria อย่างเดียว) = **X-linked Alport syndrome (COL4A5)** · GBM ผู้ใหญ่ใช้ collagen IV **α3-α4-α5** (COL4A3/4/5) ส่วนทารกใช้ α1-α1-α2`,
+  key: [
+    `Alport = โรคไตพันธุกรรมพบบ่อยที่สุด (มากกว่า ADPKD)`,
+    `**X-linked (COL4A5)** รุนแรงสุดในชาย · AR = homozygous COL4A3/4 · AD = heterozygous COL4A3/4`,
+    `Hematuria → CKD + **SNHL + lenticonus / fleck retinopathy** — ไม่มีอาการหู/ตาก็ไม่ตัดโรค`,
+    `"Thin basement membrane" ไม่ได้แปลว่าพยากรณ์ดีเสมอ — ดู proteinuria, ครอบครัว, ผลพันธุกรรม`
+  ],
+  ref: `Slides 7–9 · Collagen IV, Alport's syndrome`
+},
+{
+  id: 'L2-03', lec: 2, topic: 'sign', y: 2, at: 'A',
+  stem: `A 45-year-old man with nephrotic syndrome (serum albumin 2.4 g/dL) has marked leg edema, yet his BP is 150/90 mmHg and his plasma renin activity is suppressed.`,
+  labs: [],
+  q: `Which mechanism best explains his edema?`,
+  ok: { t: `Primary renal sodium retention, including proteolytic activation of ENaC by filtered plasmin(ogen)`,
+        n: `ถูก — overfill: ไตเก็บ Na⁺ เองโดยตรง → volume ขยาย BP สูง renin ถูกกด` },
+  no: [
+    { t: `Low plasma oncotic pressure causing intravascular hypovolemia with secondary activation of the renin–angiotensin–aldosterone system`,
+      n: `นี่คือ underfill — แต่ renin ถูกกดและ BP สูง ไม่เข้ากับ hypovolemia` },
+    { t: `Enhanced collecting-duct responsiveness to atrial natriuretic peptide`,
+      n: `ใน NS ตอบสนองต่อ ANP "ลดลง" (ANP resistance)` },
+    { t: `Reduced capillary hydrostatic pressure (Pc) in the legs`,
+      n: `Pc ลดจะลดการกรองออกนอกหลอดเลือด ไม่ใช่เพิ่มบวม` },
+    { t: `Decreased Na⁺/K⁺-ATPase activity in the collecting duct`,
+      n: `ใน NS Na⁺/K⁺-ATPase "เพิ่ม"` }
+  ],
+  why: `Edema ใน NS มี 2 hypothesis: **Underfill** (albumin ↓ → πc ↓ → น้ำออกนอกหลอดเลือด → effective volume ↓ → RAAS) และ **Overfill** (ไตเก็บ Na⁺ โดยตรง: protease ในน้ำกรองเช่น **plasmin กระตุ้น ENaC**, **ANP resistance**, **Na⁺/K⁺-ATPase ↑**) · ผู้ป่วยที่ BP สูง + renin ต่ำ + albumin ไม่ต่ำมาก → **overfill เด่น** · กลไกทั้งสองเกิดร่วมกันได้ ต้องประเมิน volume ก่อนให้ diuretic/albumin`,
+  key: [
+    `Starling: **Jv = Kf[(Pc − Pi) − σ(πc − πi)]**`,
+    `NS edema = underfill (hypoalbuminemia) + overfill (primary Na retention: ENaC, ANP resistance)`,
+    `Nephritic edema = salt & water retention (GFR ↓) + HT · albumin ไม่ต่ำมาก`,
+    `NS บวมรอบตา/เนื้อเยื่อหลวม · nephritic บวมส่วนล่าง + HT`
+  ],
+  ref: `Slides 15–17 · Edema`
+},
+{
+  id: 'L2-04', lec: 2, topic: 'sign', y: 3, at: 'D',
+  stem: `A 69-year-old woman has fatigue, anemia (Hb 8.5 g/dL) and hypercalcemia (Ca 11.8 mg/dL); her creatinine has risen from 1.0 to 2.4 mg/dL.`,
+  labs: [`Urine dipstick protein: trace`, `Urine protein–creatinine ratio 3.2 g/g`, `Urine albumin–creatinine ratio 0.15 g/g`],
+  q: `Which is the best explanation and next step?`,
+  ok: { t: `Overflow light-chain proteinuria missed by the albumin-sensitive dipstick; send immunofixation and serum free light chains`,
+        n: `ถูก — PCR >> ACR = โปรตีนส่วนใหญ่ไม่ใช่ albumin + anemia/hyperCa/AKI → myeloma` },
+  no: [
+    { t: `Glomerular proteinuria from minimal change disease; start prednisolone after excluding infection`,
+      n: `glomerular proteinuria มี albumin เด่น → ACR ต้องใกล้ PCR และ dipstick ต้องบวกชัด` },
+    { t: `Tubular proteinuria from acute interstitial nephritis; stop drugs and check urine eosinophils`,
+      n: `tubular proteinuria มักไม่ถึง 3 g/g และบริบท anemia + hyperCa + AKI ชี้ myeloma` },
+    { t: `Spurious PCR from low urine creatinine excretion; repeat the dipstick and reassure the patient`,
+      n: `PCR >> ACR เป็นสัญญาณจริงของ non-albumin protein` },
+    { t: `Orthostatic proteinuria; compare a first-morning sample with a daytime sample before further tests`,
+      n: `orthostatic เป็นภาวะไม่ร้ายแรงในวัยรุ่น ไม่มี AKI/anemia` }
+  ],
+  why: `**Dipstick ไวต่อ albumin เป็นหลัก ไม่ไวต่อ light chains** · PCR 3.2 แต่ ACR 0.15 → โปรตีนส่วนใหญ่ไม่ใช่ albumin = **overflow proteinuria** (LMW light chains เกินความสามารถ proximal tubule ดูดกลับ) · anemia + hypercalcemia + AKI → **multiple myeloma** → ส่ง serum/urine electrophoresis + **immunofixation** + **κ:λ free light chain ratio**`,
+  key: [
+    `ปกติโปรตีนในปัสสาวะ **< 150 mg/day** · nephrotic range **> 3.5 g/day**`,
+    `Dipstick 1+ ≈ 30 · 2+ ≈ 100 · 3+ ≈ 300 · 4+ ≈ 1,000 mg/dL (ความเข้มข้น ไม่ใช่ต่อวัน)`,
+    `Persistent proteinuria: **overflow** (light chain) / **tubular** (ATN, AIN) / **glomerular**`,
+    `PCR >> ACR → นึกถึง non-albumin protein (light chain)`
+  ],
+  ref: `Slides 20, 33 · Proteinuria, Asymptomatic proteinuria · เอกสารคำสอน ตารางที่ 3`
+},
+{
+  id: 'L2-05', lec: 2, topic: 'sign', y: 3, at: 'B',
+  stem: `A 23-year-old man notices painless tea-colored urine 2 days after the onset of an upper respiratory tract infection. BP 128/80 mmHg.`,
+  labs: [],
+  q: `Which urinary finding most strongly supports a glomerular source of bleeding?`,
+  ok: { t: `Acanthocytes making up ≥ 5% of urinary RBCs, together with RBC casts`,
+        n: `ถูก — acanthocyte ≥ 5% ของ RBC ที่นับ + RBC cast = glomerular hematuria` },
+  no: [
+    { t: `Passage of blood clots with the urine`,
+      n: `ลิ่มเลือด → เลือดออกจากทางเดินปัสสาวะ (urologic)` },
+    { t: `Uniform, isomorphic RBCs on bright-field microscopy`,
+      n: `isomorphic RBC ชี้ non-glomerular` },
+    { t: `Strongly positive dipstick heme with no intact RBCs seen on urine microscopy`,
+      n: `เป็น hemoglobinuria/myoglobinuria ไม่ใช่ hematuria` },
+    { t: `Colicky flank pain radiating to the groin`,
+      n: `เข้ากับนิ่วในท่อไต` }
+  ],
+  why: `เกณฑ์ **glomerular hematuria**: **acanthocytes ≥ 5%** (ของ RBC ที่นับทั้งหมด ไม่ใช่ % ต่อ HPF), **dysmorphic RBC > 50%** (> 80% ด้วย phase-contrast) และ **RBC casts** (ช่วยระบุตำแหน่งได้มากที่สุด) · เคสนี้ synpharyngitic gross hematuria → นึกถึง **IgA nephropathy**`,
+  key: [
+    `Glomerular: acanthocyte **≥ 5%** · dysmorphic **> 50%** (> 80% phase-contrast) · **RBC cast**`,
+    `Hematuria = **> 2 RBC/HPF**`,
+    `Non-glomerular: clot, colic, isomorphic RBC → cystitis, stone, malignancy`,
+    `Dipstick heme บวกแต่ไม่มี RBC → Hb/myoglobin · ไม่พบ cast ครั้งเดียวไม่ตัดโรค`
+  ],
+  ref: `Slides 23, 34 · Hematuria`
+},
+{
+  id: 'L2-06', lec: 2, topic: 'synd', y: 2, at: 'C',
+  stem: `A 16-year-old tall, thin boy has 2+ protein on a school screening urine collected in the afternoon. He is asymptomatic; BP 112/70 mmHg; no hematuria; creatinine normal.`,
+  labs: [`First-morning urine PCR: 0.05 g/g`, `Afternoon urine PCR: 0.6 g/g`],
+  q: `What is the most likely diagnosis?`,
+  ok: { t: `Orthostatic proteinuria, possibly from left renal vein compression (nutcracker)`,
+        n: `ถูก — proteinuria หายในท่านอน (first-morning) เกิดเมื่อยืน ในวัยรุ่นสูงผอม` },
+  no: [
+    { t: `Early primary FSGS, which requires a kidney biopsy and steroids`,
+      n: `FSGS proteinuria คงที่ ไม่หายเมื่อนอน` },
+    { t: `Overflow proteinuria from immunoglobulin light chains exceeding tubular reabsorption`,
+      n: `พบในผู้สูงอายุ/myeloma` },
+    { t: `Tubular proteinuria from acute tubular necrosis`,
+      n: `ไม่มี AKI` },
+    { t: `X-linked Alport syndrome with early collagen IV nephropathy`,
+      n: `Alport เริ่มด้วย hematuria แต่เคสนี้ไม่มี hematuria` }
+  ],
+  why: `Proteinuria ที่**หายไปในปัสสาวะแรกตื่นนอน** แต่เกิดเมื่อยืน = **orthostatic (postural) proteinuria** พบในวัยรุ่นรูปร่างสูงผอม บางรายสัมพันธ์กับ **nutcracker phenomenon** (left renal vein ถูกบีบระหว่าง aorta กับ SMA) แต่ไม่ใช่ทุกราย · เป็น transient/benign → ไม่ต้อง biopsy · Algorithm: proteinuria → **repeat UA 2–3 ครั้ง** → transient vs persistent`,
+  key: [
+    `Transient: **functional** (↑ sympathetic: fever, HF, stress, heavy exercise) & **orthostatic**`,
+    `Orthostatic: first-morning ลบ / ช่วงยืนบวก`,
+    `Persistent: overflow (light chain), tubular (ATN, AIN), glomerular (albumin เด่น)`,
+    `Asymptomatic proteinuria = **150 mg – 3 g/day**`
+  ],
+  ref: `Slide 33 · Asymptomatic proteinuria`
+},
+{
+  id: 'L2-07', lec: 2, topic: 'synd', y: 3, at: 'E',
+  stem: `A 62-year-old man has 4 weeks of malaise, cough with hemoptysis and decreasing urine output. SpO₂ is 90% on room air; chest radiograph shows bilateral alveolar infiltrates.`,
+  labs: [`Creatinine 1.0 → 4.6 mg/dL over 4 weeks`, `Urine: protein 2+, many dysmorphic RBCs, RBC casts`],
+  q: `Which is the most appropriate initial investigation?`,
+  ok: { t: `Urgent MPO/PR3-ANCA and anti-GBM antibody, with early kidney biopsy`,
+        n: `ถูก — RPGN + pulmonary hemorrhage = pulmonary–renal syndrome → AAV หรือ anti-GBM` },
+  no: [
+    { t: `Serum anti-PLA2R antibody and lipid profile`,
+      n: `ใช้กับ nephrotic syndrome (MN) ไม่ใช่ RPGN` },
+    { t: `Repeat urinalysis in 3 months to confirm chronic glomerulonephritis`,
+      n: `RPGN เป็นภาวะเร่งด่วน รอไม่ได้ — ไตเสียถาวร` },
+    { t: `Serum protein electrophoresis only`,
+      n: `ไม่ตอบคำถาม pulmonary–renal syndrome` },
+    { t: `HbA1c and fundoscopy for diabetic retinopathy`,
+      n: `ไม่เกี่ยวกับภาพทางคลินิกนี้` }
+  ],
+  why: `Glomerular hematuria + RBC casts + creatinine ↑ ภายใน **2 สัปดาห์–3 เดือน** = **RPGN** · ร่วมกับ hemoptysis/hypoxemia = **pulmonary–renal syndrome** → **ANCA-associated vasculitis** หรือ **anti-GBM disease** → ส่ง ANCA (แยก MPO/PR3) + anti-GBM ด่วน และพิจารณา biopsy เร็ว (มักพบ **crescent** จาก parietal epithelial cell) · complement ปกติไม่ตัด GN (AAV, IgAN มัก C3 ปกติ)`,
+  key: [
+    `Time frame: **acute nephritis ~2 wk · RPGN 2 wk–3 mo · chronic GN > 3 mo**`,
+    `Acute nephritic: edema + HT + glomerular hematuria + proteinuria + oliguria/AKI`,
+    `Red flags: Cr ↑, oliguria, pulmonary hemorrhage, severe HT, systemic disease (purpura, arthritis, neuropathy)`,
+    `Nephritic work-up: C3/C4, ANA/anti-dsDNA, **ANCA (MPO/PR3), anti-GBM**`
+  ],
+  ref: `Slides 25–26 · Glomerular syndromes · เอกสารคำสอน ตารางที่ 4, 10`
+},
+{
+  id: 'L2-08', lec: 2, topic: 'ns', y: 3, at: 'D',
+  stem: `A 24-year-old man with newly diagnosed Hodgkin lymphoma develops abrupt-onset anasarca over 1 week.`,
+  labs: [`Urine protein 12 g/day; serum albumin 1.4 g/dL; cholesterol 410 mg/dL`, `BP 118/72 mmHg; urine sediment bland; creatinine normal`],
+  q: `Which kidney biopsy finding is most expected?`,
+  ok: { t: `Normal glomeruli on light microscopy, no immune deposits on IF, and diffuse foot process effacement on EM`,
+        n: `ถูก — minimal change disease` },
+  no: [
+    { t: `GBM thickening with silver-stain "spikes" on light microscopy and subepithelial electron-dense deposits on EM`,
+      n: `MN: onset ค่อยเป็นค่อยไป สัมพันธ์กับ solid tumor มากกว่า lymphoma` },
+    { t: `Segmental sclerosis in some glomeruli with segmental foot process effacement`,
+      n: `เป็นภาพของ adaptive FSGS` },
+    { t: `Mesangial IgA deposits with mesangial hypercellularity`,
+      n: `IgAN → hematuria เด่น` },
+    { t: `Congo red–positive deposits with apple-green birefringence`,
+      n: `amyloidosis: อายุมาก + systemic signs` }
+  ],
+  why: `**Abrupt-onset**, heavy proteinuria (> 10 g), **albumin < 2 g/dL**, **bland sediment** (hematuria < 20%), ไม่มี HT + **Hodgkin lymphoma** = **minimal change disease** · Biopsy: LM ปกติ · IF ไม่มี deposit · **EM = diffuse foot process effacement** · Pathogenesis: T-cell dysregulation → **Th2 cytokine (IL-13) ↑, Treg ↓**, soluble mediators (ANGPTL4, CD80, c-mip) · associations: NSAIDs, Hodgkin, allergy · ตอบสนอง steroid ดีที่สุด`,
+  key: [
+    `MCD: abrupt + heavy + bland sediment + **NSAIDs / Hodgkin / allergy**`,
+    `EM foot process effacement พบได้หลายโรค — ไม่ยืนยัน MCD ลำพัง`,
+    `Steroid response: **MCD > FSGS (tip) > FSGS > MN** · Hematuria in NS: **FSGS > MN > MCD**`,
+    `Podocytopathy = MCD & FSGS`
+  ],
+  ref: `Slides 36–40 · Nephrotic syndrome, Minimal change disease`
+},
+{
+  id: 'L2-09', lec: 2, topic: 'ns', y: 3, at: 'A',
+  stem: `A 38-year-old man with a BMI of 43 kg/m² and obstructive sleep apnea is found to have proteinuria of 4.5 g/day at a check-up. Kidney biopsy shows FSGS with glomerulomegaly; EM shows segmental foot process effacement.`,
+  labs: [`Serum albumin 3.9 g/dL; no edema; creatinine 1.1 mg/dL`],
+  q: `Which classification and management are most appropriate?`,
+  ok: { t: `Secondary (adaptive) FSGS; weight reduction and RAAS blockade without immunosuppression`,
+        n: `ถูก — nephrotic-range proteinuria แต่ albumin ปกติ + segmental effacement + obesity` },
+  no: [
+    { t: `Primary FSGS; start high-dose glucocorticoids for at least 16 weeks`,
+      n: `primary FSGS: full NS + hypoalbuminemia + diffuse effacement` },
+    { t: `Genetic FSGS; start a calcineurin inhibitor such as cyclosporine`,
+      n: `ไม่มีประวัติครอบครัว/syndromic และ genetic FSGS ก็ไม่ใช้ยากดภูมิ` },
+    { t: `Minimal change disease; start glucocorticoids and expect rapid complete remission within weeks`,
+      n: `biopsy เห็น sclerosis ชัด` },
+    { t: `FSGS of undetermined cause; start rituximab to induce remission`,
+      n: `undetermined cause ไม่ให้ยากดภูมิ และเคสนี้มีสาเหตุชัด (obesity)` }
+  ],
+  why: `Proteinuria nephrotic range แต่ **albumin ปกติ/ไม่บวม** + **segmental** foot process effacement + glomerulomegaly + obesity = **adaptive (secondary) FSGS** จาก glomerular hypertension/hyperfiltration ในจำนวน nephron ปกติ · รักษา: แก้สาเหตุ (ลดน้ำหนัก) + supportive (ACEI/ARB) — **ไม่ให้ steroid** (ไม่ได้ประโยชน์ เสี่ยงผลข้างเคียง)`,
+  key: [
+    `FSGS = lesion ไม่ใช่ diagnosis → จำแนก **primary / secondary / genetic / undetermined** (KDIGO 2021)`,
+    `Primary: NS + **diffuse** effacement, onset เร็ว → immunosuppression`,
+    `Secondary: virus (HIV, CMV, B19) · drug (heroin, pamidronate, IFN, lithium, mTORi, CNI) · adaptive (obesity, reflux, ↓nephron mass, sickle cell)`,
+    `Genetic: ACTN4, TRPC6, CD2AP, INF2, NPHS2 → genetic counseling, no steroid`
+  ],
+  ref: `Slides 41–42 · FSGS, Types of FSGS`
+},
+{
+  id: 'L2-10', lec: 2, topic: 'ns', y: 3, at: 'C',
+  stem: `A 66-year-old man with a 40-pack-year smoking history has progressive leg edema over 4 months. Kidney biopsy shows diffuse GBM thickening with silver-stain "spikes", granular capillary-wall IgG, subepithelial electron-dense deposits, and negative PLA2R tissue staining.`,
+  labs: [`Urine protein 8 g/day; serum albumin 2.2 g/dL; few RBCs`, `Serum anti-PLA2R: negative; ANA: negative; HBsAg: negative`],
+  q: `What is the most appropriate next step?`,
+  ok: { t: `Search for secondary causes, particularly a solid malignancy such as lung cancer`,
+        n: `ถูก — MN ที่ PLA2R ลบทั้ง serum และ tissue ในชายสูงอายุสูบบุหรี่ → หา secondary MN` },
+  no: [
+    { t: `Diagnose primary PLA2R-associated MN despite negative serology and start rituximab`,
+      n: `PLA2R ลบทั้งในเลือดและในชิ้นเนื้อ` },
+    { t: `Reclassify as minimal change disease and start prednisolone`,
+      n: `MCD ไม่มี subepithelial deposit หรือ GBM หนา` },
+    { t: `Repeat anti-PLA2R in 6 months without further evaluation`,
+      n: `พลาดการหาสาเหตุที่รักษาได้` },
+    { t: `Combine an ACE inhibitor with an ARB to maximally reduce proteinuria`,
+      n: `ไม่แนะนำ ACEI + ARB (เสี่ยง hyperK/AKI โดยไม่คุ้ม)` }
+  ],
+  why: `**MN**: subepithelial immune deposits → podocyte injury → proteinuria (LM: GBM หนา + **spikes**; EM: deposit ด้านนอก GBM) onset ค่อยเป็นค่อยไป · **PLA2R-associated ≈ 55% ของ MN ทั้งหมด** (~80% ของ primary), **THSD7A 1–3%**, **secondary ≈ 30%** · เมื่อ PLA2R ลบ + ชายสูงอายุสูบบุหรี่ → ต้องหา **secondary cause** โดยเฉพาะ **solid malignancy** (lung, breast, colon, kidney)`,
+  key: [
+    `Secondary MN: **SLE (class V)**, HBV/HCV/syphilis, drugs (**NSAIDs, gold, penicillamine**, lithium, mercury), **malignancy**`,
+    `Anti-PLA2R ลบ ไม่ตัด MN และไม่ตัด secondary cause`,
+    `KDIGO 2021: NS + anti-PLA2R บวก + ไตปกติ อาจวินิจฉัย MN ได้โดยไม่ต้อง biopsy`,
+    `Antigens: PLA2R, THSD7A, NELL-1, EXT1/2 (lupus), Sema3B`
+  ],
+  ref: `Slides 42–44 · Membranous nephropathy, Antibodies in MN`
+},
+{
+  id: 'L2-11', lec: 2, topic: 'ns', y: 2, at: 'B',
+  stem: `A 52-year-old woman with membranous nephropathy (serum albumin 1.8 g/dL, proteinuria 11 g/day) suddenly develops bilateral flank pain and gross hematuria, followed by anuria. Her creatinine rises from 0.9 to 3.8 mg/dL within 3 days.`,
+  labs: [],
+  q: `What is the most likely cause of her acute kidney injury?`,
+  ok: { t: `Bilateral renal vein thrombosis`,
+        n: `ถูก — MN + albumin ต่ำมาก = hypercoagulable สูงสุด · flank pain + gross hematuria → anuria` },
+  no: [
+    { t: `Superimposed crescentic anti-GBM disease`,
+      n: `เป็นไปได้น้อย และไม่อธิบาย flank pain เฉียบพลัน` },
+    { t: `Acute urinary retention from a neurogenic bladder`,
+      n: `ไม่มีประวัติ และไม่ทำให้ gross hematuria` },
+    { t: `Pigment nephropathy from rhabdomyolysis`,
+      n: `ไม่มีประวัติกล้ามเนื้อบาดเจ็บ` },
+    { t: `Relapse of minimal change disease`,
+      n: `ผู้ป่วยเป็น MN` }
+  ],
+  why: `NS เป็น **hypercoagulable state** (เสีย anticoagulant protein ทางปัสสาวะ, ตับสร้าง procoagulant เพิ่ม) — **MN เสี่ยงสูงสุด** โดยเฉพาะ albumin ต่ำมาก · **Bilateral RVT** แสดงด้วย **flank pain + gross hematuria ตามด้วย anuria/AKI** (slide AKI in NS) · การให้ anticoagulant ป้องกันต้องชั่งความเสี่ยงเลือดออกรายบุคคล`,
+  key: [
+    `AKI in NS: hypoperfusion (anasarca แต่ intravascular volume ต่ำ), intrarenal hemodynamic change, tubular injury, drugs, **bilateral RVT**`,
+    `Thrombosis risk สูงสุดใน **MN + albumin ต่ำ**`,
+    `Complications of NS: volume ↓/↑, AKI, infection, VTE, hyperlipidemia`
+  ],
+  ref: `Slide 24 · AKI in nephrotic syndrome · เอกสารคำสอน หัวข้อ 4`
+},
+{
+  id: 'L2-12', lec: 2, topic: 'dkd', y: 3, at: 'E',
+  stem: `A 54-year-old man has had type 2 diabetes for 3 years (HbA1c 7.2%). Over 3 weeks he develops nephrotic syndrome. Fundoscopy shows no diabetic retinopathy.`,
+  labs: [`Urine: dysmorphic RBCs and RBC casts`, `eGFR 90 → 55 mL/min/1.73 m² over 2 months`],
+  q: `What is the most appropriate next step?`,
+  ok: { t: `Perform a kidney biopsy, because several features suggest non-diabetic kidney disease`,
+        n: `ถูก — DM สั้น ไม่มี DR, NS ฉับพลัน, active sediment, eGFR ลดเร็ว = atypical` },
+  no: [
+    { t: `Attribute the findings to diabetic nephropathy and intensify glycemic and blood pressure control`,
+      n: `มีหลาย atypical features ที่ไม่เข้ากับ DKD` },
+    { t: `Add an ARB to his ACE inhibitor for dual RAAS blockade`,
+      n: `ไม่แนะนำ dual blockade` },
+    { t: `Start an SGLT2 inhibitor and recheck ACR in 1 year`,
+      n: `ดีสำหรับ DKD แต่ไม่ตอบคำถามว่ามีโรคอื่นที่รักษาได้หรือไม่` },
+    { t: `Monitor with weekly urine dipstick only`,
+      n: `ไม่พอสำหรับภาวะที่ไตเสื่อมเร็ว` }
+  ],
+  why: `ลักษณะที่ควรสงสัย **non-diabetic kidney disease**: DM ระยะสั้น/ไม่มี retinopathy · **nephrotic syndrome ฉับพลัน** · **active sediment (RBC, cast)** · **eGFR ลดเร็ว** (> 5 mL/min/yr; ที่นี่ 35 ใน 2 เดือน) · DKD ทั่วไปค่อยเป็นค่อยไปและ sediment ไม่ active → **biopsy** เพื่อหาโรคที่รักษาได้`,
+  key: [
+    `Atypical DKD → biopsy: rapid eGFR ↓, sudden NS/albuminuria, **active sediment**, no DR or T1DM < 5 yr, refractory HT, eGFR ↓ > 30% หลังเริ่ม RAASi, systemic disease`,
+    `DKD ไม่จำเป็นต้องดำเนินจาก micro → macroalbuminuria → eGFR ↓ เสมอ — ติดตามทั้ง ACR และ eGFR`,
+    `Diabetic nephropathy pathology: GBM หนา, mesangial expansion, nodular sclerosis`
+  ],
+  ref: `Slides 31, 45–46 · Nephrotic syndrome groups, Diabetic nephropathy`
+},
+{
+  id: 'L2-13', lec: 2, topic: 'dkd', y: 3, at: 'D',
+  stem: `A 60-year-old woman with type 2 diabetes, CKD (eGFR 52 mL/min/1.73 m²) and albuminuria (ACR 600 mg/g) on losartan is started on dapagliflozin. Two weeks later her eGFR is 47 mL/min/1.73 m²; she is euvolemic, BP is stable and K⁺ is 4.6 mmol/L.`,
+  labs: [],
+  q: `Which mechanism best explains this early change in eGFR?`,
+  ok: { t: `Restored tubuloglomerular feedback causing afferent arteriolar constriction`,
+        n: `ถูก — ↓ intraglomerular pressure → eGFR dip เล็กน้อยที่คาดได้ (hemodynamic) และปกป้องไตระยะยาว` },
+  no: [
+    { t: `Efferent arteriolar dilation caused by angiotensin II blockade`,
+      n: `เป็นกลไกของ ACEI/ARB ไม่ใช่ SGLT2i` },
+    { t: `Acute tubular necrosis caused by heavy glycosuria and tubular glucose toxicity`,
+      n: `ไม่ใช่กลไกของ eGFR dip นี้` },
+    { t: `Prerenal AKI from osmotic diuresis that requires stopping the drug`,
+      n: `euvolemic และลดเพียง ~10% ซึ่งคาดได้ ไม่ต้องหยุดยา` },
+    { t: `Direct podocyte injury by SGLT2 inhibitors causing loss of filtration surface`,
+      n: `ไม่มีกลไกนี้` }
+  ],
+  why: `ใน DM: SGLT2 ที่ proximal tubule ดูดกลับ glucose + Na⁺ มาก → Na⁺ ถึง **macula densa** น้อย → TGF "ปิด" → afferent dilate → hyperfiltration · **SGLT2i** ลดการดูดกลับ → Na⁺ ถึง macula densa ↑ → **restore TGF → afferent constriction** → glomerular pressure ↓ → proteinuria ↓ และ **eGFR dip ช่วงแรก** (reversible) ซึ่งไม่ใช่เหตุให้หยุดยา`,
+  key: [
+    `SGLT2i: **restore TGF → ↓ intraglomerular pressure → ↓ proteinuria**`,
+    `eGFR dip เล็กน้อยช่วงแรก = คาดได้ · ลดมาก/มีอาการ → หา AKI`,
+    `KDIGO 2022: T2DM + CKD **eGFR ≥ 20** แนะนำ SGLT2i`,
+    `ระวัง volume depletion, euglycemic DKA (sick-day rules) · ห้าม ACEI + ARB`
+  ],
+  ref: `Slide 47 · SGLT2i and kidney`
+},
+{
+  id: 'L2-14', lec: 2, topic: 'ns', y: 2, at: 'A',
+  stem: `A 64-year-old man has 6 months of weight loss, fatigue, leg edema and light-headedness on standing. Examination shows macroglossia, periorbital purpura and bilateral carpal tunnel syndrome. Echocardiography shows thick ventricular walls with a granular "sparkling" myocardium.`,
+  labs: [`Urine protein 7 g/day; serum albumin 2.1 g/dL`],
+  q: `Which approach most appropriately establishes the diagnosis?`,
+  ok: { t: `Immunofixation with free light chains, plus a fat pad aspirate (± marrow) stained with Congo red, then amyloid typing`,
+        n: `ถูก — หา monoclonal protein + พิสูจน์ amyloid ในเนื้อเยื่อ (apple-green birefringence) + typing` },
+  no: [
+    { t: `Serum protein electrophoresis alone, since finding an M-spike is enough to confirm AL amyloidosis and start chemotherapy`,
+      n: `electrophoresis อาจพลาด clone เล็ก และ monoclonal gammopathy ไม่ยืนยันว่า amyloid เป็นชนิด AL` },
+    { t: `Serum anti-PLA2R antibody, since a positive result avoids the need for tissue`,
+      n: `ใช้กับ MN` },
+    { t: `Kidney biopsy examined only with PAS and silver stains for "spikes and holes"`,
+      n: `spikes/holes เป็นของ MN — amyloid ต้องย้อม Congo red` },
+    { t: `Echocardiography alone, since a sparkling myocardium makes tissue diagnosis unnecessary`,
+      n: `echo ชี้นำแต่ไม่ยืนยันชนิด amyloid` }
+  ],
+  why: `NS + orthostatic hypotension + carpal tunnel + **macroglossia + periorbital purpura** + infiltrative cardiomyopathy = **AL amyloidosis** (light chain misfolding → fibrils + SAP + GAG) · Work-up: หา monoclonal protein (**serum/urine immunofixation + free light chains**) + tissue: **fat pad aspirate (60–90%) ± bone marrow** (รวม ~85%) ย้อม **Congo red → apple-green birefringence** ใต้ polarized light → **typing** (mass spectrometry) · ถ้าลบแต่สงสัยสูง → biopsy อวัยวะ (ไต/ตับ ~90%)`,
+  key: [
+    `AL = light chain (plasma cell) · AA = chronic inflammation (RA, bronchiectasis, Crohn, FMF)`,
+    `Signs: macroglossia, periorbital purpura, shoulder-pad sign, carpal tunnel, orthostatic hypotension`,
+    `**Congo red + apple-green birefringence**`,
+    `NS groups: podocytopathy (MCD/FSGS) · immune complex (MN) · deposition without inflammation (amyloid) · DKD`
+  ],
+  ref: `Slides 31, 48–51 · Amyloidosis, Lab testing for nephrotic proteinuria`
+},
+{
+  id: 'L2-15', lec: 2, topic: 'gfb', y: 2, at: 'C',
+  stem: `A 26-year-old woman with SLE has hematuria with RBC casts, proteinuria of 2 g/day, BP 160/100 mmHg, and a creatinine rise from 0.8 to 1.9 mg/dL over 3 weeks. Kidney biopsy shows large subendothelial immune deposits, endocapillary hypercellularity and a few cellular crescents.`,
+  labs: [],
+  q: `Which statement best links the pathology to her nephritic presentation?`,
+  ok: { t: `Subendothelial deposits face the capillary lumen, so they activate complement and recruit circulating leukocytes`,
+        n: `ถูก — deposit ฝั่งเลือด → inflammation ใน capillary (endocapillary proliferation) → nephritic` },
+  no: [
+    { t: `Subendothelial deposits lie beneath the podocytes, outside the GBM, and mainly cause foot process effacement with a bland sediment`,
+      n: `นั่นคือ subepithelial (เช่น MN) → proteinuria เด่น` },
+    { t: `Crescents arise from proliferating mesangial cells inside the capillary tuft`,
+      n: `crescent มาจาก parietal epithelial cells (+ macrophage) ใน Bowman's space = extracapillary` },
+    { t: `Normal C3 and C4 levels would exclude an immune-complex glomerulonephritis`,
+      n: `complement ปกติไม่ตัด GN` },
+    { t: `Subepithelial deposits are more inflammatory because they are in contact with blood`,
+      n: `กลับกัน — subepithelial ถูก GBM กั้นจากเลือด` }
+  ],
+  why: `ตำแหน่ง deposit เชื่อม pathology กับ syndrome: **subendothelial** อยู่ฝั่งเลือด → complement/leukocyte เข้าถึง → **endocapillary proliferation → nephritic** (hematuria, RBC cast, HT, AKI) เช่น LN class III/IV, MPGN · **subepithelial** อยู่ใต้ podocyte ถูก GBM กั้น → podocyte injury → **proteinuria เด่น (nephrotic)** เช่น MN · **crescent** (extracapillary proliferation) จาก **parietal epithelial cells** เมื่อ capillary wall แตก → RPGN`,
+  key: [
+    `**Subendothelial → nephritic · Subepithelial → nephrotic**`,
+    `Endocapillary = ใน capillary · Extracapillary (crescent) = parietal epithelial cell`,
+    `Cell–disease: mesangial (IgAN, DN) · endothelial (AAV, LN, HUS, DN) · podocyte (FSGS, DN) · PEC (crescentic GN, FSGS)`,
+    `Nephritic/nephrotic overlap: lupus nephritis, MPGN`
+  ],
+  ref: `Slides 11, 24, 28 · Key cell responses, AKI in GN, Differential diseases`
+},
+{
+  id: 'L2-16', lec: 2, topic: 'sign', y: 2, at: 'B',
+  stem: `A 30-year-old woman with nephrotic syndrome has serum cholesterol 420 mg/dL and triglycerides 380 mg/dL. Her urine sediment contains round cells filled with refractile droplets that show a "Maltese cross" under polarized light.`,
+  labs: [],
+  q: `Which statement is correct?`,
+  ok: { t: `They are oval fat bodies; her hyperlipidemia reflects reduced lipoprotein lipase activity and PCSK9-mediated LDL-receptor loss`,
+        n: `ถูก — lipiduria + กลไก hyperlipidemia ใน NS` },
+  no: [
+    { t: `They are calcium oxalate crystals, suggesting concurrent ethylene glycol ingestion`,
+      n: `Ca-oxalate เป็น crystal รูปซองจดหมาย/dumbbell ไม่ใช่เซลล์ที่มีไขมัน` },
+    { t: `They are oval fat bodies; her hypercholesterolemia results mainly from increased hepatic LDL-receptor expression and lipoprotein lipase activity`,
+      n: `ครึ่งถูกครึ่งผิด — oval fat bodies ถูก แต่ LDL receptor "ลดลง" (PCSK9 ↑) และ lipoprotein lipase "ลดลง" ไม่ใช่เพิ่ม` },
+    { t: `They are RBC casts; the Maltese cross pattern is specific for glomerular bleeding`,
+      n: `Maltese cross = cholesterol ester ใต้ polarized light` },
+    { t: `They are oval fat bodies; their presence effectively excludes minimal change disease`,
+      n: `lipiduria เป็นลักษณะของ NS ทุกสาเหตุ รวม MCD` }
+  ],
+  why: `**Lipiduria** ใน NS: lipoprotein ผ่าน GFB ที่เสีย → tubular epithelial cell กลืนไขมัน → **oval fat bodies** · cholesterol ester ใต้ polarized light เห็นเป็น **"Maltese cross"** · **Hyperlipidemia**: การกำจัดลด (**lipoprotein lipase ↓, LDL receptor ↓**) + การสร้างเปลี่ยน (**PCSK9 ↑** ทำลาย LDL receptor, HMG-CoA reductase, ANGPTL4) → cholesterol & TG สูง, HDL function ผิดปกติ`,
+  key: [
+    `NS criteria: edema, proteinuria **> 3.5 g/d**, albumin **< 3 (หรือ 2.5) g/dL**, hypercholesterolemia, lipiduria`,
+    `Oval fat body + **Maltese cross** (polarized) = lipiduria`,
+    `**PCSK9 ↑ → LDL-R ↓** · **LPL ↓ → TG ↑**`,
+    `Foamy urine: มีเพียง **20–30%** ที่มี proteinuria จริง → ต้องยืนยันด้วยการตรวจ`
+  ],
+  ref: `Slides 19, 21–22 · Foamy urine, Hyperlipidemia, Lipiduria`
+}
+];
+
+</script>
+<script>
+(function(){
+'use strict';
+const LETTERS = ['A','B','C','D','E'];
+const SEC_PER_Q = 75;                       // 40 ข้อ × 75 วินาที = 50 นาที
+const KEY = 'kub2-mock-exam-session-v1';
+const HKEY = 'kub2-mock-exam-history-v1';
+const TKEY = 'kub2-mock-exam-theme';
+const LECS = window.KUB_LECS, TOPICS = window.KUB_TOPICS, QUESTIONS = window.KUB_QUESTIONS;
+
+/* place the correct option at its assigned letter */
+const QMAP = {};
+QUESTIONS.forEach(q => {
+  const opts = q.no.map(o => ({ t:o.t, n:o.n, ok:false }));
+  const ai = LETTERS.indexOf(q.at);
+  opts.splice(ai, 0, { t:q.ok.t, n:q.ok.n, ok:true });
+  q.opts = opts; q.ans = ai; QMAP[q.id] = q;
+});
+
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+let S = null, qEnter = 0, tickId = null, lastSave = 0, navOpen = false, reviewFilter = 'wrong';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const mmss = sec => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec/60), s = sec % 60; return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); };
+const pct = (a,b) => b ? Math.round(a / b * 100) : 0;
+const status = p => p >= 80 ? 's-ok' : p >= 50 ? 's-warn' : 's-bad';
+const statusTH = { 's-ok':'แข็ง', 's-warn':'พอใช้', 's-bad':'จุดอ่อน' };
+const stars = y => '★'.repeat(y) + '☆'.repeat(3 - y);
+function save(){ if(S){ store.set(KEY, S); lastSave = Date.now(); } }
+function show(v){ ['vStart','vExam','vResult'].forEach(id => $(id).classList.toggle('active', id === v)); window.scrollTo(0,0); }
+
+/* ── theme ── */
+(function(){
+  const t = store.get(TKEY);
+  if(t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  $('themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next); store.set(TKEY, next);
+  });
+})();
+
+/* ── modal / toast ── */
+function modal({ title, body, ok, cancel, onOk }){
+  $('mTitle').textContent = title; $('mBody').innerHTML = body;
+  $('mOk').textContent = ok || 'ตกลง';
+  $('mCancel').textContent = cancel || 'ยกเลิก'; $('mCancel').classList.toggle('hidden', cancel === false);
+  $('modal').classList.remove('hidden'); $('mOk').focus();
+  const close = () => { $('modal').classList.add('hidden'); $('mOk').onclick = null; $('mCancel').onclick = null; };
+  $('mOk').onclick = () => { close(); onOk && onOk(); };
+  $('mCancel').onclick = close;
+}
+let toastT = 0;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 4200); }
+
+/* ── formula sheet (shared) ── */
+function sheetHTML(open){
+  const rows = [
+    ['Winter\'s formula','PCO₂ = 1.5 × HCO₃⁻ + 8 ± 2'],
+    ['Metabolic alkalosis','PCO₂ ↑ 0.6–0.7 ต่อ HCO₃⁻ ↑ 1'],
+    ['Respiratory acidosis','HCO₃⁻ ↑ 1 (acute) / 3.5–5 (chronic) ต่อ PCO₂ ↑ 10'],
+    ['Respiratory alkalosis','HCO₃⁻ ↓ 2 (acute) / 4–5 (chronic) ต่อ PCO₂ ↓ 10'],
+    ['Anion gap','Na⁺ − (Cl⁻ + HCO₃⁻) = 12 ± 2 ; + 2.5 × (4 − alb g/dL)'],
+    ['ΔAG / ΔHCO₃⁻','< 1 HAGMA+NAGMA · 1–2 HAGMA · > 2 HAGMA+met. alk'],
+    ['Urine anion gap','U-Na⁺ + U-K⁺ − U-Cl⁻ ; ลบ = GI , บวก = renal'],
+    ['Urine osmolal gap','measured − [2(Na⁺+K⁺) + BUN/2.8 + Glu/18] ; NH₄⁺ ≈ UOG/2'],
+    ['Plasma osmolal gap','measured − [2Na⁺ + Glu/18 + BUN/2.8] ; > 25 → toxic alcohol'],
+    ['FEHCO₃⁻','> 15% ระหว่าง HCO₃⁻ loading → proximal RTA'],
+    ['Net acid excretion','TA + NH₄⁺ − HCO₃⁻ ; filtered HCO₃⁻ ~4,300 mEq/d'],
+    ['Metabolic alkalosis','urine Cl⁻ < 20 = Cl-responsive ; > 20 → ดู BP / renin / aldo'],
+    ['Proteinuria','ปกติ < 150 mg/d ; nephrotic > 3.5 g/d ; dipstick 1+ 30 · 2+ 100 · 3+ 300 · 4+ 1,000 mg/dL'],
+    ['Nephrotic syndrome','edema + > 3.5 g/d + alb < 3 (2.5) + hyperchol + lipiduria'],
+    ['Glomerular hematuria','> 2 RBC/HPF ; acanthocyte ≥ 5% ; dysmorphic > 50% ; RBC cast'],
+    ['Time frame','acute nephritis ~2 wk · RPGN 2 wk–3 mo · chronic GN > 3 mo'],
+    ['AKI (KDIGO 2012)','Cr ↑ ≥ 0.3 ใน 48 h / ≥ 1.5× ใน 7 d / UO < 0.5 mL/kg/h × 6 h']
+  ];
+  return `<details class="sheet card"${open ? ' open' : ''}><summary>สูตร & ตารางที่ต้องท่องก่อนสอบ</summary>
+  <table class="formula" style="margin-top:12px">${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+  <h2 style="margin:18px 0 8px">Investigation of RTA (slide 41)</h2>
+  <div class="tbl-wrap"><table class="rta"><thead><tr><th>Type</th><th>K⁺</th><th>Urine pH</th><th>UAG</th><th>U–B PCO₂</th><th>อื่น ๆ</th></tr></thead><tbody>
+  <tr><td>Classic dRTA</td><td>↓</td><td>&gt; 5.5</td><td>+</td><td>&lt; 30</td><td>CaP stone, nephrocalcinosis</td></tr>
+  <tr><td>Voltage dRTA</td><td>↑</td><td>&gt; 5.5</td><td>+</td><td>&lt; 30</td><td>obstruction, sickle cell</td></tr>
+  <tr><td>Back-leak dRTA</td><td>↓</td><td>&gt; 5.5</td><td>+</td><td>&gt; 30</td><td>amphotericin B</td></tr>
+  <tr><td>Proximal (type 2)</td><td>↓</td><td>≤ 5.5 (steady)</td><td>− / +</td><td>—</td><td>FEHCO₃⁻ &gt; 15%, Fanconi</td></tr>
+  <tr><td>Type 4</td><td>↑</td><td>&lt; 5.5</td><td>+ / −</td><td>&gt; 30</td><td>aldo deficiency/resistance</td></tr>
+  </tbody></table></div></details>`;
+}
+
+/* ── START ── */
+function renderStart(){
+  const saved = store.get(KEY);
+  const hist = store.get(HKEY) || [];
+  const n1 = QUESTIONS.filter(q => q.lec === 1).length, n2 = QUESTIONS.filter(q => q.lec === 2).length, nAll = QUESTIONS.length;
+  const topicList = lec => Object.keys(TOPICS).filter(k => TOPICS[k].lec === lec).map(k => {
+    const c = QUESTIONS.filter(q => q.topic === k).length;
+    return `<li>${esc(TOPICS[k].th)} <span class="cnt">· ${c}</span></li>`;
+  }).join('');
+  let resume = '';
+  if(saved && saved.ids && !saved.submitted){
+    const answered = saved.ids.filter(id => saved.ans[id] != null).length;
+    const left = saved.mode === 'exam' ? `เหลือเวลา ${mmss((saved.endAt - Date.now())/1000)}` : 'โหมดฝึก';
+    resume = `<div class="card resume"><p><b>มีข้อสอบที่ทำค้างไว้</b> — ตอบแล้ว ${answered}/${saved.ids.length} ข้อ · ${left}</p><button class="btn primary" type="button" data-act="resume">ทำต่อ →</button></div>`;
+  } else if(saved && saved.submitted){
+    const ok = saved.ids.filter(id => saved.ans[id] === QMAP[id].ans).length;
+    resume = `<div class="card resume" style="border-color:var(--line);background:var(--surface)"><p>ผลครั้งล่าสุด: <b class="mono">${ok}/${saved.ids.length}</b> (${pct(ok, saved.ids.length)}%)</p><button class="btn" type="button" data-act="lastresult">ดูผลและเฉลย</button></div>`;
+  }
+  const histHTML = hist.length ? `<div class="card"><h2>ประวัติการทำข้อสอบ</h2><div class="tbl-wrap"><table class="hist"><thead><tr><th>วันที่</th><th>ชุด</th><th>โหมด</th><th>คะแนน</th><th>เวลา</th></tr></thead><tbody>${hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(setName(h.set))}</td><td>${h.mode === 'exam' ? 'สอบจริง' : 'ฝึก'}</td><td class="num">${h.ok}/${h.n} (${h.pct}%)</td><td class="num">${mmss(h.used)}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+
+  $('vStart').innerHTML = `
+  <div class="hero">
+    <p class="eyebrow">499328 Urinary System 2 · แพทย์ปี 3</p>
+    <h1>Patho KUB II — Mock Exam</h1>
+    <p class="lede">ข้อสอบ MCQ 5 ตัวเลือก โจทย์ภาษาอังกฤษแนว case scenario ตามรูปแบบข้อสอบจริงของรายวิชา เฉลยภาษาไทยทุกตัวเลือก พร้อมสิ่งที่ควรจำ และวิเคราะห์จุดอ่อนรายหัวข้อหลังส่ง</p>
+    <div class="facts"><div><b>${nAll}</b><span>ข้อ</span></div><div><b>${nAll * SEC_PER_Q / 60}</b><span>นาที</span></div><div><b>5</b><span>ตัวเลือก / ข้อ</span></div><div><b>2</b><span>Lectures</span></div></div>
+  </div>
+  ${resume}
+  <div class="start-grid">
+    <div class="card">
+      <h2><span class="n">1</span>เลือกชุดข้อสอบ</h2>
+      <div class="choices" role="radiogroup" aria-label="ชุดข้อสอบ">
+        <label class="choice"><input type="radio" name="set" value="all" checked><div><div class="ct">รวม 2 Lec</div><div class="cd">${LECS[1].code} + ${LECS[2].code} แยกตอนตาม Lec</div></div><span class="cm">${nAll} ข้อ · ${nAll*SEC_PER_Q/60} นาที</span></label>
+        <label class="choice"><input type="radio" name="set" value="1"><div><div class="ct">${LECS[1].code} · ${esc(LECS[1].short)}</div><div class="cd">${esc(LECS[1].name)}</div></div><span class="cm">${n1} ข้อ · ${n1*SEC_PER_Q/60} นาที</span></label>
+        <label class="choice"><input type="radio" name="set" value="2"><div><div class="ct">${LECS[2].code} · ${esc(LECS[2].short)}</div><div class="cd">${esc(LECS[2].name)}</div></div><span class="cm">${n2} ข้อ · ${n2*SEC_PER_Q/60} นาที</span></label>
+      </div>
+      <h2><span class="n">2</span>เลือกโหมด</h2>
+      <div class="choices" role="radiogroup" aria-label="โหมด">
+        <label class="choice"><input type="radio" name="mode" value="exam" checked><div><div class="ct">สอบจริง (จับเวลา)</div><div class="cd">นับถอยหลัง 75 วินาที/ข้อ ส่งอัตโนมัติเมื่อหมดเวลา เฉลยหลังส่ง</div></div></label>
+        <label class="choice"><input type="radio" name="mode" value="practice"><div><div class="ct">ฝึกทีละข้อ</div><div class="cd">ตอบแล้วเห็นเฉลยทันที จับเวลาเดินหน้า</div></div></label>
+      </div>
+      <label class="check"><input type="checkbox" id="optShuffle"> สลับลำดับข้อ (ภายในแต่ละ Lec)</label>
+      <button class="btn primary big" type="button" data-act="start">เริ่มทำข้อสอบ →</button>
+      <p class="hint">คีย์ลัด: <kbd>1</kbd>–<kbd>5</kbd> หรือ <kbd>A</kbd>–<kbd>E</kbd> เลือกคำตอบ · <kbd>←</kbd> <kbd>→</kbd> เปลี่ยนข้อ · <kbd>F</kbd> ปักธง · ปุ่ม ✕ ข้างตัวเลือก = ตัดช้อยที่ไม่ใช่ออก</p>
+    </div>
+    <div class="card scope">
+      <h2>ขอบเขตเนื้อหา</h2>
+      <h3><span class="chip l1">${LECS[1].code}</span> ${esc(LECS[1].short)} <span class="faint small">${n1} ข้อ</span></h3>
+      <ul>${topicList(1)}</ul>
+      <h3><span class="chip l2">${LECS[2].code}</span> ${esc(LECS[2].short)} <span class="faint small">${n2} ข้อ</span></h3>
+      <ul>${topicList(2)}</ul>
+      <p class="note">อิง Table of specification ของรายวิชา: Metabolic disturbance & RTA <b>8 ข้อ</b> และ Clinical approach to glomerular diseases <b>5 ข้อ</b> (MCQ 5 ตัวเลือก ภาษาอังกฤษ 100%) — ชุดนี้ขยายเป็น ${n1} : ${n2} ตามสัดส่วนเดียวกัน · เฉลยกระจาย A–E เท่ากัน ข้อละ 8</p>
+    </div>
+  </div>
+  ${histHTML}
+  ${sheetHTML(false)}`;
+  $('topMid').textContent = '';
+  $('timer').classList.add('hidden'); $('pstrip').classList.add('hidden');
+  show('vStart');
+}
+function setName(set){ return set === 'all' ? 'รวม 2 Lec' : set === '1' ? LECS[1].code : set === '2' ? LECS[2].code : 'ทำซ้ำข้อที่พลาด'; }
+
+$('vStart').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const act = b.dataset.act;
+  if(act === 'resume'){ S = store.get(KEY); resumeSession(); }
+  else if(act === 'lastresult'){ S = store.get(KEY); reviewFilter = 'wrong'; renderResult(); }
+  else if(act === 'start'){
+    const set = document.querySelector('input[name="set"]:checked').value;
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+    const shuffle = $('optShuffle').checked;
+    const saved = store.get(KEY);
+    if(saved && saved.ids && !saved.submitted){
+      modal({ title:'เริ่มชุดใหม่?', body:'ข้อสอบที่ทำค้างไว้จะถูกแทนที่', ok:'เริ่มใหม่', cancel:'ยกเลิก', onOk:() => startSession(set, mode, shuffle) });
+    } else startSession(set, mode, shuffle);
+  }
+});
+
+function shuffled(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function startSession(set, mode, shuffle, ids){
+  let list = ids || QUESTIONS.filter(q => set === 'all' || String(q.lec) === set).map(q => q.id);
+  if(shuffle){ const l1 = list.filter(id => QMAP[id].lec === 1), l2 = list.filter(id => QMAP[id].lec === 2); list = shuffled(l1).concat(shuffled(l2)); }
+  const now = Date.now();
+  S = { v:1, set, mode, ids:list, ans:{}, flag:{}, elim:{}, time:{}, cur:0, startAt:now,
+        total:list.length * SEC_PER_Q, endAt: mode === 'exam' ? now + list.length * SEC_PER_Q * 1000 : null, submitted:false };
+  navOpen = false; save(); openExam();
+}
+function resumeSession(){
+  if(!S || S.submitted){ renderStart(); return; }
+  if(S.mode === 'exam' && Date.now() >= S.endAt){ openExam(); finish(true); return; }
+  openExam();
+}
+
+/* ── EXAM ── */
+function openExam(){
+  show('vExam');
+  $('vExam').innerHTML = `<div class="exam">
+    <aside class="side${navOpen ? ' open' : ''}" id="side"><div class="side-inner" id="sideInner"></div></aside>
+    <div class="qcol"><button class="btn navtoggle" id="navToggle" type="button" aria-expanded="${navOpen}"></button><article class="qcard" id="qcard" aria-live="polite"></article>
+      <div class="qbar"><button class="btn" type="button" id="prevBtn">← ก่อนหน้า</button><button class="btn" type="button" id="flagBtn">⚑ ปักธง</button><span class="sp"></span><button class="btn primary" type="button" id="nextBtn">ถัดไป →</button></div>
+    </div></div>`;
+  $('timer').classList.remove('hidden'); $('pstrip').classList.remove('hidden');
+  $('timerLabel').textContent = S.mode === 'exam' ? 'เหลือเวลา' : 'เวลาที่ใช้';
+  qEnter = document.hidden ? 0 : Date.now();
+  renderQ(); renderNav(); tick();
+  clearInterval(tickId); tickId = setInterval(tick, 500);
+}
+function curQ(){ return QMAP[S.ids[S.cur]]; }
+function flush(){
+  if(!S || S.submitted || !qEnter) return;
+  const id = S.ids[S.cur], d = (Date.now() - qEnter) / 1000;
+  if(d > 0 && d < 3600) S.time[id] = (S.time[id] || 0) + d;
+  qEnter = Date.now();
+}
+function sumTime(){ return S.ids.reduce((a,id) => a + (S.time[id] || 0), 0); }
+
+function tick(){
+  if(!S || S.submitted) return;
+  let txt, cls = '';
+  if(S.mode === 'exam'){
+    const remain = (S.endAt - Date.now()) / 1000;
+    if(remain <= 0){ finish(true); return; }
+    txt = mmss(remain); cls = remain <= 60 ? 'crit' : remain <= 300 ? 'warn' : '';
+  } else {
+    txt = mmss(sumTime() + (qEnter ? (Date.now() - qEnter) / 1000 : 0));
+  }
+  $('timerVal').textContent = txt;
+  $('timer').className = 'timer' + (cls ? ' ' + cls : '');
+  if(Date.now() - lastSave > 8000){ flush(); save(); }
+}
+
+function qBodyHTML(q){
+  return `<p class="stem">${fmt(q.stem)}</p>${q.labs && q.labs.length ? `<div class="labs">${q.labs.map(l => `<div>${fmt(l)}</div>`).join('')}</div>` : ''}<p class="ask">${fmt(q.q)}</p>`;
+}
+function lecChip(q){ return `<span class="chip l${q.lec}">${LECS[q.lec].code} · ${esc(LECS[q.lec].short)}</span>`; }
+
+function explainHTML(q, chosen){
+  const st = chosen == null ? 'skip' : chosen === q.ans ? 'ok' : 'bad';
+  const vt = st === 'ok' ? '✓ ตอบถูก' : st === 'bad' ? `✗ ตอบผิด (เลือก ${LETTERS[chosen]})` : '— ไม่ได้ตอบ';
+  return `<div class="explain">
+    <div class="ex-head"><span class="verdict ${st}">${vt}</span><span class="ans-chip">เฉลย: ${LETTERS[q.ans]}</span><span class="chip">${esc(TOPICS[q.topic].th)}</span><span class="stars" title="ความสำคัญ/โอกาสออก">${stars(q.y)}</span></div>
+    <h4>ทำไมข้อ ${LETTERS[q.ans]} ถูก</h4>
+    <p class="why">${fmt(q.why)}</p>
+    <h4>วิเคราะห์ทีละตัวเลือก</h4>
+    <ul class="optnotes">${q.opts.map((o,i) => `<li class="${o.ok ? 'ok' : (i === chosen ? 'bad' : '')}"><span class="L">${LETTERS[i]}</span><div><div class="ot">${esc(o.t)}</div><div class="on">${fmt(o.n)}</div></div></li>`).join('')}</ul>
+    <div class="keybox"><h4>สิ่งที่ควรจำ</h4><ul>${q.key.map(k => `<li>${fmt(k)}</li>`).join('')}</ul></div>
+    <p class="ref">อ้างอิง: ${esc(q.ref)}</p>
+  </div>`;
+}
+
+function renderQ(){
+  const q = curQ(), id = q.id, chosen = S.ans[id], el = S.elim[id] || [];
+  const locked = S.mode === 'practice' && chosen != null;
+  const opts = q.opts.map((o,i) => {
+    const c = ['opt']; if(chosen === i) c.push('sel'); if(el.includes(i)) c.push('elim');
+    if(locked){ if(o.ok) c.push('ok'); else if(chosen === i) c.push('bad'); }
+    const tag = locked && o.ok ? '<span class="tag">เฉลย</span>' : locked && chosen === i ? '<span class="tag">คุณตอบ</span>' : '';
+    return `<div class="opt-row"><button type="button" class="${c.join(' ')}" data-i="${i}" aria-pressed="${chosen === i}"${locked ? ' disabled' : ''}><span class="L">${LETTERS[i]}</span><span class="T">${esc(o.t)}</span>${tag}</button>${locked ? '' : `<button type="button" class="elim-btn${el.includes(i) ? ' on' : ''}" data-e="${i}" aria-label="ตัดตัวเลือก ${LETTERS[i]}" title="ตัดตัวเลือกนี้">✕</button>`}</div>`;
+  }).join('');
+  $('qcard').innerHTML = `<div class="qmeta"><span class="qno">ข้อ ${S.cur + 1}<span class="faint"> / ${S.ids.length}</span></span>${lecChip(q)}${S.flag[id] ? '<span class="chip flag">⚑ ปักธง</span>' : ''}</div>
+    ${qBodyHTML(q)}<div class="opts" role="group" aria-label="ตัวเลือก">${opts}</div>${locked ? explainHTML(q, chosen) : ''}`;
+  $('prevBtn').disabled = S.cur === 0;
+  const last = S.cur === S.ids.length - 1;
+  $('nextBtn').textContent = last ? 'ส่งคำตอบ ✓' : 'ถัดไป →';
+  $('flagBtn').classList.toggle('on', !!S.flag[id]);
+  $('flagBtn').textContent = S.flag[id] ? '⚑ ปักธงแล้ว' : '⚑ ปักธง';
+  $('topMid').textContent = `${LECS[q.lec].code} · ${LECS[q.lec].short}`;
+}
+
+function renderNav(){
+  const groups = {};
+  S.ids.forEach((id,idx) => { const l = QMAP[id].lec; (groups[l] = groups[l] || []).push({ id, idx }); });
+  const answered = S.ids.filter(id => S.ans[id] != null).length;
+  const flags = S.ids.filter(id => S.flag[id]).length;
+  const practice = S.mode === 'practice';
+  const okN = practice ? S.ids.filter(id => S.ans[id] === QMAP[id].ans).length : 0;
+  $('sideInner').innerHTML = `<div class="side-head"><span>ตอบแล้ว</span><b>${answered}/${S.ids.length}</b></div>
+    ${practice ? `<div class="small muted">ถูก <b class="mono" style="color:var(--ok)">${okN}</b> · ผิด <b class="mono" style="color:var(--bad)">${answered - okN}</b></div>` : ''}
+    ${Object.keys(groups).map(l => `<div class="ngroup"><div class="nlabel"><span>${LECS[l].code} · ${esc(LECS[l].short)}</span><span>${groups[l].length} ข้อ</span></div><div class="ngrid">${groups[l].map(({id,idx}) => {
+      const c = ['pad']; const a = S.ans[id];
+      if(a != null) c.push(practice ? (a === QMAP[id].ans ? 'ok' : 'bad') : 'done');
+      if(S.flag[id]) c.push('flag'); if(idx === S.cur) c.push('cur');
+      return `<button type="button" class="${c.join(' ')}" data-go="${idx}" aria-label="ข้อ ${idx + 1}${a != null ? ' ตอบแล้ว' : ''}${S.flag[id] ? ' ปักธง' : ''}">${idx + 1}</button>`;
+    }).join('')}</div></div>`).join('')}
+    <div class="legend"><span><i style="background:var(--pad-empty)"></i>ยังไม่ตอบ</span>${practice ? '<span><i style="background:var(--ok)"></i>ถูก</span><span><i style="background:var(--bad)"></i>ผิด</span>' : '<span><i style="background:var(--pad-done)"></i>ตอบแล้ว</span>'}<span><i style="background:var(--pad-flag);border-radius:50%"></i>ปักธง</span></div>
+    <button class="btn primary" type="button" id="submitBtn" style="width:100%">${practice ? 'จบและดูสรุปผล' : 'ส่งคำตอบ'}</button>`;
+  $('navToggle').innerHTML = `<span>☰ แผนที่ข้อสอบ</span><span class="mono small">ตอบ ${answered}/${S.ids.length}${flags ? ` · ⚑${flags}` : ''} ${navOpen ? '▴' : '▾'}</span>`;
+  $('pstrip').innerHTML = S.ids.map((id,idx) => {
+    const a = S.ans[id]; let c = '';
+    if(a != null) c = practice ? (a === QMAP[id].ans ? 'ok' : 'bad') : 'done';
+    if(S.flag[id] && !practice) c = 'flag';
+    if(idx === S.cur) c = 'cur';
+    return `<i class="${c}"></i>`;
+  }).join('');
+}
+
+function go(i){
+  if(i < 0 || i >= S.ids.length) return;
+  flush(); S.cur = i; save(); renderQ(); renderNav();
+  if(navOpen && matchMedia('(max-width:920px)').matches){ navOpen = false; $('side').classList.remove('open'); renderNav(); }
+  const top = $('qcard').getBoundingClientRect().top + window.scrollY - 70;
+  if(window.scrollY > top) window.scrollTo({ top: Math.max(0, top) });
+}
+function choose(i){
+  const q = curQ(), id = q.id;
+  if(S.mode === 'practice' && S.ans[id] != null) return;
+  S.ans[id] = i;
+  if(S.elim[id]) S.elim[id] = S.elim[id].filter(x => x !== i);
+  flush(); save(); renderQ(); renderNav();
+}
+function toggleElim(i){
+  const id = curQ().id; const el = S.elim[id] || [];
+  S.elim[id] = el.includes(i) ? el.filter(x => x !== i) : el.concat(i);
+  if(S.ans[id] === i && S.elim[id].includes(i)) delete S.ans[id];
+  save(); renderQ(); renderNav();
+}
+function toggleFlag(){ const id = curQ().id; if(S.flag[id]) delete S.flag[id]; else S.flag[id] = true; save(); renderQ(); renderNav(); }
+
+$('vExam').addEventListener('click', e => {
+  if(!S || S.submitted) return;
+  const t = e.target;
+  const o = t.closest('.opt'); if(o && !o.disabled){ choose(+o.dataset.i); return; }
+  const el = t.closest('.elim-btn'); if(el){ toggleElim(+el.dataset.e); return; }
+  const p = t.closest('[data-go]'); if(p){ go(+p.dataset.go); return; }
+  if(t.closest('#prevBtn')) return go(S.cur - 1);
+  if(t.closest('#nextBtn')) return S.cur === S.ids.length - 1 ? askSubmit() : go(S.cur + 1);
+  if(t.closest('#flagBtn')) return toggleFlag();
+  if(t.closest('#submitBtn')) return askSubmit();
+  if(t.closest('#navToggle')){ navOpen = !navOpen; $('side').classList.toggle('open', navOpen); $('navToggle').setAttribute('aria-expanded', navOpen); renderNav(); }
+});
+
+document.addEventListener('keydown', e => {
+  if(!$('modal').classList.contains('hidden')){ if(e.key === 'Escape') $('mCancel').click(); return; }
+  if(!$('vExam').classList.contains('active') || !S || S.submitted) return;
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  const map = { '1':0,'2':1,'3':2,'4':3,'5':4,'a':0,'b':1,'c':2,'d':3,'e':4 };
+  if(k in map){ e.preventDefault(); choose(map[k]); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); go(S.cur + 1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); go(S.cur - 1); }
+  else if(k === 'f'){ e.preventDefault(); toggleFlag(); }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if(!S || S.submitted || !$('vExam').classList.contains('active')) return;
+  if(document.hidden){ flush(); qEnter = 0; save(); } else { qEnter = Date.now(); tick(); }
+});
+window.addEventListener('pagehide', () => { if(S && !S.submitted){ flush(); save(); } });
+
+function askSubmit(){
+  flush(); save();
+  const n = S.ids.length, answered = S.ids.filter(id => S.ans[id] != null).length, flags = S.ids.filter(id => S.flag[id]).length;
+  const practice = S.mode === 'practice';
+  modal({
+    title: practice ? 'จบการฝึกและดูสรุปผล?' : 'ส่งคำตอบ?',
+    body: `ตอบแล้ว <b>${answered}/${n}</b> ข้อ${n - answered ? ` · <b style="color:var(--bad)">ยังไม่ได้ตอบ ${n - answered} ข้อ</b>` : ''}${flags ? ` · ปักธงไว้ ${flags} ข้อ` : ''}${practice ? '' : '<br>เมื่อส่งแล้วจะแก้คำตอบไม่ได้'}`,
+    ok: practice ? 'ดูสรุปผล' : 'ส่งคำตอบ', cancel: 'กลับไปทำต่อ', onOk: () => finish(false)
+  });
+}
+function finish(auto){
+  if(!S || S.submitted) return;
+  flush(); S.submitted = true; S.submitAt = Date.now();
+  S.used = S.mode === 'exam' ? Math.min(S.total, (S.submitAt - S.startAt) / 1000) : sumTime();
+  clearInterval(tickId); tickId = null; qEnter = 0;
+  const n = S.ids.length, ok = S.ids.filter(id => S.ans[id] === QMAP[id].ans).length;
+  const hist = store.get(HKEY) || [];
+  hist.push({ at:S.submitAt, set:S.set, mode:S.mode, n, ok, pct:pct(ok,n), used:Math.round(S.used) });
+  store.set(HKEY, hist.slice(-10));
+  save();
+  if(!$('modal').classList.contains('hidden')) $('modal').classList.add('hidden');
+  reviewFilter = 'wrong';
+  renderResult();
+  if(auto) toast('หมดเวลา — ระบบส่งคำตอบให้อัตโนมัติ');
+}
+
+/* ── RESULT ── */
+function renderResult(){
+  $('timer').classList.add('hidden'); $('pstrip').classList.add('hidden');
+  $('topMid').textContent = 'ผลสอบและเฉลย';
+  const items = S.ids.map((id,idx) => { const q = QMAP[id], a = S.ans[id]; return { q, idx, a, st: a == null ? 'skip' : a === q.ans ? 'ok' : 'bad', t: S.time[id] || 0, flag: !!S.flag[id] }; });
+  const n = items.length, ok = items.filter(x => x.st === 'ok').length, bad = items.filter(x => x.st === 'bad').length, skip = n - ok - bad;
+  const p = pct(ok, n);
+  const verdict = p >= 80 ? ['ดีมาก — พร้อมสอบ','เก็บรายละเอียดข้อที่พลาดก็พอ'] : p >= 65 ? ['ดี — ผ่านสบาย','ยังมีบางหัวข้อที่ควรเก็บให้แน่น'] : p >= 50 ? ['พอใช้ — ต้องทวนเพิ่ม','เริ่มจากหัวข้อสีแดง/ส้มด้านล่าง'] : ['ต้องทวนจริงจัง','ไล่ทวนตามหัวข้อจุดอ่อนด้านล่างทีละหัวข้อ'];
+  const C = 2 * Math.PI * 54, ringCol = status(p) === 's-ok' ? 'var(--ok)' : status(p) === 's-warn' ? 'var(--pad-flag)' : 'var(--bad)';
+
+  const lecRows = [1,2].map(l => { const it = items.filter(x => x.q.lec === l); if(!it.length) return ''; const o = it.filter(x => x.st === 'ok').length, pp = pct(o, it.length);
+    return `<div class="barrow"><div class="bl"><span>${LECS[l].code} · ${esc(LECS[l].name)}</span><span class="v">${o}/${it.length} · ${pp}%</span></div><div class="bar"><i class="${status(pp)}" style="width:${pp}%"></i></div></div>`; }).join('');
+
+  const tmap = {};
+  items.forEach(x => { const k = x.q.topic; (tmap[k] = tmap[k] || { n:0, ok:0, miss:[] }); tmap[k].n++; if(x.st === 'ok') tmap[k].ok++; else tmap[k].miss.push(x.idx); });
+  const tlist = Object.keys(tmap).map(k => ({ k, ...tmap[k], p: pct(tmap[k].ok, tmap[k].n) })).sort((a,b) => a.p - b.p || b.n - a.n);
+  const weakCount = tlist.filter(t => status(t.p) !== 's-ok').length;
+  const topicRows = tlist.map(t => { const s = status(t.p); return `<div class="trow ${s}">
+      <div class="th"><span class="tn"><span class="chip l${TOPICS[t.k].lec}" style="margin-right:6px">${LECS[TOPICS[t.k].lec].code}</span>${esc(TOPICS[t.k].th)}</span><span><span class="mono small">${t.ok}/${t.n}</span> <span class="st ${s}">${statusTH[s]}</span></span></div>
+      <div class="bar"><i class="${s}" style="width:${t.p}%"></i></div>
+      ${s !== 's-ok' ? `<p class="tip"><b>ควรทวน:</b> ${esc(TOPICS[t.k].tip)}${t.miss.length ? ` <span class="qlinks">${t.miss.map(i => `<button type="button" class="qlink" data-jump="${i}">ข้อ ${i + 1}</button>`).join('')}</span>` : ''}</p>` : ''}
+    </div>`; }).join('');
+
+  const dim = (label, f) => { const it = items.filter(f); if(!it.length) return ''; const o = it.filter(x => x.st === 'ok').length; return `<div class="dim"><div class="dl">${label}</div><b>${o}/${it.length}</b> <span class="small muted">${pct(o, it.length)}%</span></div>`; };
+  const dims = dim('ข้อคำนวณ (ABG, AG, gap)', x => x.q.calc) + dim('ข้อ concept / case', x => !x.q.calc) + dim('ข้อสำคัญมาก ★★★', x => x.q.y === 3);
+
+  const answeredItems = items.filter(x => x.a != null);
+  const avg = answeredItems.length ? answeredItems.reduce((a,x) => a + x.t, 0) / answeredItems.length : 0;
+  const slow = items.slice().sort((a,b) => b.t - a.t).slice(0,3).filter(x => x.t > 0);
+  const timeCard = `<div class="card"><h2>วิเคราะห์เวลา</h2>
+    <div class="dims"><div class="dim"><div class="dl">เวลาที่ใช้</div><b>${mmss(S.used)}</b>${S.mode === 'exam' ? ` <span class="small muted">/ ${mmss(S.total)}</span>` : ''}</div>
+    <div class="dim"><div class="dl">เฉลี่ยต่อข้อที่ตอบ</div><b>${Math.round(avg)}</b> <span class="small muted">วินาที (เป้า ≤ ${SEC_PER_Q})</span></div>
+    <div class="dim"><div class="dl">ไม่ได้ตอบ / ปักธง</div><b>${skip}</b> <span class="small muted">/ ${items.filter(x => x.flag).length}</span></div></div>
+    ${slow.length ? `<p class="small muted" style="margin:12px 0 0">ข้อที่ใช้เวลานานที่สุด (มักเป็นจุดที่ยังไม่แม่น):</p><ul class="slow">${slow.map(x => `<li><button type="button" class="qlink" style="border-color:var(--line-strong);color:var(--text)" data-jump="${x.idx}">ข้อ ${x.idx + 1}</button> ${mmss(x.t)} · ${esc(TOPICS[x.q.topic].th)} · ${x.st === 'ok' ? '<span style="color:var(--ok)">ถูก</span>' : x.st === 'bad' ? '<span style="color:var(--bad)">ผิด</span>' : 'ไม่ได้ตอบ'}</li>`).join('')}</ul>` : ''}
+    ${avg > SEC_PER_Q ? '<p class="note">ใช้เวลาเฉลี่ยเกิน 75 วินาที/ข้อ — ฝึกสูตรคำนวณให้เร็วขึ้น (Winter\'s, AG, ΔAG/ΔHCO₃⁻, OG) และอ่านคำถามท้ายโจทย์ก่อนอ่าน case</p>' : ''}
+  </div>`;
+
+  const wrongIds = items.filter(x => x.st !== 'ok').map(x => x.q.id);
+  const counts = { wrong: n - ok, all: n, flag: items.filter(x => x.flag).length, ok };
+  if(reviewFilter === 'wrong' && !counts.wrong) reviewFilter = 'all';
+
+  const reviewItems = items.map(x => {
+    const q = x.q;
+    const opts = q.opts.map((o,i) => { const c = ['opt']; if(o.ok) c.push('ok'); else if(i === x.a) c.push('bad');
+      const tag = o.ok ? '<span class="tag">เฉลย</span>' : i === x.a ? '<span class="tag">คุณตอบ</span>' : '';
+      return `<div class="opt-row"><div class="${c.join(' ')}"><span class="L">${LETTERS[i]}</span><span class="T">${esc(o.t)}</span>${tag}</div></div>`; }).join('');
+    const sym = x.st === 'ok' ? '✓' : x.st === 'bad' ? '✗' : '–';
+    return `<details class="rv" id="rv-${x.idx}" data-st="${x.st}" data-flag="${x.flag ? 1 : 0}">
+      <summary><span class="rv-no">${x.idx + 1}</span><span class="rv-st ${x.st}">${sym}</span><span class="rv-t">${esc(TOPICS[q.topic].th)}</span><span class="rv-a">${x.a != null ? `ตอบ ${LETTERS[x.a]} · ` : ''}เฉลย ${LETTERS[q.ans]}${x.flag ? ' ⚑' : ''}</span></summary>
+      <div class="rv-body"><div class="qmeta">${lecChip(q)}<span class="stars">${stars(q.y)}</span></div>${qBodyHTML(q)}<div class="opts">${opts}</div>${explainHTML(q, x.a)}</div>
+    </details>`;
+  }).join('');
+
+  $('vResult').innerHTML = `
+  <div class="res-top">
+    <div class="card"><div class="score">
+      <div class="ring"><svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="64" cy="64" r="54" fill="none" stroke="${ringCol}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(p / 100 * C).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="rv"><div><b>${p}%</b><span>${ok}/${n} ข้อ</span></div></div></div>
+      <div><h2>${verdict[0]}</h2><p class="muted">${verdict[1]}</p><p class="small faint" style="margin-top:6px">${esc(setName(S.set))} · ${S.mode === 'exam' ? 'โหมดสอบจริง' : 'โหมดฝึก'}</p></div>
+    </div>
+    <div class="stats"><div><b style="color:var(--ok)">${ok}</b><span>ถูก</span></div><div><b style="color:var(--bad)">${bad}</b><span>ผิด</span></div><div><b>${skip}</b><span>ไม่ได้ตอบ</span></div></div></div>
+    <div class="card"><h2>คะแนนแยกตาม Lecture</h2><div class="bars">${lecRows}</div><h2 style="margin-top:18px">มิติของข้อสอบ</h2><div class="dims">${dims}</div></div>
+  </div>
+  <div class="card"><h2>วิเคราะห์จุดอ่อนรายหัวข้อ ${weakCount ? `<span class="faint small">· ต้องเก็บ ${weakCount} หัวข้อ (เรียงจากอ่อนสุด)</span>` : '<span class="faint small">· ผ่านทุกหัวข้อ</span>'}</h2><div class="topics">${topicRows}</div></div>
+  ${timeCard}
+  <div class="card actions">
+    ${wrongIds.length ? `<button class="btn primary" type="button" data-act="retry">ทำซ้ำเฉพาะข้อที่พลาด (${wrongIds.length} ข้อ)</button>` : ''}
+    <button class="btn" type="button" data-act="again">ทำชุดเดิมใหม่</button>
+    <button class="btn ghost" type="button" data-act="home">กลับหน้าแรก</button>
+  </div>
+  <div class="card"><h2>เฉลยละเอียดรายข้อ</h2>
+    <div class="filters" role="group" aria-label="กรองข้อ">
+      <button type="button" data-f="wrong" class="${reviewFilter === 'wrong' ? 'on' : ''}">ผิด + ไม่ได้ตอบ (${counts.wrong})</button>
+      <button type="button" data-f="all" class="${reviewFilter === 'all' ? 'on' : ''}">ทั้งหมด (${counts.all})</button>
+      <button type="button" data-f="flag" class="${reviewFilter === 'flag' ? 'on' : ''}">ปักธง (${counts.flag})</button>
+      <button type="button" data-f="ok" class="${reviewFilter === 'ok' ? 'on' : ''}">ถูก (${counts.ok})</button>
+      <button type="button" data-f="expand">กาง/พับทั้งหมด</button>
+    </div>
+    <div id="review">${reviewItems}</div>
+  </div>
+  ${sheetHTML(false)}`;
+  applyFilter();
+  show('vResult');
+}
+function applyFilter(){
+  document.querySelectorAll('#review details.rv').forEach(d => {
+    const st = d.dataset.st, fl = d.dataset.flag === '1';
+    const vis = reviewFilter === 'all' || (reviewFilter === 'wrong' && st !== 'ok') || (reviewFilter === 'ok' && st === 'ok') || (reviewFilter === 'flag' && fl);
+    d.classList.toggle('hidden', !vis);
+  });
+}
+$('vResult').addEventListener('click', e => {
+  const t = e.target;
+  const f = t.closest('[data-f]');
+  if(f){
+    if(f.dataset.f === 'expand'){ const ds = [...document.querySelectorAll('#review details.rv:not(.hidden)')]; const anyClosed = ds.some(d => !d.open); ds.forEach(d => d.open = anyClosed); return; }
+    reviewFilter = f.dataset.f; document.querySelectorAll('.filters [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === reviewFilter)); applyFilter(); return;
+  }
+  const j = t.closest('[data-jump]');
+  if(j){ const d = $('rv-' + j.dataset.jump); if(d){ if(d.classList.contains('hidden')){ reviewFilter = 'all'; document.querySelectorAll('.filters [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === 'all')); applyFilter(); } d.open = true; d.scrollIntoView({ behavior:'smooth', block:'start' }); } return; }
+  const a = t.closest('[data-act]'); if(!a) return;
+  if(a.dataset.act === 'retry'){ const ids = S.ids.filter(id => S.ans[id] !== QMAP[id].ans); startSession('retry', S.mode, false, ids); }
+  else if(a.dataset.act === 'again'){ startSession(S.set, S.mode, false, S.set === 'retry' ? S.ids.slice() : null); }
+  else if(a.dataset.act === 'home'){ renderStart(); }
+});
+
+$('homeBtn').addEventListener('click', () => {
+  if(S && !S.submitted && $('vExam').classList.contains('active')){
+    modal({ title:'ออกไปหน้าแรก?', body:'ความคืบหน้าถูกบันทึกไว้ กลับมาทำต่อได้จากหน้าแรก' + (S.mode === 'exam' ? ' <b>แต่เวลายังเดินต่อ</b>' : ''), ok:'ไปหน้าแรก', cancel:'อยู่ต่อ', onOk:() => { flush(); save(); clearInterval(tickId); tickId = null; qEnter = 0; renderStart(); } });
+  } else { clearInterval(tickId); tickId = null; renderStart(); }
+});
+
+/* ── boot ── */
+renderStart();
+})();
+</script>
+</body>
+</html>
